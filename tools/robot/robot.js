@@ -1235,8 +1235,8 @@ function iniciar(host, datos) {
     const x = (e.clientX - actual.px) / u;
     if (Math.hypot(x - lugar.x, y - lugar.y) < Math.max(0.21, 16 / u)) return "reactor";
     if (y > 1) return "cabeza";
-    if (y > -0.5 && y < -0.13 && Math.abs(x) < 0.2) return "intimo";
-    return y >= -0.13 && y < 0.34 && Math.abs(x) < 0.3 ? "panza" : "cuerpo";
+    if (y > -0.92 && y < -0.45 && Math.abs(x) < 0.2) return "intimo";
+    return y >= -0.45 && y < 0.24 && Math.abs(x) < 0.3 ? "panza" : "cuerpo";
   }
   function irPaso(n) {
     const r = metodo.s.getBoundingClientRect();

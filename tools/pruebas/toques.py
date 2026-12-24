@@ -45,10 +45,10 @@ with sync_playwright() as p:
             if x + im.width < 2600:
                 o.paste(im, (x, 440 + fila * 440))
             x += im.width + 6
-        toca(0.1, "panza")
-        toca(-0.3, "intimo 1", 1500)
-        toca(-0.3, "intimo 2", 1500)
-        toca(-0.3, "intimo 3", 1300)
+        toca(-0.15, "panza")
+        toca(-0.65, "intimo 1", 1500)
+        toca(-0.65, "intimo 2", 1500)
+        toca(-0.65, "intimo 3", 1300)
         toca(None, "camina", 2200)
         toca(None, "fuera", 4000)
         toca(None, "vuelve", 8500)
