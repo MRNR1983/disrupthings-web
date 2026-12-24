@@ -654,7 +654,7 @@ function iniciar(host, datos) {
       dichas.add(clave);
       fija = clave;
       if (clave === "portada") acto = ahora;
-      if (clave === paginas[0].clave && oferta) {
+      if (oferta && (!paginas.length || clave === paginas[0].clave)) {
         pronuncia(oferta[0]);
         try { localStorage.setItem("ofrecido", "1"); } catch (e) { oferta = oferta || null; }
       } else decir(clave === "portada" && chico ? "movil" : clave);

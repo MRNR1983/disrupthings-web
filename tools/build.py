@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122447"
+CSS_V = "2026122449"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -16,6 +16,7 @@ PORTADA = json.loads((ROOT / "content" / "portada.json").read_text(encoding="utf
 LENGUAS = ("es", "en", "pt", "ru")
 SIGLAS = {"es": "ES", "en": "EN", "pt": "PT", "ru": "RU"}
 RAICES = {"es": "", "en": "en/", "pt": "pt/", "ru": "ru/"}
+OG_LAB = {"es": "og-lab.jpg", "en": "og-lab-en.jpg", "pt": "og-lab-pt.jpg", "ru": "og-lab-ru.jpg"}
 OG = {"es": "og.png", "en": "og-en.png", "pt": "og-pt.png", "ru": "og-ru.png"}
 LLEGADA = 'try{var p=sessionStorage.getItem("iris");if(p){sessionStorage.removeItem("iris");p=p.split(",");var r=document.documentElement;r.style.setProperty("--ix",p[0]+"px");r.style.setProperty("--iy",p[1]+"px");r.classList.add("llega");r.dataset.paso="1"}}catch(e){}'
 VISIBLES = [p for p in DATA["proyectos"] if p["sitio"] != "guardada"]
@@ -518,7 +519,7 @@ def pagina_viva(lang, aqui):
     if aqui:
         p = t["paginas"][aqui]
         frente = t["titulares"]["automatizaciones" if aqui == "cons" else "laboratorio"][1]
-        head = cabeza(lang, desde, p["titulo"] + " | Disrupthings", p["sub"], alts, og_titulo=frente[0].upper() + frente[1:], clase=' class="home"', pose="automatizaciones" if aqui == "cons" else "portada")
+        head = cabeza(lang, desde, p["titulo"] + " | Disrupthings", p["sub"], alts, og_titulo=frente[0].upper() + frente[1:], clase=' class="home"', og=OG_LAB[lang] if aqui == "lab" else None, pose="automatizaciones" if aqui == "cons" else "portada")
         cuerpo = [auto_panel(lang, desde) if aqui == "cons" else lab_panel(lang, desde)]
         tema = p["titulo"]
     else:

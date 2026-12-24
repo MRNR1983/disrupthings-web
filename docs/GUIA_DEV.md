@@ -80,3 +80,7 @@ Cabeza: menú con Consultoría, Laboratorio y Agendar. Cuerpo: agendar. Corazón
 - Fuentes: `tools/trailer/`. `robot.py` graba los cuadros de Disruptor con `film.js`, `trailer.py` dibuja los 10,000 puntos, `musica.py` compone el sonido y `web.sh` comprime. Las rutas apuntan a la carpeta de trabajo original: ajústalas antes de correrlos.
 - `LG=ru python3 trailer.py ver 4.8 28` saca una muestra; `graba` hace el video completo.
 - Prueba: `python3 tools/pruebas/trailer.py`.
+
+## Origen de las visitas
+
+Los enlaces con `utm_source`, `utm_medium` o `utm_campaign` se recuerdan durante la visita y pasan a Calendly al agendar. Ahí se ve de qué publicación llegó cada cita. No usa cookies. La imagen al compartir el Laboratorio es `assets/og-lab*.jpg` y se genera con `tools/trailer/portadas_lab.py`.

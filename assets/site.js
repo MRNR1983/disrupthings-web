@@ -101,3 +101,18 @@
     if (p) p.catch(function () {});
   });
 })();
+
+(function () {
+  var campos = ["utm_source", "utm_medium", "utm_campaign"], origen = {};
+  var url = new URLSearchParams(location.search);
+  try { origen = JSON.parse(sessionStorage.getItem("origen") || "{}"); } catch (e) {}
+  campos.forEach(function (c) { var v = url.get(c); if (v && /^[\w-]{1,40}$/.test(v)) origen[c] = v; });
+  if (!Object.keys(origen).length) return;
+  try { sessionStorage.setItem("origen", JSON.stringify(origen)); } catch (e) {}
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="https://calendly.com/"]');
+    if (!a) return;
+    if (a.href.indexOf("utm_") > 0) return;
+    a.href += (a.href.indexOf("?") > 0 ? "&" : "?") + campos.filter(function (c) { return origen[c]; }).map(function (c) { return c + "=" + origen[c]; }).join("&");
+  }, true);
+})();
