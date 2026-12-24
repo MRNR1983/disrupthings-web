@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122452"
+CSS_V = "2026122454"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -403,6 +403,22 @@ def dos_panel(lang, desde):
     </div></section>"""
 
 
+def ahorro_calc(k):
+    d = k["datos"]
+    campo = lambda n, tope: f'<label>{escape(k[n])}<input name="{n}" type="number" min="1" max="{tope}" step="1" value="{d[n]}" inputmode="numeric"></label>'
+    textos = {n: k[n] for n in ("vacio", "si", "no", "robot_si", "robot_no")}
+    return f"""      <h2 class="aparte" id="retorno">{escape(k['titulo'])}</h2>
+      <form class="calc" id="ahorro" data-foco data-datos="{escape(json.dumps(d))}" data-textos="{escape(json.dumps(textos, ensure_ascii=False))}">
+        <div class="calc-in">
+          {campo("personas", 100000)}
+          {campo("horas", d["jornada"])}
+          {campo("sueldo", 10000000)}
+        </div>
+        <output><span class="label">{escape(k['resultado'])}</span><strong></strong><span class="retorno"></span></output>
+      </form>
+      <p class="fine">{escape(k['nota'])}</p>"""
+
+
 def auto_panel(lang, desde):
     t = AUTO[lang]
     c = t["cpo"]
@@ -418,6 +434,7 @@ def auto_panel(lang, desde):
 {lista}
       </div>
       <p class="promise"><strong>{escape(fuerte)}</strong> {escape(texto)}</p>
+{ahorro_calc(t['ahorro'])}
       <h2 class="aparte">{escape(c['titulo'])}</h2>
       <p class="sub">{escape(c['sub'])}</p>
       <div class="cols modos">
@@ -544,7 +561,7 @@ def pagina_viva(lang, aqui):
   </main>
   {guia(lang, desde, aqui)}
 </div>
-{guiones(desde, 'site.js', 'portada.js', 'puntos.js', 'automata.js')}
+{guiones(desde, *(['ahorro.js'] if aqui == 'cons' else []), 'site.js', 'portada.js', 'puntos.js', 'automata.js')}
 </body>
 </html>
 """

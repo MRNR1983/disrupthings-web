@@ -74,6 +74,30 @@
         "¿Quieres ver cómo trabajamos?",
         "En el laboratorio están las muestras."
       ]
+    },
+    "ahorro": {
+      "titulo": "¿Cuánto te cuesta hacerlo a mano?",
+      "personas": "Personas que hacen la tarea",
+      "horas": "Horas a la semana, cada una",
+      "sueldo": "Sueldo mensual promedio, en pesos",
+      "resultado": "Al mes, haciéndolo a mano",
+      "vacio": "Pon tus datos",
+      "si": "Si automatizarlo quita la mitad de esas horas, recuperas {ahorro} al mes. Para pagarse en {meses} meses, el proyecto debe costar menos de {tope}.",
+      "no": "Son pocas horas a la semana. Automatizarlo todavía no te conviene: busca una tarea que les quite más tiempo.",
+      "robot_si": "guino|Con tus datos, no pagues más de {tope}. Tampoco a nosotros ;)",
+      "robot_no": "atento|Con tan pocas horas, yo todavía no lo automatizaría.",
+      "nota": "Es un estimado con jornada de 46 horas. No incluye prestaciones, impuestos ni mantenimiento. El cálculo se hace en tu navegador y no guardamos nada.",
+      "datos": {
+        "personas": 2,
+        "horas": 10,
+        "sueldo": 12000,
+        "jornada": 46,
+        "moneda": "MXN",
+        "local": "es-MX",
+        "parte": 0.5,
+        "meses": 6,
+        "minimo": 8
+      }
     }
   },
   "en": {
@@ -151,6 +175,30 @@
         "Want to see how we work?",
         "The samples are in the lab."
       ]
+    },
+    "ahorro": {
+      "titulo": "What does doing it by hand cost you?",
+      "personas": "People who do the task",
+      "horas": "Hours a week, each",
+      "sueldo": "Average monthly pay, in your currency",
+      "resultado": "A month, done by hand",
+      "vacio": "Enter your numbers",
+      "si": "If automating it removes half of those hours, you get back {ahorro} a month. To pay for itself in {meses} months, the project has to cost less than {tope}.",
+      "no": "That is only a few hours a week. Automating it is not worth it yet: look for a task that takes more of their time.",
+      "robot_si": "guino|With your numbers, don't pay more than {tope}. Not even to us ;)",
+      "robot_no": "atento|With so few hours, I wouldn't automate it yet.",
+      "nota": "An estimate based on a 40-hour week. It leaves out benefits, taxes and maintenance. The math runs in your browser and we store nothing.",
+      "datos": {
+        "personas": 2,
+        "horas": 10,
+        "sueldo": 3000,
+        "jornada": 40,
+        "moneda": "",
+        "local": "en-US",
+        "parte": 0.5,
+        "meses": 6,
+        "minimo": 8
+      }
     }
   },
   "emociones": [
@@ -236,6 +284,30 @@
         "Quer ver como trabalhamos?",
         "As amostras estão no laboratório."
       ]
+    },
+    "ahorro": {
+      "titulo": "Quanto custa fazer isso à mão?",
+      "personas": "Pessoas que fazem a tarefa",
+      "horas": "Horas por semana, cada uma",
+      "sueldo": "Salário mensal médio, na sua moeda",
+      "resultado": "Por mês, fazendo à mão",
+      "vacio": "Preencha seus dados",
+      "si": "Se a automação tirar metade dessas horas, você recupera {ahorro} por mês. Para se pagar em {meses} meses, o projeto precisa custar menos de {tope}.",
+      "no": "São poucas horas por semana. Automatizar ainda não vale a pena: procure uma tarefa que tome mais tempo.",
+      "robot_si": "guino|Com os seus dados, não pague mais de {tope}. Nem para nós ;)",
+      "robot_no": "atento|Com tão poucas horas, eu ainda não automatizaria.",
+      "nota": "Estimativa com jornada de 44 horas. Não inclui benefícios, impostos nem manutenção. O cálculo é feito no seu navegador e não guardamos nada.",
+      "datos": {
+        "personas": 2,
+        "horas": 10,
+        "sueldo": 3000,
+        "jornada": 44,
+        "moneda": "",
+        "local": "pt-BR",
+        "parte": 0.5,
+        "meses": 6,
+        "minimo": 8
+      }
     }
   },
   "ru": {
@@ -313,6 +385,30 @@
         "Хотите увидеть, как мы работаем?",
         "Примеры — в лаборатории."
       ]
+    },
+    "ahorro": {
+      "titulo": "Сколько стоит делать это вручную?",
+      "personas": "Сколько людей выполняет задачу",
+      "horas": "Часов в неделю у каждого",
+      "sueldo": "Средняя зарплата в месяц, в вашей валюте",
+      "resultado": "В месяц при ручной работе",
+      "vacio": "Введите свои данные",
+      "si": "Если автоматизация уберёт половину этих часов, вы вернёте {ahorro} в месяц. Чтобы проект окупился за {meses} месяцев, он должен стоить меньше {tope}.",
+      "no": "Это всего несколько часов в неделю. Автоматизировать пока невыгодно: найдите задачу, которая отнимает больше времени.",
+      "robot_si": "guino|С вашими данными не платите больше {tope}. Даже нам ;)",
+      "robot_no": "atento|При таком числе часов я бы пока не автоматизировал.",
+      "nota": "Оценка при 40-часовой неделе. Без учёта льгот, налогов и поддержки. Расчёт идёт в вашем браузере, мы ничего не сохраняем.",
+      "datos": {
+        "personas": 2,
+        "horas": 10,
+        "sueldo": 80000,
+        "jornada": 40,
+        "moneda": "",
+        "local": "ru-RU",
+        "parte": 0.5,
+        "meses": 6,
+        "minimo": 8
+      }
     }
   }
 }
