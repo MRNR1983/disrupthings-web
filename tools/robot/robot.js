@@ -1298,6 +1298,7 @@ function iniciar(host, datos) {
     scrollTo({ top: r.top + scrollY + ((Math.min(n, pasos.length - 1) + 0.5) / pasos.length) * (r.height - h), behavior: "instant" });
     mover();
   }
+  document.addEventListener("disruptor:dice", (e) => { if (e.detail) pronuncia(e.detail); else frase = ""; });
   document.querySelectorAll(".faq details").forEach((d) => d.addEventListener("toggle", () => {
     if (d.open) return;
     d.classList.remove("junto");

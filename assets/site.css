@@ -191,6 +191,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 16px; }
 .calc label { display: flex; flex-direction: column; gap: 8px; font-size: 0.95rem; }
 .calc input { font: inherit; font-size: 1.1rem; min-height: 48px; padding: 0 14px; width: 100%; color: var(--ink); background: var(--paper); border: 1px solid var(--ink-soft); border-radius: 6px; }
 .calc output { display: flex; flex-direction: column; gap: 8px; }
+.calc .retorno { font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
+.calc .retorno:empty { display: none; }
 .calc strong { font-family: var(--display); font-weight: 600; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .precios { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .precios th, .precios td { padding: 16px 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; }

@@ -6,7 +6,22 @@
     "maxima": 46,
     "factor": 2,
     "personas": 100,
-    "sueldo": 10000
+    "sueldo": 10000,
+    "precios": [
+      [
+        100,
+        60000
+      ],
+      [
+        250,
+        120000
+      ],
+      [
+        null,
+        180000
+      ]
+    ],
+    "meses_maximos": 6
   },
   "titulo": "Turnos de 46 horas",
   "h1": "Tus turnos de 48 horas ya no caben.",
@@ -19,7 +34,20 @@
     "sueldo": "Sueldo mensual promedio, en pesos",
     "resultado": "Al mes, en horas extra",
     "vacio": "Pon tus datos",
-    "nota": "Son 2 horas extra al doble por persona cada semana. Es un estimado: no incluye cuotas ni impuestos. El cálculo se hace en tu navegador y no guardamos nada."
+    "nota": "Son 2 horas extra al doble por persona cada semana. Es un estimado: no incluye cuotas ni impuestos. El cálculo se hace en tu navegador y no guardamos nada.",
+    "retorno": {
+      "si": "Para {personas}, el proyecto cuesta {precio} más IVA. Si los turnos nuevos quitan esas horas, se paga en {tiempo}.",
+      "no": "Para {personas}, el proyecto cuesta {precio} más IVA y tardarías {tiempo} en recuperarlo. Con ese tamaño, todavía no te conviene.",
+      "robot_si": "feliz|Con tus datos, el proyecto se paga en {tiempo}.",
+      "robot_no": "atento|Con tus datos tardarías {tiempo} en recuperarlo. Yo todavía no lo haría.",
+      "desde": "desde {precio}",
+      "persona": "1 persona",
+      "personas": "{n} personas",
+      "minimo": "al menos {tiempo}",
+      "semana": "1 semana",
+      "semanas": "{n} semanas",
+      "meses": "{n} meses"
+    }
   },
   "recibes": [
     [

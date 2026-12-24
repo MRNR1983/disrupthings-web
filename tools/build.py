@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122450"
+CSS_V = "2026122452"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -270,12 +270,12 @@ def turnos_page():
     </section>
     <section>
       <h2>{escape(k['titulo'])}</h2>
-      <form class="calc" id="calc" data-foco data-actual="{c['actual']}" data-maxima="{c['maxima']}" data-factor="{c['factor']}" data-vacio="{escape(k['vacio'])}">
+      <form class="calc" id="calc" data-foco data-actual="{c['actual']}" data-maxima="{c['maxima']}" data-factor="{c['factor']}" data-vacio="{escape(k['vacio'])}" data-precios="{escape(json.dumps(c['precios']))}" data-meses="{c['meses_maximos']}" data-retorno="{escape(json.dumps(k['retorno'], ensure_ascii=False))}">
         <div class="calc-in">
           <label>{escape(k['personas'])}<input id="personas" type="number" min="1" max="100000" step="1" value="{c['personas']}" inputmode="numeric"></label>
           <label>{escape(k['sueldo'])}<input id="sueldo" type="number" min="1" max="1000000" step="1" value="{c['sueldo']}" inputmode="numeric"></label>
         </div>
-        <output for="personas sueldo"><span class="label">{escape(k['resultado'])}</span><strong id="costo"></strong></output>
+        <output for="personas sueldo"><span class="label">{escape(k['resultado'])}</span><strong id="costo"></strong><span class="retorno" id="retorno"></span></output>
       </form>
       <p class="fine">{escape(k['nota'])}</p>
     </section>
