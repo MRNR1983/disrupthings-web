@@ -9,5 +9,5 @@ with sync_playwright() as p:
         g=b.new_context(viewport={'width':w,'height':h},reduced_motion='reduce').new_page(); g.goto('http://localhost:8123/'); g.wait_for_timeout(1200)
         print(w,h,g.evaluate("""async()=>{let mal=0,sep=new Set(),cort=0;for(let y=0;y<document.documentElement.scrollHeight;y+=60){scrollTo({top:y,behavior:'instant'});await new Promise(r=>requestAnimationFrame(r));
         document.querySelectorAll('.pagina .cuerpo').forEach(c=>{const t=c.parentElement.querySelector('.titular');const d=Math.round(c.getBoundingClientRect().top-t.getBoundingClientRect().bottom);sep.add(d);if(d<0)mal++})}
-        document.querySelectorAll('.pagina .cuerpo').forEach(c=>{const f=c.offsetHeight+c.parentElement.querySelector('.titular').offsetHeight+26+innerHeight*.05;cort=Math.max(cort,Math.round(f-(innerHeight-75)))});return {mal,sep:[...sep],sobra:cort}}"""))
+        document.querySelectorAll('.pagina .cuerpo').forEach(c=>{const f=c.offsetHeight+c.parentElement.querySelector('.titular').offsetHeight+26+60+innerHeight*.014;cort=Math.max(cort,Math.round(f-(innerHeight-14)))});return {mal,sep:[...sep],sobra:cort}}"""))
     b.close()

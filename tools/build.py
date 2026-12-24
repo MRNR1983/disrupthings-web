@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122413"
+CSS_V = "2026122415"
 FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
@@ -93,20 +93,19 @@ def cabeza(lang, desde, titulo, desc, alts, og_titulo=None, og_desc=None, og=Non
 
 def barra(lang, desde, alts, aqui=""):
     ini = PORTADA[lang]["inicio"]
-    cons, lab, contacto = ini["menu"]
-    pag = PORTADA[lang]["paginas"]
-    hoy = lambda k: ' aria-current="page"' if k == aqui else ""
+    casa = "" if aqui is not None else ruta(desde, RAICES[lang])
+    enlaces = "\n      ".join(
+        f'<a{" class=" + chr(34) + "solo-ancho" + chr(34) if u in ("@como", "@contacto") else ""} href="{casa if u in ("@como", "@contacto") else ""}{destino(lang, desde, u, (aqui,))}">{escape(h)}</a>'
+        for u, h, _ in PORTADA[lang]["lineas"] if u != "@turnos"
+    )
     opciones = "".join(
         f'<a href="{ruta(desde, alts.get(l, RAICES[l]))}" hreflang="{DATA["ui"][l]["lang"]}" lang="{DATA["ui"][l]["lang"]}"{" aria-current=" + chr(34) + "true" + chr(34) if l == lang else ""}>{escape(DATA["ui"][l]["other_lang"])}</a>'
         for l in LENGUAS
     )
-    llamar = "#" + ini["anclas"]["contacto"] if aqui is not None else ruta(desde, RAICES[lang]) + "#" + ini["anclas"]["contacto"]
     return f"""<header class="top">
     <a class="mark" href="{ruta(desde, RAICES[lang])}">Disrupthings<span>.</span></a>
     <nav aria-label="{escape(ini['nav'])}">
-      <a href="{ruta(desde, pag['cons']['pagina'])}"{hoy('cons')}>{escape(cons)}</a>
-      <a href="{ruta(desde, pag['lab']['pagina'])}"{hoy('lab')}>{escape(lab)}</a>
-      <a class="solo-ancho" href="{llamar}">{escape(contacto)}</a>
+      {enlaces}
       <details class="idiomas"><summary aria-label="{escape(ini['idioma'])}: {escape(DATA['ui'][lang]['other_lang'])}">{SIGLAS[lang]}</summary><div>{opciones}</div></details>
     </nav>
   </header>"""

@@ -28,19 +28,21 @@
   var feliz = document.querySelector(".feliz");
   var hoy = new Date();
   if (feliz && hoy >= new Date(2026, 11, 1) && hoy < new Date(2027, 0, 7)) feliz.hidden = false;
-  var guia = document.querySelector(".guia");
-  if (!guia) return;
-  var enlaces = Array.prototype.slice.call(guia.querySelectorAll("a"));
-  var destinos = enlaces.map(function (a) { var h = a.getAttribute("href"); return h.charAt(0) === "#" ? document.getElementById(h.slice(1)) : null; });
+  var grupos = [".guia a", ".top nav > a"].map(function (c) {
+    return Array.prototype.map.call(document.querySelectorAll(c), function (a) {
+      var h = a.getAttribute("href");
+      return { a: a, d: h.charAt(0) === "#" ? document.getElementById(h.slice(1)) : null };
+    });
+  });
   function marcar() {
     var medio = window.innerHeight * 0.5;
-    var activo = -1;
-    destinos.forEach(function (d, i) { if (d && d.getBoundingClientRect().top < medio) activo = i; });
-    var entra = activo >= 0 && window.innerWidth > 1000 && destinos[activo].getAttribute("data-pose") === "como" && destinos[activo].getBoundingClientRect().top > 24;
-    guia.classList.toggle("visible", activo >= 0 && !entra);
-    enlaces.forEach(function (a, i) {
-      if (i === activo) a.setAttribute("aria-current", "true");
-      else a.removeAttribute("aria-current");
+    grupos.forEach(function (g) {
+      var activo = null;
+      g.forEach(function (x) { if (x.d && x.d.getBoundingClientRect().top < medio) activo = x; });
+      g.forEach(function (x) {
+        if (x === activo) x.a.setAttribute("aria-current", "true");
+        else x.a.removeAttribute("aria-current");
+      });
     });
   }
   marcar();

@@ -279,23 +279,23 @@ html { scroll-behavior: smooth; scroll-padding-top: 16px; }
 html { overflow-x: clip; }
 @media (min-width: 1001px) {
   .track > .revista > .pin, .track > .pagina > .pin { width: min(1240px, calc(100vw - 48px)); max-width: none; margin-inline: 0; margin-left: calc(50% - min(620px, 50vw - 24px)); }
-  .track > .revista > .pin { min-height: calc(100svh - 86px); display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr) minmax(0, 290px); grid-template-rows: auto 1fr; padding-bottom: 34px; }
+  .track > .revista > .pin { min-height: calc(100svh - 60px); display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr) minmax(0, 290px); grid-template-rows: auto 1fr; padding-bottom: 34px; }
   .revista h1 { grid-column: 1 / -1; padding-top: 6px; }
   .revista .izq { grid-column: 1; grid-row: 2; align-self: end; }
   .revista .indice { grid-column: 3; grid-row: 2; align-self: end; }
-  .home .pagina { min-height: 100svh; border-top: 0; padding-block: 9svh 110px; }
+  .home .pagina { min-height: 100svh; border-top: 0; padding-block: max(10svh, 88px) 60px; }
   .pagina.izquierda > .pin > :not(.titular), .pagina.izquierda .frente { margin-right: 40%; }
   .pagina.derecha > .pin > :not(.titular), .pagina.derecha .frente { margin-left: 41%; }
   .home .panel .pin > .pista { left: calc(50% + 120px); bottom: 40px; max-width: 9em; }
   .pagina[data-pose="automatizaciones"] { min-height: 160svh; }
   .pagina[data-pose="como"] { min-height: 340svh; }
-  .home .pagina[data-pose="automatizaciones"], .home .pagina[data-pose="como"] { display: flex; flex-direction: column; justify-content: flex-start; padding-top: 5svh; }
+  .home .pagina[data-pose="automatizaciones"], .home .pagina[data-pose="como"] { display: flex; flex-direction: column; justify-content: flex-start; padding-top: var(--tope); }
   .pagina .cuerpo .head { margin-bottom: 20px; }
   .pagina .cuerpo .actions { margin-top: 6px; }
   .pagina .cuerpo .cols > div { padding-top: 13px; padding-bottom: 14px; }
   .pagina[data-pose="automatizaciones"] > .pin, .pagina[data-pose="como"] > .pin { flex: 1; }
-  .home .pagina[data-pose="automatizaciones"] .titular, .home .pagina[data-pose="como"] .titular { position: sticky; top: 5svh; z-index: 0; margin-bottom: calc(26px + var(--cuerpo, 0px)); }
-  .home .pagina .pin > .cuerpo { position: sticky; top: calc(5svh + var(--titular, 200px)); margin-top: calc(-1 * var(--cuerpo, 0px)); }
+  .home .pagina[data-pose="automatizaciones"] .titular, .home .pagina[data-pose="como"] .titular { position: sticky; top: var(--tope); z-index: 0; margin-bottom: calc(26px + var(--cuerpo, 0px)); }
+  .home .pagina .pin > .cuerpo { position: sticky; top: calc(var(--tope) + var(--titular, 200px)); margin-top: calc(-1 * var(--cuerpo, 0px)); }
   .pagina .titular { margin-bottom: 26px; }
   .pagina .cols.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pagina footer { justify-content: flex-start; gap: 12px 36px; }
@@ -316,7 +316,7 @@ html { overflow-x: clip; }
   .dos { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-right: 27%; }
   .dos .hueco { display: none; }
   .partido .frente { margin-right: 27%; }
-  .home .pagina[data-pose="dos"] { padding-block: 5svh 90px; }
+  .home .pagina[data-pose="dos"] { padding-block: var(--tope) 50px; }
 }
 @media (max-width: 1000px) {
   .home .dos .hueco { order: -1; margin: 12px 0 20px; }
@@ -360,13 +360,12 @@ html { overflow-x: clip; }
 @media (max-width: 1000px) { .sin-robot .hero.revista .hueco { display: block !important; background: url(disruptor.webp) center bottom / contain no-repeat; } }
 @media (min-width: 1001px) { .sin-robot .hero.revista > .pin::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 24svh; height: 62svh; transform: translateX(-50%); background: url(disruptor.webp) center bottom / contain no-repeat; pointer-events: none; } }
 @media (max-width: 400px) { .top nav { gap: 11px; } .top nav a, .top nav a.lang { font-size: 0.84rem; } .mark { font-size: 1.02rem; } }
-@media (max-width: 1000px) { .guia:has(a:last-child[aria-current]) { transform: translate(-50%, 140%); opacity: 0; visibility: hidden; } }
 @media (min-width: 1001px) {
   .revista .actions { flex-direction: column; align-items: flex-start; gap: 10px; }
   .lado dl { margin: 10px 0 8px; }
   .lado dl div { padding: 6px 0; }
 }
-@media (min-width: 1001px) and (max-height: 760px) { .home .pagina[data-pose="dos"] { padding-top: 2svh; } .lado h3 { font-size: 1.6rem; } .lado > p { font-size: 1rem; } }
+@media (min-width: 1001px) and (max-height: 760px) { .lado h3 { font-size: 1.6rem; } .lado > p { font-size: 1rem; } }
 @media (min-width: 1200px) { .revista .actions { flex-flow: row nowrap; width: max-content; max-width: none; } }
 .atiende { font-size: 1.1rem; color: var(--ink-soft); }
 .atiende strong { font-weight: 500; color: var(--ink); }
@@ -472,3 +471,26 @@ html:lang(en) .revista h1 .frente { padding-right: 23%; }
 @media (max-width: 1000px) { html:lang(en) .revista h1 .frente { padding-right: 0; margin-top: 0.2em; } }
 .home .feliz { margin: 40px 0 30px; font-family: var(--display); font-weight: 600; font-size: clamp(2.1rem, 4.6vw, 4.2rem); line-height: 1; letter-spacing: -0.03em; }
 .feliz[hidden] { display: none; }
+:root { --tope: calc(60px + 1.4svh); }
+.top, .home .top, .wrap .top { position: sticky; top: 0; z-index: 6; min-height: 60px; padding-block: 8px; }
+.top::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: color-mix(in srgb, var(--paper) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.top nav > a { transition: color 200ms ease; }
+.top nav > a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--dot); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+html { scroll-padding-top: 76px; }
+html.home { scroll-padding-top: 0; }
+@media (min-width: 1001px) { .guia { display: none; } }
+@media (max-width: 1000px) {
+  .home .guia { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+  .home .top nav > a { display: none !important; }
+  .home .wrap { padding-bottom: 92px; }
+  html.home { scroll-padding-top: 60px; }
+  .revista .hueco { height: min(90vw, 43svh, 400px); }
+  .revista .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .revista .actions .btn { padding: 11px 13px; font-size: 0.86rem; }
+}
+@media (max-width: 1000px) {
+  .revista .actions .btn { padding: 11px 10px; font-size: 0.82rem; letter-spacing: -0.01em; }
+  .revista .actions .btn[href*="calendly"]::before { margin-right: 0.35em; }
+  html:lang(ru) .revista .hueco { height: min(80vw, 34svh, 330px); }
+  html:lang(ru) .revista .actions .btn { padding-inline: 9px; font-size: 0.78rem; }
+}

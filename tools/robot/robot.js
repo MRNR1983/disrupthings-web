@@ -587,7 +587,7 @@ function iniciar(host, datos) {
     desde = performance.now();
     mover();
   }
-  const LEIBLE = "h1 .atras, h1 .frente, h2 .atras, h2 .frente, h2, h3, p, li a, dt, dd, .label, .btn, .actions a, .lado a, .guia, .pasos li";
+  const LEIBLE = "h1 .atras, h1 .frente, h2 .atras, h2 .frente, h2, h3, p, li a, dt, dd, .label, .btn, .actions a, .lado a, .guia, .top, .pasos li";
   function leerTextos(ahora) {
     if (ahora - medido < 160) return;
     medido = ahora;
@@ -597,7 +597,7 @@ function iniciar(host, datos) {
       if (host.contains(e)) return;
       const q = e.getBoundingClientRect();
       if (q.bottom < 0 || q.top > h || !q.width) return;
-      if (e.matches(".btn, .guia, .pasos li")) { textos.push(q); return; }
+      if (e.matches(".btn, .guia, .top, .pasos li")) { textos.push(q); return; }
       r.selectNodeContents(e);
       Array.from(r.getClientRects()).forEach((c) => {
         const m = c.height > 60 ? c.height * 0.15 : 0;
