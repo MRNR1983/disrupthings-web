@@ -559,3 +559,9 @@ html:has(#cons) .antes > .foto .voz { right: auto; left: 84%; }
 .viene li .label { flex: none; font-size: 0.72rem; }
 .viene.ancha { grid-column: 1 / -1; }
 @media (max-width: 1000px) { .viene li a { min-height: 44px; display: inline-flex; align-items: center; } .viene li { padding: 2px 0; align-items: center; } }
+@media (max-width: 1000px) {
+  .pasos .dijo { width: auto; max-width: none; margin: 6px 0 0; padding: 0; border: 0; border-radius: 0; background: none; line-height: 1.45; }
+  .pasos .dijo b { display: none; }
+  .pasos li { padding: 18px 0 20px; }
+}
+.faq .dijo { margin: 0 0 16px; padding: 0; border: 0; border-radius: 0; }
