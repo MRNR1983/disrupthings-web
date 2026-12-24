@@ -199,7 +199,7 @@
         [
           "Cada mes",
           "Operación",
-          "Si nos pasamos de la fecha, el primer mes de mantenimiento es gratis.",
+          "Queda en marcha y le damos mantenimiento.",
           "feliz|¡Ya funciona! Cada mes revisamos que siga así."
         ]
       ],
@@ -419,7 +419,7 @@
           "Week 2",
           "Build",
           "We connect it to the tools you already use.",
-          "guino|This week is on us. Have a coffee for me."
+          "guino|This week it's our turn to work. Have a coffee for me."
         ],
         [
           "Week 3",
@@ -430,7 +430,7 @@
         [
           "Every month",
           "Operation",
-          "If we miss the date, the first month of maintenance is free.",
+          "It stays running and we maintain it.",
           "feliz|It works! Every month we check that it stays that way."
         ]
       ],
@@ -668,7 +668,7 @@
         [
           "Todo mês",
           "Operação",
-          "Se passarmos da data, o primeiro mês de manutenção é grátis.",
+          "Fica funcionando e nós fazemos a manutenção.",
           "feliz|Já funciona! Todo mês conferimos se continua assim."
         ]
       ],
@@ -899,7 +899,7 @@
         [
           "Каждый месяц",
           "Работа",
-          "Если не уложимся в срок, первый месяц обслуживания бесплатно.",
+          "Всё работает, а мы обслуживаем.",
           "feliz|Всё работает! Каждый месяц проверяем, что так и остаётся."
         ]
       ],
