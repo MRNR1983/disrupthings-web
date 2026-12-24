@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122410"
+CSS_V = "2026122413"
 FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
@@ -321,7 +321,7 @@ def lab_panel(lang, desde):
       {titular(lang, 'laboratorio', 'h1')}
       <div class="hueco" aria-hidden="true"></div>
       <div class="head"><p class="sub">{escape(PORTADA[lang]['paginas']['lab']['sub'])}</p></div>
-      <a class="destacado" data-emo="triste"{dice(VOZ[lang]['turnos'])} href="{ruta(desde, TURNOS['pagina'])}"{extra} data-foco>
+      <a class="destacado" data-emo="atento"{dice(VOZ[lang]['turnos'])} href="{ruta(desde, TURNOS['pagina'])}"{extra} data-foco>
         <span><span class="label live">{escape(d['status'])}</span><strong class="nombre">{escape(d['title'])}</strong></span>
         <span><span class="texto">{escape(d['lead'])}</span><span class="ir">{escape(d['go'])}</span></span>
       </a>
@@ -387,7 +387,7 @@ def auto_panel(lang, desde):
 def como_panel(lang):
     ini = PORTADA[lang]["inicio"]
     pasos = "\n".join(
-        f'        <li data-paso="{escape(voz, quote=True)}"><span class="label">{escape(cuando)}</span><div><h3><button type="button">{escape(h)}</button></h3><p>{escape(d)}</p><p class="dijo"><b>{escape(VOZ[lang]["nombre"])}</b>{escape(voz)}</p></div></li>'
+        f'        <li data-paso="{escape(voz, quote=True)}"><span class="label">{escape(cuando)}</span><div><h3><button type="button">{escape(h)}</button></h3><p>{escape(d)}</p><p class="dijo"><b>{escape(VOZ[lang]["nombre"])}</b>{escape(voz.split("|", 1)[-1])}</p></div></li>'
         for cuando, h, d, voz in ini["como"]
     )
     return f"""    <section data-name="{escape(ini['como_nombre'])}" class="panel block pagina izquierda" data-pose="como" id="{ini['anclas']['como']}"><div class="pin">

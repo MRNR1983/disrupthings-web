@@ -18,13 +18,14 @@ Sitio estático de Disrupthings en español, inglés, portugués y ruso. Rama de
 - `tools/robot/esculpir.py`: cuerpo de Disruptor, genera `assets/androide.bin`.
 - `assets/puntos.js`: puntos del fondo en espiral de phi. `assets/portada.js`: ajuste de títulos y menú. `assets/site.js`: idiomas y transición entre páginas.
 - En `disruptor.json`, el texto entre `[[ ]]` abre la agenda.
+- Cada frase de Disruptor lleva su cara antes de `|`: `feliz` (amable), `guino` (chiste), `atento` (dato serio), `sorpresa`, `enojado` y `roto`.
 
 ## Decisiones de diseño
 
 - Consultoría va primero en todo. La portada es la entrada general; Laboratorio es la entrada desde redes.
 - Color DS (`--dot`): voz de Disruptor, puntos ortográficos y detalles de temporada. Nada más.
 - Disruptor cruza texto sólo mientras se mueve. Su globo nunca tapa letras ni botones; si no cabe, no sale.
-- Dice cosas útiles, con humor ligero. No presume actitud.
+- Primero explica y luego el chiste, en frases cortas que se entiendan sin contexto. Nunca suena grosero ni presume actitud.
 - Un detalle por temporada, por fecha. Se prueba con `?temporada=navidad`, `cumple` o `primavera`.
 - Los puntos del fondo casi no se ven.
 

@@ -528,11 +528,11 @@ function iniciar(host, datos) {
 
   const CARAS = {
     neutro: { izq: 1, w: 2.6, g: 3, c: -0.5, t: 0.15, y: 0, mw: 2, mc: 0, mg: 0.1, r: 226, v: 240, a: 255 },
-    feliz: { izq: 1, w: 3, g: 2.6, c: -2, t: 0.2, y: 0, mw: 3.6, mc: 1.5, mg: 1.2, r: 240, v: 248, a: 255 },
+    feliz: { izq: 1, w: 3.4, g: 2.8, c: -3, t: 0.2, y: 0, mw: 5, mc: 2.6, mg: 1.7, r: 240, v: 248, a: 255 },
     triste: { izq: 1, w: 2.8, g: 1.6, c: 0, t: -0.4, y: 1.4, mw: 2, mc: 0, mg: 0.1, r: 150, v: 176, a: 214 },
-    enojado: { izq: 1, w: 3, g: 2.8, c: 0, t: 1.8, y: 0, mw: 3.8, mc: 0, mg: 1.2, r: 255, v: 79, a: 159 },
-    sorpresa: { izq: 1, w: 1.2, g: 4.4, c: 0, t: 0, y: -0.4, mw: 2, mc: 0, mg: 0.1, r: 240, v: 248, a: 255 },
-    guino: { izq: 1, w: 2.9, g: 2.5, c: 0, t: 0.4, y: 0, mw: 3, mc: 0.9, mg: 1.2, r: 240, v: 248, a: 255 },
+    enojado: { izq: 1, w: 3, g: 2.8, c: 0, t: 2.3, y: 0, mw: 4, mc: -1.3, mg: 1.7, r: 255, v: 79, a: 159 },
+    sorpresa: { izq: 1, w: 1.2, g: 4.8, c: 0, t: 0, y: -0.4, mw: 1.5, mc: 0, mg: 2.4, r: 240, v: 248, a: 255 },
+    guino: { izq: 1, w: 2.9, g: 2.9, c: 0, t: 0.4, y: 0, mw: 4.4, mc: 2, mg: 1.7, r: 240, v: 248, a: 255 },
     roto: { izq: 1, w: 2.4, g: 1.2, c: 0, t: 0, y: 0, mw: 2, mc: 0, mg: 0.1, r: 226, v: 240, a: 255 },
     atento: { izq: 1, w: 2.8, g: 3, c: 0, t: 0.3, y: 0, mw: 2, mc: 0, mg: 0.1, r: 226, v: 240, a: 255 }
   };
@@ -574,6 +574,11 @@ function iniciar(host, datos) {
     bajada = scrollY;
     desde = performance.now();
     mover();
+  }
+  let suya = 0;
+  function aparte(cual) {
+    decir(cual);
+    suya = performance.now() + 4200;
   }
   function pronuncia(texto) {
     if (!texto) return;
@@ -633,13 +638,14 @@ function iniciar(host, datos) {
     if (clave === "como" && !chico && ahora - estable > 450) {
       const r = metodo.s.getBoundingClientRect();
       const n = Math.max(0, Math.min(pasos.length - 1, Math.floor((-r.top / Math.max(1, r.height - h)) * pasos.length)));
-      if (n !== etapa || frase !== pasos[n].dataset.paso) {
+      if (n !== etapa || (frase !== pasos[n].dataset.paso && ahora > suya)) {
         etapa = n;
         pasos.forEach((p, i) => { p.classList.toggle("activa", i === n); p.classList.toggle("hecho", i < n); });
         pronuncia(pasos[n].dataset.paso);
       }
     }
     if (globo.matches(":hover")) desde = Math.max(desde, ahora - 1200);
+    if (clave && (chico ? clave !== "portada" && fija === clave : clave === "contacto") && dichas.has(clave) && frase !== voces[clave][0] && ahora - desde > 5000) pronuncia(voces[clave][0]);
     const lleva = ahora - desde;
     const llegando = clave === "como" && !chico && metodo.s.getBoundingClientRect().top > h * 0.24;
     const vive = frase && !llegando && (((clave === "como" || clave === "contacto") && !chico) || (chico && clave !== "portada" ? Boolean(clave) && fija === clave : lleva < (frase.includes("[[") ? 6500 : 2600) + frase.length * 70));
@@ -650,7 +656,7 @@ function iniciar(host, datos) {
     if (!vive) return;
     if (escrita !== frase) {
       escrita = frase;
-      dicho.replaceChildren(...frase.split(/\[\[|\]\]/).map((t, i) => {
+      dicho.replaceChildren(...frase.slice(frase.indexOf("|") + 1).split(/\[\[|\]\]/).map((t, i) => {
         if (i % 2 === 0) return document.createTextNode(t);
         const a = document.createElement("a");
         a.href = voces.agendar;
@@ -1013,7 +1019,8 @@ function iniciar(host, datos) {
       chispas.instanceMatrix.needsUpdate = true;
     }
     const destello = vuelo < 0.4 ? 1 - vuelo / 0.4 : 0;
-    const siente = ahora < hasta ? arrebato : humor;
+    const gesticula = frase.includes("|") && globo.classList.contains("dice") ? frase.split("|")[0] : "";
+    const siente = ahora < hasta ? arrebato : gesticula || humor;
     const empuje = ahora < hasta ? 1 : 0.38;
     Object.keys(peso).forEach((c) => { peso[c] += ((c === siente ? empuje : siente === "roto" && c === "triste" ? 0.8 : 0) - peso[c]) * (parado() ? 1 : 1 - Math.exp(-dt / 130)); });
     const pleno = (c) => limite((peso[c] - 0.4) / 0.6);
@@ -1234,10 +1241,12 @@ function iniciar(host, datos) {
       estallo = t;
       pulso = 1;
       sentir("roto", 3500);
+      aparte("roto");
     } else if (golpes >= 4) {
       golpes = 0;
       cae();
-    } else if (golpes === 3) sentir("enojado", 1500);
+      aparte("caida");
+    } else if (golpes === 3) { sentir("enojado", 2600); aparte("muchas"); }
     else if (z === "cabeza") { sentir(golpes % 2 ? "guino" : "sorpresa", 1800); decir(chico && seccion === "portada" ? "movil" : seccion); }
     else {
       sentir("feliz", 2400);

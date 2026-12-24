@@ -157,37 +157,37 @@
           "Día 1",
           "Diagnóstico",
           "30 minutos por videollamada para escoger una tarea.",
-          "Tú hablas y nosotros escuchamos. Yo también, no tengo boca para interrumpir."
+          "feliz|Nos cuentas qué te quita tiempo. Yo tomo nota de todo."
         ],
         [
           "2 días hábiles",
           "Propuesta",
           "Alcance, fecha y precio cerrado por escrito.",
-          "Todo por escrito. Mi memoria es buena, pero el papel no se reinicia."
+          "feliz|Te mandamos la fecha y el precio por escrito. Sin sorpresas."
         ],
         [
           "Semana 1",
           "Diseño",
           "Ves un prototipo con tus datos reales.",
-          "Si algo no te gusta, dilo ahora. En la semana 3 me pongo sentimental."
+          "guino|Te enseñamos cómo va a quedar. Si no te gusta, lo cambiamos y nadie llora."
         ],
         [
           "Semana 2",
           "Construcción",
           "Lo conectamos con las herramientas que ya usas.",
-          "Esta semana no duermo. Bueno, nunca duermo."
+          "guino|Esta semana nos toca a nosotros. Tú tómate un café por mí."
         ],
         [
           "Semana 3",
           "Pruebas",
           "Tu equipo lo prueba y aprueba lo importante.",
-          "Intenten romperlo. A mí me rompen a cada rato y aquí sigo."
+          "sorpresa|Tu equipo lo prueba y le pica a todo. Si algo falla, lo arreglamos."
         ],
         [
           "Cada mes",
           "Operación",
           "Si nos pasamos de la fecha, el primer mes de mantenimiento es gratis.",
-          "Ya trabaja solo. Yo regreso a posar con el teléfono."
+          "feliz|¡Ya funciona! Cada mes revisamos que siga así."
         ]
       ],
       "contacto": "Contacto",
@@ -373,37 +373,37 @@
           "Day 1",
           "Diagnosis",
           "30 minutes by video call to choose one task.",
-          "You talk, we listen. Me too: I have no mouth to interrupt with."
+          "feliz|You tell us what eats your time. I write it all down."
         ],
         [
           "2 business days",
           "Proposal",
           "Scope, date and fixed price in writing.",
-          "Everything in writing. My memory is good, but paper never reboots."
+          "feliz|We send you the date and the price in writing. No surprises."
         ],
         [
           "Week 1",
           "Design",
           "You see a prototype with your real data.",
-          "If you don't like something, say it now. By week 3 I get sentimental."
+          "guino|We show you how it will look. If you don't like it, we change it and nobody cries."
         ],
         [
           "Week 2",
           "Build",
           "We connect it to the tools you already use.",
-          "I don't sleep this week. Well, I never sleep."
+          "guino|This week is on us. Have a coffee for me."
         ],
         [
           "Week 3",
           "Testing",
           "Your team tries it and approves what matters.",
-          "Try to break it. People break me all the time and I'm still here."
+          "sorpresa|Your team tries it and clicks everything. If something fails, we fix it."
         ],
         [
           "Every month",
           "Operation",
           "If we miss the date, the first month of maintenance is free.",
-          "It works on its own now. I'll go back to posing with the phone."
+          "feliz|It works! Every month we check that it stays that way."
         ]
       ],
       "contacto": "Contact",
@@ -432,10 +432,10 @@
     }
   },
   "emociones": [
-    "guino",
     "feliz",
-    "triste",
+    "guino",
     "atento",
+    "feliz",
     "feliz"
   ],
   "pt": {
@@ -596,37 +596,37 @@
           "Dia 1",
           "Diagnóstico",
           "30 minutos por videochamada para escolher uma tarefa.",
-          "Você fala e nós escutamos. Eu também: não tenho boca para interromper."
+          "feliz|Você conta o que toma o seu tempo. Eu anoto tudo."
         ],
         [
           "2 dias úteis",
           "Proposta",
           "Escopo, data e preço fechado por escrito.",
-          "Tudo por escrito. A minha memória é boa, mas o papel não reinicia."
+          "feliz|Enviamos a data e o preço por escrito. Sem surpresas."
         ],
         [
           "Semana 1",
           "Design",
           "Você vê um protótipo com os seus dados reais.",
-          "Se não gostar de algo, diga agora. Na semana 3 eu fico sentimental."
+          "guino|Mostramos como vai ficar. Se você não gostar, mudamos e ninguém chora."
         ],
         [
           "Semana 2",
           "Construção",
           "Conectamos com as ferramentas que você já usa.",
-          "Esta semana eu não durmo. Bom, eu nunca durmo."
+          "guino|Esta semana é com a gente. Tome um café por mim."
         ],
         [
           "Semana 3",
           "Testes",
           "A sua equipe testa e aprova o que importa.",
-          "Tentem quebrar. Me quebram o tempo todo e continuo aqui."
+          "sorpresa|A sua equipe testa e clica em tudo. Se algo falhar, consertamos."
         ],
         [
           "Todo mês",
           "Operação",
           "Se passarmos da data, o primeiro mês de manutenção é grátis.",
-          "Já trabalha sozinho. Eu volto a posar com o telefone."
+          "feliz|Já funciona! Todo mês conferimos se continua assim."
         ]
       ],
       "contacto": "Contato",
@@ -812,37 +812,37 @@
           "День 1",
           "Диагностика",
           "30 минут по видеосвязи, чтобы выбрать одну задачу.",
-          "Вы говорите, мы слушаем. Я тоже: перебивать мне нечем, рта нет."
+          "feliz|Вы рассказываете, что отнимает время. Я всё записываю."
         ],
         [
           "2 рабочих дня",
           "Предложение",
           "Объём, дата и твёрдая цена в письменном виде.",
-          "Всё письменно. Память у меня хорошая, но бумага не перезагружается."
+          "feliz|Присылаем дату и цену в письменном виде. Без сюрпризов."
         ],
         [
           "Неделя 1",
           "Проектирование",
           "Вы видите прототип на своих реальных данных.",
-          "Если что-то не нравится, скажите сейчас. К третьей неделе я становлюсь сентиментальным."
+          "guino|Показываем, как всё будет выглядеть. Не понравится — поменяем, и никто не заплачет."
         ],
         [
           "Неделя 2",
           "Разработка",
           "Подключаем к инструментам, которые вы уже используете.",
-          "На этой неделе я не сплю. Впрочем, я никогда не сплю."
+          "guino|Эта неделя за нами. Выпейте кофе и за меня."
         ],
         [
           "Неделя 3",
           "Проверка",
           "Ваша команда пробует и утверждает важное.",
-          "Попробуйте сломать. Меня ломают постоянно, а я всё ещё здесь."
+          "sorpresa|Ваша команда пробует и нажимает на всё. Если что-то сломается, починим."
         ],
         [
           "Каждый месяц",
           "Работа",
           "Если не уложимся в срок, первый месяц обслуживания бесплатно.",
-          "Дальше работает само. А я пойду позировать с телефоном."
+          "feliz|Всё работает! Каждый месяц проверяем, что так и остаётся."
         ]
       ],
       "contacto": "Контакты",
