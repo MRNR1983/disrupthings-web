@@ -28,6 +28,8 @@ Sitio estático de Disrupthings en español, inglés, portugués y ruso. Rama de
 - Primero explica y luego el chiste, en frases cortas que se entiendan sin contexto. Nunca suena grosero ni presume actitud.
 - Un detalle por temporada, por fecha. Se prueba con `?temporada=navidad`, `cumple` o `primavera`.
 - Los puntos del fondo casi no se ven.
+- Menús fijos: en computadora uno arriba con todo; en celular, logo e idioma arriba y secciones abajo.
+- La vista previa abre directo por idioma o sección con `#en`, `#pt`, `#ru`, `#lab`, `#consultoria` y `#turnos` al final del enlace.
 
 ## Trabajar
 

@@ -494,3 +494,7 @@ html.home { scroll-padding-top: 0; }
   html:lang(ru) .revista .hueco { height: min(80vw, 34svh, 330px); }
   html:lang(ru) .revista .actions .btn { padding-inline: 9px; font-size: 0.78rem; }
 }
+@media (max-width: 1000px) { .guia { max-width: calc(100vw - 16px); justify-content: center; } }
+@media (max-width: 440px) { .guia a { padding-inline: clamp(6px, 2.4vw, 11px); font-size: clamp(0.74rem, 3.35vw, 0.86rem); } }
+@media (max-width: 1000px) and (max-height: 790px) { .revista .hueco { height: min(80vw, 37svh, 340px); } }
+@media (max-width: 380px) { .revista .actions { gap: 6px; } .revista .actions .btn { padding-inline: 9px; font-size: 0.75rem; } .revista .hueco { height: 34svh; } }
