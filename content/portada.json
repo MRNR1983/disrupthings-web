@@ -65,6 +65,10 @@
           "soluciones para tu empresa",
           "o productos para todos"
         ]
+      ],
+      "muestra": [
+        "Laboratorio",
+        "lo que ya puedes usar o probar"
       ]
     },
     "dos": {
@@ -200,7 +204,8 @@
         "Copiado",
         "Selecciona y copia"
       ],
-      "feliz": "Feliz 2027."
+      "feliz": "Feliz 2027.",
+      "ver_lab": "Ver todo el laboratorio"
     },
     "paginas": {
       "cons": {
@@ -281,6 +286,10 @@
           "solutions for your company,",
           "or products for everyone"
         ]
+      ],
+      "muestra": [
+        "Lab",
+        "what you can already use or try"
       ]
     },
     "dos": {
@@ -416,7 +425,8 @@
         "Copied",
         "Select and copy"
       ],
-      "feliz": "Happy 2027."
+      "feliz": "Happy 2027.",
+      "ver_lab": "See the whole lab"
     },
     "paginas": {
       "cons": {
@@ -508,6 +518,10 @@
           "soluções para a sua empresa",
           "ou produtos para todos"
         ]
+      ],
+      "muestra": [
+        "Laboratório",
+        "o que você já pode usar ou testar"
       ]
     },
     "dos": {
@@ -639,7 +653,8 @@
         "Copiado",
         "Selecione e copie"
       ],
-      "feliz": "Feliz 2027."
+      "feliz": "Feliz 2027.",
+      "ver_lab": "Ver todo o laboratório"
     },
     "paginas": {
       "cons": {
@@ -724,6 +739,10 @@
           "решения для вашей компании",
           "или продукты для всех"
         ]
+      ],
+      "muestra": [
+        "Лаборатория",
+        "что уже можно использовать или попробовать"
       ]
     },
     "dos": {
@@ -855,7 +874,8 @@
         "Скопировано",
         "Выделите и скопируйте"
       ],
-      "feliz": "С Новым 2027 годом."
+      "feliz": "С Новым 2027 годом.",
+      "ver_lab": "Вся лаборатория"
     },
     "paginas": {
       "cons": {
@@ -869,5 +889,9 @@
         "sub": "Здесь примеры нашей работы. Видим задачу, которая повторяется, и создаём решение; у каждого продукта указано, на каком он этапе."
       }
     }
-  }
+  },
+  "muestra": [
+    "escuelas",
+    "legal"
+  ]
 }

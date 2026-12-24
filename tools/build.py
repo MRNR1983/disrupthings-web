@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122418"
+CSS_V = "2026122419"
 FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
@@ -303,7 +303,7 @@ def turnos_page():
 """
 
 
-def lab_panel(lang, desde):
+def lab_panel(lang, desde, muestra=False):
     ui = DATA["ui"][lang]
     cards = "\n".join(
         f"""        <div class="pieza" data-emo="{p['emocion']}"{dice(VOZ[lang]['etapas'][p[lang]['status']])}>
@@ -312,21 +312,25 @@ def lab_panel(lang, desde):
           <p>{escape(p[lang]['lead'])}</p>
           <a href="{ruta(desde, page_path(lang, p))}">{escape(ui['more'])}</a>
         </div>"""
-        for p in VISIBLES
+        for p in VISIBLES if not muestra or p["id"] in PORTADA["muestra"]
     )
     d = DATA["destacado"][lang]
     extra = "" if lang == "es" else ' hreflang="es-MX"'
-    return f"""    <section data-name="{escape(ui['section'])}" class="panel block pagina izquierda" data-pose="laboratorio" id="lab"><div class="pin">
-      {titular(lang, 'laboratorio', 'h1')}
+    todo = ruta(desde, PORTADA[lang]["paginas"]["lab"]["pagina"])
+    marca = f' data-menu="{todo}"' if muestra else ' id="lab"'
+    sub = "" if muestra else f'<div class="head"><p class="sub">{escape(PORTADA[lang]["paginas"]["lab"]["sub"])}</p></div>'
+    ver = f'\n      <div class="actions"><a class="btn ghost" href="{todo}">{escape(PORTADA[lang]["inicio"]["ver_lab"])}</a></div>' if muestra else ""
+    return f"""    <section data-name="{escape(ui['section'])}" class="panel block pagina izquierda{" muestra" if muestra else ""}" data-pose="laboratorio"{marca}><div class="pin">
+      {titular(lang, 'muestra' if muestra else 'laboratorio', 'h2' if muestra else 'h1')}
       <div class="hueco" aria-hidden="true"></div>
-      <div class="head"><p class="sub">{escape(PORTADA[lang]['paginas']['lab']['sub'])}</p></div>
+      {sub}
       <a class="destacado" data-emo="atento"{dice(VOZ[lang]['turnos'])} href="{ruta(desde, TURNOS['pagina'])}"{extra} data-foco>
         <span><span class="label live">{escape(d['status'])}</span><strong class="nombre">{escape(d['title'])}</strong></span>
         <span><span class="texto">{escape(d['lead'])}</span><span class="ir">{escape(d['go'])}</span></span>
       </a>
       <div class="cols c3">
 {cards}
-      </div>
+      </div>{ver}
     </div></section>"""
 
 
@@ -476,7 +480,7 @@ def pagina_viva(lang, aqui):
         head = cabeza(lang, desde, ini["meta"], ini["descripcion"], alts, og_desc=ini["og"], clase=' class="home"')
         cuerpo = [hero_panel(lang, desde), dos_panel(lang, desde)]
         tema = None
-    cuerpo += [como_panel(lang), contacto_panel(lang, desde, tema)]
+    cuerpo += [como_panel(lang)] + ([] if aqui else [lab_panel(lang, desde, True)]) + [contacto_panel(lang, desde, tema)]
     paneles = "\n\n".join(cuerpo)
     return desde, f"""{head}
 <body class="home">

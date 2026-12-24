@@ -31,14 +31,14 @@
   var grupos = [".guia a", ".top nav > a"].map(function (c) {
     return Array.prototype.map.call(document.querySelectorAll(c), function (a) {
       var h = a.getAttribute("href");
-      return { a: a, d: h.charAt(0) === "#" ? document.getElementById(h.slice(1)) : null };
+      return { a: a, d: h.charAt(0) === "#" ? document.getElementById(h.slice(1)) : document.querySelector("[data-menu=\"" + h + "\"]") };
     });
   });
   function marcar() {
     var medio = window.innerHeight * 0.5;
     grupos.forEach(function (g) {
       var activo = null;
-      g.forEach(function (x) { if (x.d && x.d.getBoundingClientRect().top < medio) activo = x; });
+      g.forEach(function (x) { if (x.d && x.d.getBoundingClientRect().top < medio && (!activo || x.d.getBoundingClientRect().top > activo.d.getBoundingClientRect().top)) activo = x; });
       g.forEach(function (x) {
         if (x === activo) x.a.setAttribute("aria-current", "true");
         else x.a.removeAttribute("aria-current");
