@@ -228,6 +228,10 @@
         "titulo": "Laboratorio de IA: nuestros productos",
         "sub": "Aquí están las muestras de nuestro trabajo. Vemos un problema que se repite y construimos la solución; cada producto dice en qué etapa va."
       }
+    },
+    "trailer": {
+      "boton": "Ver tráiler",
+      "cerrar": "Cerrar"
     }
   },
   "en": {
@@ -459,6 +463,10 @@
         "titulo": "AI lab: our products",
         "sub": "These are samples of our work. We see a problem that repeats and build the solution; each product says what stage it is in."
       }
+    },
+    "trailer": {
+      "boton": "Watch the trailer",
+      "cerrar": "Close"
     }
   },
   "emociones": [
@@ -697,6 +705,10 @@
         "titulo": "Laboratório de IA: os nossos produtos",
         "sub": "Aqui estão as amostras do nosso trabalho. Vemos um problema que se repete e construímos a solução; cada produto diz em que etapa está."
       }
+    },
+    "trailer": {
+      "boton": "Ver trailer",
+      "cerrar": "Fechar"
     }
   },
   "ru": {
@@ -928,6 +940,10 @@
         "titulo": "Лаборатория ИИ: наши продукты",
         "sub": "Здесь примеры нашей работы. Видим задачу, которая повторяется, и создаём решение; у каждого продукта указано, на каком он этапе."
       }
+    },
+    "trailer": {
+      "boton": "Смотреть трейлер",
+      "cerrar": "Закрыть"
     }
   },
   "muestra": [

@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122444"
+CSS_V = "2026122446"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -335,6 +335,11 @@ def lab_panel(lang, desde, muestra=False):
     todo = ruta(desde, PORTADA[lang]["paginas"]["lab"]["pagina"])
     marca = f' data-menu="{todo}"' if muestra else ' id="lab"'
     sub = "" if muestra else f'<div class="head"><p class="sub">{escape(PORTADA[lang]["paginas"]["lab"]["sub"])}</p></div>'
+    if not muestra:
+        x = PORTADA[lang]["trailer"]
+        video, foto = (ruta(desde, f"assets/trailer/{lang}.{e}") for e in ("mp4", "webp"))
+        sub += f'''
+      <div class="actions tras"><a class="btn ghost ver-trailer" data-emo="guino" href="{video}?v={CSS_V}" data-foto="{foto}?v={CSS_V}" data-cerrar="{escape(x['cerrar'], quote=True)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>{escape(x['boton'])}</a></div>'''
     ver = f'\n      <div class="actions"><a class="btn ghost" href="{todo}">{escape(PORTADA[lang]["inicio"]["ver_lab"])}</a></div>' if muestra else ""
     turnos = f'''      <a class="destacado" data-emo="atento"{dice(VOZ[lang]['turnos'])} href="{ruta(desde, TURNOS['pagina'])}"{extra} data-foco>
         <span><span class="label live">{escape(d['status'])}</span><strong class="nombre">{escape(d['title'])}</strong></span>

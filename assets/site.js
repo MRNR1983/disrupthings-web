@@ -67,3 +67,37 @@
     } catch (e) { fallback(); }
   });
 })();
+
+(function () {
+  var btn = document.querySelector(".ver-trailer");
+  if (!btn || !window.HTMLDialogElement) return;
+  var caja, video;
+  btn.addEventListener("click", function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (!caja) {
+      caja = document.createElement("dialog");
+      caja.className = "trailer";
+      caja.setAttribute("aria-label", btn.textContent.trim());
+      video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.poster = btn.dataset.foto;
+      video.src = btn.href;
+      var x = document.createElement("button");
+      x.type = "button";
+      x.setAttribute("aria-label", btn.dataset.cerrar);
+      x.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      x.addEventListener("click", function () { caja.close(); });
+      caja.append(video, x);
+      caja.addEventListener("click", function (e) { e.stopPropagation(); if (e.target === caja) caja.close(); });
+      caja.addEventListener("close", function () { video.pause(); btn.focus({ preventScroll: true }); });
+      document.body.append(caja);
+    }
+    caja.showModal();
+    video.currentTime = 0;
+    var p = video.play();
+    if (p) p.catch(function () {});
+  });
+})();
