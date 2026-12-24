@@ -1268,8 +1268,9 @@ function iniciar(host, datos) {
     const x = (e.clientX - actual.px) / u;
     if (Math.hypot(x - lugar.x, y - lugar.y) < Math.max(0.21, 16 / u)) return "reactor";
     if (y > 1) return "cabeza";
-    if (y > -0.92 && y < -0.45 && Math.abs(x) < 0.2) return "intimo";
-    return y >= -0.45 && y < 0.24 && Math.abs(x) < 0.3 ? "panza" : "cuerpo";
+    const fino = u > 100;
+    if (y > -0.95 && y < (fino ? -0.52 : -0.64) && Math.abs(x) < (fino ? 0.2 : 0.17)) return "intimo";
+    return y >= (fino ? -0.4 : -0.52) && y < (fino ? 0.24 : 0.16) && Math.abs(x) < (fino ? 0.3 : 0.42) ? "panza" : "cuerpo";
   }
   function espalda(e) {
     const u = actual.pa / ALTO;
