@@ -214,7 +214,8 @@
         "Selecciona y copia"
       ],
       "feliz": "Feliz 2027.",
-      "ver_lab": "Ver todo el laboratorio"
+      "ver_lab": "Ver todo el laboratorio",
+      "viene": "Lo que viene"
     },
     "paginas": {
       "cons": {
@@ -444,7 +445,8 @@
         "Select and copy"
       ],
       "feliz": "Happy 2027.",
-      "ver_lab": "See the whole lab"
+      "ver_lab": "See the whole lab",
+      "viene": "What's coming"
     },
     "paginas": {
       "cons": {
@@ -681,7 +683,8 @@
         "Selecione e copie"
       ],
       "feliz": "Feliz 2027.",
-      "ver_lab": "Ver todo o laboratório"
+      "ver_lab": "Ver todo o laboratório",
+      "viene": "O que vem por aí"
     },
     "paginas": {
       "cons": {
@@ -911,7 +914,8 @@
         "Выделите и скопируйте"
       ],
       "feliz": "С Новым 2027 годом.",
-      "ver_lab": "Вся лаборатория"
+      "ver_lab": "Вся лаборатория",
+      "viene": "Что дальше"
     },
     "paginas": {
       "cons": {

@@ -552,3 +552,10 @@ html:has(#cons) .antes > .foto .voz { right: auto; left: 84%; }
 .voz a.idioma::before { display: none; }
 .destacado.final { margin-top: 28px; }
 .antes { position: absolute; inset: 0 0 auto; height: 100vh; overflow: hidden; z-index: 1; pointer-events: none; }
+.viene ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.viene li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+.viene li:first-child { border-top: 0; }
+.viene li a { text-underline-offset: 3px; }
+.viene li .label { flex: none; font-size: 0.72rem; }
+.viene.ancha { grid-column: 1 / -1; }
+@media (max-width: 1000px) { .viene li a { min-height: 44px; display: inline-flex; align-items: center; } .viene li { padding: 2px 0; align-items: center; } }

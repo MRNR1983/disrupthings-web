@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122434"
+CSS_V = "2026122435"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -316,7 +316,11 @@ def turnos_page():
 def lab_panel(lang, desde, muestra=False):
     ui = DATA["ui"][lang]
     primero = None if lang == "es" else next(p for p in VISIBLES if p["id"] == "escuelas")
-    elegidos = [p for p in VISIBLES if p is not primero and (not muestra or p["id"] in PORTADA["muestra" if lang == "es" else "muestra_fuera"])]
+    elegidos = [p for p in VISIBLES if p is not primero and (p["live"] if not muestra else p["id"] in PORTADA["muestra" if lang == "es" else "muestra_fuera"])]
+    viene = ""
+    if not muestra:
+        filas = "\n".join(f'            <li><a href="{ruta(desde, page_path(lang, p))}"{dice(VOZ[lang]["etapas"][p[lang]["status"]])}>{escape(p[lang]["title"])}</a><span class="label">{escape(p[lang]["status"])}</span></li>' for p in VISIBLES if not p["live"])
+        viene = f'\n        <div class="viene{" ancha" if len(elegidos) % 2 == 0 else ""}">\n          <h2>{escape(PORTADA[lang]["inicio"]["viene"])}</h2>\n          <ul>\n{filas}\n          </ul>\n        </div>'
     cards = "\n".join(
         f"""        <div class="pieza" data-emo="{p['emocion']}"{dice(VOZ[lang]['etapas'][p[lang]['status']])}>
           {status_label(p, lang)}
@@ -350,7 +354,7 @@ def lab_panel(lang, desde, muestra=False):
       {sub}
 {arriba}
       <div class="cols c3">
-{cards}
+{cards}{viene}
       </div>{abajo}{ver}
     </div></section>"""
 
