@@ -632,7 +632,11 @@ function iniciar(host, datos) {
     arrebato = "";
     apunta = null;
   }
+  let sinSitio = 0;
+  const abierta = () => (chico || interno ? null : document.querySelector(".faq details[open]"));
   function hablar(ahora, clave) {
+    const duda = clave === "dos" ? abierta() : null;
+    const responde = duda ? duda.querySelector("summary").dataset.dice : "";
     if (clave !== seccion) {
       seccion = clave;
       estable = ahora;
@@ -663,9 +667,10 @@ function iniciar(host, datos) {
     }
     if (globo.matches(":hover")) desde = Math.max(desde, ahora - 1200);
     if (clave && (chico ? clave !== "portada" && fija === clave : clave === "contacto") && dichas.has(clave) && frase !== voces[clave][0] && ahora - desde > 5000) pronuncia(voces[clave][0]);
+    if (responde && frase !== responde && (!frase || ahora - desde > 2600 + frase.length * 70)) pronuncia(responde);
     const lleva = ahora - desde;
     const llegando = clave === "como" && !chico && metodo.s.getBoundingClientRect().top > h * 0.24;
-    const vive = frase && fuera < 0.02 && !llegando && (((clave === "como" || clave === "contacto") && !chico) || (chico && clave !== "portada" ? Boolean(clave) && fija === clave : lleva < (frase.includes("[[") ? 6500 : 2600) + frase.length * 70));
+    const vive = frase && fuera < 0.02 && !llegando && !(duda && duda.classList.contains("junto") && frase === responde) && ((responde && frase === responde) || ((clave === "como" || clave === "contacto") && !chico) || (chico && clave !== "portada" ? Boolean(clave) && fija === clave : lleva < (frase.includes("[[") ? 6500 : 2600) + frase.length * 70));
     host.toggleAttribute("data-metodo", clave === "como" && !chico);
     host.toggleAttribute("data-dos", clave === "dos" && !chico);
     if (chico) host.toggleAttribute("data-hero", clave === "portada");
@@ -699,10 +704,13 @@ function iniciar(host, datos) {
       leerTextos(ahora);
       const lados = [gx, abajo ? actual.px + 20 : actual.px + lejos, actual.px - lejos - globo.offsetWidth];
       const pruebas = [];
-      (abajo ? [0, 12, -12, 24, -24, 36, -36, 50, -50, 66, 84, 104, 130] : [0, 14, 28, 44, 64, 90, 120, 160, 210, 270, -30]).forEach((d) => lados.forEach((u) => pruebas.push([u, gy + d])));
+      (abajo ? [0, 12, -12, 24, -24, 36, -36, 50, -50, 66, -66, 84, -84, 104, -104, 130, -130, -160, -190] : [0, 14, 28, 44, 64, 90, 120, 160, 210, 270, -30]).forEach((d) => lados.forEach((u) => pruebas.push([u, gy + d])));
       let cual = pruebas[sitio] && libre(...pruebas[sitio]) ? sitio : pruebas.findIndex((p) => libre(...p));
       if (sitio && libre(...pruebas[0])) cual = 0;
       globo.classList.toggle("dice", cual >= 0 && actual.op > 0.8);
+      if (cual >= 0) sinSitio = 0;
+      else if (!sinSitio) sinSitio = ahora;
+      else if (duda && frase === responde && ahora - sinSitio > 350) duda.classList.add("junto");
       if (cual < 0) return;
       sitio = cual;
       [gx, gy] = pruebas[cual];
@@ -856,7 +864,7 @@ function iniciar(host, datos) {
     let m = paginas[0].pose;
     for (let i = 1; i < paginas.length; i++) {
       const t = paginas[i].s.getBoundingClientRect().top / h;
-      const k = curva(limite((1 - t) / 0.62));
+      const k = curva(limite(paginas[i].clave === "como" ? (0.74 - t) / 0.5 : (1 - t) / 0.62));
       if (k > 0) m = mezclar(m, paginas[i].pose, k);
       if (paginas[i].fin && t <= 0) {
         const alto = paginas[i].s.offsetHeight / h - 1;
@@ -1282,6 +1290,11 @@ function iniciar(host, datos) {
     scrollTo({ top: r.top + scrollY + ((Math.min(n, pasos.length - 1) + 0.5) / pasos.length) * (r.height - h), behavior: "instant" });
     mover();
   }
+  document.querySelectorAll(".faq details").forEach((d) => d.addEventListener("toggle", () => {
+    if (d.open) return;
+    d.classList.remove("junto");
+    if (!chico && frase === d.querySelector("summary").dataset.dice) frase = "";
+  }));
   if (metodo) metodo.s.addEventListener("click", (e) => {
     const n = chico ? -1 : pasos.indexOf(e.target.closest("[data-paso]"));
     if (n >= 0) irPaso(n);
