@@ -78,58 +78,67 @@
         {
           "titulo": "Consultoría",
           "que": "Trabajamos en tu empresa: automatizamos lo que se sigue haciendo a mano y dirigimos tu producto por horas o por mes.",
-          "filas": [
-            [
-              "El problema",
-              "Es tuyo."
-            ],
-            [
-              "Recibes",
-              "Una solución hecha sólo para tu operación y tus herramientas."
-            ],
-            [
-              "Cuándo",
-              "Máximo 3 semanas, con fecha fija y precio cerrado."
-            ],
-            [
-              "Ejemplo",
-              "Reportes y conciliaciones que se arman solos."
-            ]
-          ],
           "ir": [
             "@cons",
             "Quiero resolver un problema"
           ],
-          "emo": "guino"
+          "emo": "guino",
+          "dato": [
+            "Cuándo",
+            "Máximo 3 semanas, con fecha fija y precio cerrado."
+          ],
+          "preguntas": [
+            [
+              "¿Qué me entregan?",
+              "atento|Una solución hecha sólo para tu operación, conectada a las herramientas que ya usas."
+            ],
+            [
+              "¿Cuánto cuesta?",
+              "atento|Depende del trabajo. Lo vemos en 30 minutos y el precio queda cerrado por escrito. [[Agenda una llamada]]"
+            ],
+            [
+              "¿Y si mi proyecto es grande?",
+              "feliz|Lo partimos en entregas de 3 semanas, cada una con su fecha. Así no esperas un año para ver algo."
+            ],
+            [
+              "¿La IA decide sola?",
+              "guino|No. Lo importante lo aprueba una persona de tu equipo. Yo propongo, tú mandas ;)"
+            ]
+          ]
         },
         {
           "titulo": "Laboratorio",
           "que": "Inventamos productos. Vemos un problema que se repite en muchas empresas y personas, y construimos la solución.",
-          "filas": [
-            [
-              "La idea",
-              "Es nuestra."
-            ],
-            [
-              "Recibes",
-              "Un producto ya hecho, que sirve igual para muchos."
-            ],
-            [
-              "Cuándo",
-              "Cada producto dice si está disponible o todavía en prueba."
-            ],
-            [
-              "Ejemplo",
-              "Tus turnos rediseñados para la semana laboral de 46 horas, en 10 días hábiles."
-            ]
-          ],
           "ir": [
             "@lab",
             "Quiero ver los productos"
           ],
-          "emo": "feliz"
+          "emo": "feliz",
+          "dato": [
+            "Cuándo",
+            "Cada producto dice si está disponible o todavía en prueba."
+          ],
+          "preguntas": [
+            [
+              "¿En qué es distinto?",
+              "atento|En Consultoría el problema es tuyo. Aquí la idea es nuestra y el producto le sirve a muchos."
+            ],
+            [
+              "¿Ya puedo usar alguno?",
+              "feliz|Sí. Turnos de 46 horas ya está disponible: rediseñamos los turnos de tu empresa en 10 días hábiles."
+            ],
+            [
+              "¿Qué es un piloto?",
+              "atento|Un producto que ya se puede probar. Buscamos a quienes quieran usarlo primero."
+            ],
+            [
+              "¿Puedo proponer una idea?",
+              "guino|Claro. Si le sirve a muchos, va al Laboratorio. Si es sólo para ti, va a Consultoría ;)"
+            ]
+          ]
         }
-      ]
+      ],
+      "pregunta": "Pregúntale a Disruptor"
     },
     "boton2": [
       "@cons",
@@ -299,58 +308,67 @@
         {
           "titulo": "Consulting",
           "que": "We work in your company: we automate what is still done by hand and lead your product by the hour or by the month.",
-          "filas": [
-            [
-              "The problem",
-              "Is yours."
-            ],
-            [
-              "You get",
-              "A solution made only for your operation and your tools."
-            ],
-            [
-              "When",
-              "3 weeks at most, with a fixed date and a fixed price."
-            ],
-            [
-              "Example",
-              "Reports and reconciliations that build themselves."
-            ]
-          ],
           "ir": [
             "@cons",
             "I want to solve a problem"
           ],
-          "emo": "guino"
+          "emo": "guino",
+          "dato": [
+            "When",
+            "3 weeks at most, with a fixed date and a fixed price."
+          ],
+          "preguntas": [
+            [
+              "What do I get?",
+              "atento|A solution made only for your operation, connected to the tools you already use."
+            ],
+            [
+              "How much does it cost?",
+              "atento|It depends on the work. We go over it in 30 minutes and the price is fixed in writing. [[Book a call]]"
+            ],
+            [
+              "What if my project is big?",
+              "feliz|We split it into 3-week deliveries, each with its own date. No waiting a year to see something."
+            ],
+            [
+              "Does the AI decide on its own?",
+              "guino|No. A person on your team approves what matters. I suggest, you're in charge ;)"
+            ]
+          ]
         },
         {
           "titulo": "Lab",
           "que": "We invent products. We see a problem that repeats across many companies and people, and we build the solution.",
-          "filas": [
-            [
-              "The idea",
-              "Is ours."
-            ],
-            [
-              "You get",
-              "A finished product that works the same way for many."
-            ],
-            [
-              "When",
-              "Each product says whether it is available or still being tested."
-            ],
-            [
-              "Example",
-              "Your shifts redesigned for Mexico's 46-hour work week, in 10 business days."
-            ]
-          ],
           "ir": [
             "@lab",
             "I want to see the products"
           ],
-          "emo": "feliz"
+          "emo": "feliz",
+          "dato": [
+            "When",
+            "Each product says whether it is available or still being tested."
+          ],
+          "preguntas": [
+            [
+              "How is it different?",
+              "atento|In Consulting the problem is yours. Here the idea is ours and the product works for many."
+            ],
+            [
+              "Can I use one already?",
+              "feliz|Yes. 46-hour shifts for Mexico is available: we redesign your company's shifts in 10 business days."
+            ],
+            [
+              "What is a pilot?",
+              "atento|A product you can already try. We're looking for people who want to use it first."
+            ],
+            [
+              "Can I suggest an idea?",
+              "guino|Of course. If it helps many, it goes to the Lab. If it's only for you, it goes to Consulting ;)"
+            ]
+          ]
         }
-      ]
+      ],
+      "pregunta": "Ask Disruptor"
     },
     "boton2": [
       "@cons",
@@ -531,58 +549,67 @@
         {
           "titulo": "Consultoria",
           "que": "Trabalhamos na sua empresa: automatizamos o que ainda é feito à mão e dirigimos o seu produto por hora ou por mês.",
-          "filas": [
-            [
-              "O problema",
-              "É seu."
-            ],
-            [
-              "Você recebe",
-              "Uma solução feita só para a sua operação e as suas ferramentas."
-            ],
-            [
-              "Quando",
-              "Máximo de 3 semanas, com data fixa e preço fechado."
-            ],
-            [
-              "Exemplo",
-              "Relatórios e conciliações que se montam sozinhos."
-            ]
-          ],
           "ir": [
             "@cons",
             "Quero resolver um problema"
           ],
-          "emo": "guino"
+          "emo": "guino",
+          "dato": [
+            "Quando",
+            "Máximo de 3 semanas, com data fixa e preço fechado."
+          ],
+          "preguntas": [
+            [
+              "O que eu recebo?",
+              "atento|Uma solução feita só para a sua operação, conectada às ferramentas que você já usa."
+            ],
+            [
+              "Quanto custa?",
+              "atento|Depende do trabalho. Vemos em 30 minutos e o preço fica fechado por escrito. [[Agende uma chamada]]"
+            ],
+            [
+              "E se o meu projeto for grande?",
+              "feliz|Dividimos em entregas de 3 semanas, cada uma com a sua data. Você não espera um ano para ver algo."
+            ],
+            [
+              "A IA decide sozinha?",
+              "guino|Não. O importante é aprovado por uma pessoa da sua equipe. Eu proponho, você manda ;)"
+            ]
+          ]
         },
         {
           "titulo": "Laboratório",
           "que": "Inventamos produtos. Vemos um problema que se repete em muitas empresas e pessoas, e construímos a solução.",
-          "filas": [
-            [
-              "A ideia",
-              "É nossa."
-            ],
-            [
-              "Você recebe",
-              "Um produto pronto, que serve igual para muitos."
-            ],
-            [
-              "Quando",
-              "Cada produto diz se está disponível ou ainda em teste."
-            ],
-            [
-              "Exemplo",
-              "Agentes para escolas: cada família recebe acompanhamento próprio."
-            ]
-          ],
           "ir": [
             "@lab",
             "Quero ver os produtos"
           ],
-          "emo": "feliz"
+          "emo": "feliz",
+          "dato": [
+            "Quando",
+            "Cada produto diz se está disponível ou ainda em teste."
+          ],
+          "preguntas": [
+            [
+              "Qual é a diferença?",
+              "atento|Na Consultoria o problema é seu. Aqui a ideia é nossa e o produto serve para muitos."
+            ],
+            [
+              "Já posso usar algum?",
+              "feliz|Sim. Turnos de 46 horas para o México já está disponível: redesenhamos os turnos em 10 dias úteis."
+            ],
+            [
+              "O que é um piloto?",
+              "atento|Um produto que já dá para testar. Procuramos quem queira usar primeiro."
+            ],
+            [
+              "Posso propor uma ideia?",
+              "guino|Claro. Se serve para muitos, vai para o Laboratório. Se é só para você, vai para a Consultoria ;)"
+            ]
+          ]
         }
-      ]
+      ],
+      "pregunta": "Pergunte ao Disruptor"
     },
     "inicio": {
       "meta": "Disrupthings | Consultoria e laboratório de IA",
@@ -752,58 +779,67 @@
         {
           "titulo": "Консалтинг",
           "que": "Мы работаем в вашей компании: автоматизируем то, что делают вручную, и руководим вашим продуктом почасово или помесячно.",
-          "filas": [
-            [
-              "Задача",
-              "Ваша."
-            ],
-            [
-              "Получаете",
-              "Решение только под ваши процессы и инструменты."
-            ],
-            [
-              "Когда",
-              "Не более 3 недель, с точной датой и твёрдой ценой."
-            ],
-            [
-              "Пример",
-              "Отчёты и сверки, которые собираются сами."
-            ]
-          ],
           "ir": [
             "@cons",
             "Хочу решить задачу"
           ],
-          "emo": "guino"
+          "emo": "guino",
+          "dato": [
+            "Когда",
+            "Не более 3 недель, с точной датой и твёрдой ценой."
+          ],
+          "preguntas": [
+            [
+              "Что я получу?",
+              "atento|Решение только под ваши процессы, связанное с инструментами, которыми вы уже пользуетесь."
+            ],
+            [
+              "Сколько это стоит?",
+              "atento|Зависит от задачи. Разберём её за 30 минут, и цена будет закреплена письменно. [[Запишитесь на звонок]]"
+            ],
+            [
+              "А если проект большой?",
+              "feliz|Делим его на этапы по 3 недели, у каждого своя дата. Ждать результата год не придётся."
+            ],
+            [
+              "ИИ решает сам?",
+              "guino|Нет. Важное утверждает человек из вашей команды. Я предлагаю, вы решаете ;)"
+            ]
+          ]
         },
         {
           "titulo": "Лаборатория",
           "que": "Мы придумываем продукты. Видим задачу, которая повторяется у многих компаний и людей, и создаём решение.",
-          "filas": [
-            [
-              "Идея",
-              "Наша."
-            ],
-            [
-              "Получаете",
-              "Готовый продукт, одинаково полезный многим."
-            ],
-            [
-              "Когда",
-              "У каждого продукта указано, доступен он или ещё проверяется."
-            ],
-            [
-              "Пример",
-              "Агенты для школ: каждая семья получает своё сопровождение."
-            ]
-          ],
           "ir": [
             "@lab",
             "Хочу посмотреть продукты"
           ],
-          "emo": "feliz"
+          "emo": "feliz",
+          "dato": [
+            "Когда",
+            "У каждого продукта указано, доступен он или ещё проверяется."
+          ],
+          "preguntas": [
+            [
+              "В чём разница?",
+              "atento|В консалтинге задача ваша. Здесь идея наша, а продукт полезен многим."
+            ],
+            [
+              "Уже можно чем-то пользоваться?",
+              "feliz|Да. Смены по 46 часов для Мексики уже доступны: перестраиваем смены за 10 рабочих дней."
+            ],
+            [
+              "Что такое пилот?",
+              "atento|Продукт, который уже можно попробовать. Ищем тех, кто хочет начать первым."
+            ],
+            [
+              "Можно предложить идею?",
+              "guino|Конечно. Если полезно многим, это в лабораторию. Если только вам, это в консалтинг ;)"
+            ]
+          ]
         }
-      ]
+      ],
+      "pregunta": "Спросите Disruptor"
     },
     "inicio": {
       "meta": "Disrupthings | Консалтинг и лаборатория ИИ",

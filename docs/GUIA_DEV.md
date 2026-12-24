@@ -57,6 +57,10 @@ Las pruebas usan Playwright con Google Chrome. `ver.py` revisa todas las página
 - Probar en un teléfono real, incluida la mirada por inclinación.
 - Revisión de portugués y ruso por una persona nativa.
 
+## Lados
+
+Disruptor alterna de lado para balancear. `lados` en `pagina_viva` (tools/build.py) dice qué secciones lo llevan a la izquierda.
+
 ## Arranque y toques
 
 - La foto de Disruptor (`assets/pose/`) se ve mientras carga el 3D y se queda si falla. Si cambia el robot: borrar las fotos y correr `python3 tools/pruebas/fotos.py`.

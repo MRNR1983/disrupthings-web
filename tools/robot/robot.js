@@ -587,14 +587,14 @@ function iniciar(host, datos) {
     desde = performance.now();
     mover();
   }
-  const LEIBLE = "h1 .atras, h1 .frente, h2 .atras, h2 .frente, h2, h3, p, li a, dt, dd, .label, .btn, .actions a, .lado a, .guia, .top, .pasos li";
+  const LEIBLE = "h1 .atras, h1 .frente, h2 .atras, h2 .frente, h2, h3, p, li a, dt, dd, summary, .label, .btn, .actions a, .lado a, .guia, .top, .pasos li";
   function leerTextos(ahora) {
     if (ahora - medido < 160) return;
     medido = ahora;
     textos = [];
     const r = document.createRange();
     document.querySelectorAll(LEIBLE).forEach((e) => {
-      if (host.contains(e)) return;
+      if (host.contains(e) || (!chico && e.closest("details") && !e.matches("summary"))) return;
       const q = e.getBoundingClientRect();
       if (q.bottom < 0 || q.top > h || !q.width) return;
       if (e.matches(".btn, .guia, .top, .pasos li")) { textos.push(q); return; }
@@ -650,6 +650,7 @@ function iniciar(host, datos) {
     const llegando = clave === "como" && !chico && metodo.s.getBoundingClientRect().top > h * 0.24;
     const vive = frase && fuera < 0.02 && !llegando && (((clave === "como" || clave === "contacto") && !chico) || (chico && clave !== "portada" ? Boolean(clave) && fija === clave : lleva < (frase.includes("[[") ? 6500 : 2600) + frase.length * 70));
     host.toggleAttribute("data-metodo", clave === "como" && !chico);
+    host.toggleAttribute("data-dos", clave === "dos" && !chico);
     if (chico) host.toggleAttribute("data-hero", clave === "portada");
     else host.removeAttribute("data-hero");
     globo.classList.toggle("dice", Boolean(vive && actual.op > 0.8));
@@ -674,14 +675,14 @@ function iniciar(host, datos) {
     const t = letrero && !chico && letrero.getBoundingClientRect();
     if (t && x < t.right + 12 && x + globo.offsetWidth > t.left && y < t.bottom + 8) y = t.bottom + 8;
     const abajo = clave === "dos" && !chico;
-    const xd = actual.px + (ladoDedo > 0 && dedo > 0.3 ? actual.pa * 0.07 + 14 : -actual.pa * 0.07 - 14 - globo.offsetWidth);
+    const xd = actual.px + actual.pa * 0.09 + 8;
     let gx = abajo ? xd : x;
-    let gy = abajo ? h - globo.offsetHeight - 22 : y;
+    let gy = abajo ? actual.py + actual.pa * 0.03 - globo.offsetHeight : y;
     if (!chico && !interno) {
       leerTextos(ahora);
-      const lados = [gx, actual.px + lejos, actual.px - lejos - globo.offsetWidth];
+      const lados = [gx, abajo ? actual.px + 20 : actual.px + lejos, actual.px - lejos - globo.offsetWidth];
       const pruebas = [];
-      [0, 14, 28, 44, 64, 90, 120, 160, 210, 270, -30].forEach((d) => lados.forEach((u) => pruebas.push([u, gy + (abajo ? -d : d)])));
+      (abajo ? [0, 12, -12, 24, -24, 36, -36, 50, -50, 66, 84, 104, 130] : [0, 14, 28, 44, 64, 90, 120, 160, 210, 270, -30]).forEach((d) => lados.forEach((u) => pruebas.push([u, gy + d])));
       let cual = pruebas[sitio] && libre(...pruebas[sitio]) ? sitio : pruebas.findIndex((p) => libre(...p));
       if (sitio && libre(...pruebas[0])) cual = 0;
       globo.classList.toggle("dice", cual >= 0 && actual.op > 0.8);
@@ -759,18 +760,20 @@ function iniciar(host, datos) {
 
   const POSES = {
     portada: { x: 0.5, alto: 0.66, yaw: -0.3, cab: 0.14, pit: 0.02, ext: 0, tel: 0, fin: 0, foc: 0, izq: [0.04, -0.12, -0.2, 0.04], der: [-0.02, 0.12, -0.26, -0.04] },
-    dos: { x: 0.86, alto: 0.64, yaw: -0.34, cab: 0.08, pit: 0.04, ext: 0, tel: 0, fin: 0.15, foc: 0, izq: [0.04, -0.12, -0.2, 0.04], der: [-0.02, 0.12, -0.26, -0.04] },
+    dos: { x: 0.5, alto: 0.56, yaw: -0.12, cab: 0.02, pit: 0.04, ext: 0, tel: 0, fin: 0.15, foc: 0, izq: [0.04, -0.12, -0.2, 0.04], der: [-0.02, 0.12, -0.26, -0.04] },
     laboratorio: { x: 0.86, alto: 0.6, yaw: -0.28, cab: -0.16, pit: 0.08, ext: 0, tel: 0, fin: 0.3, foc: 0, izq: [0.04, -0.12, -0.2, 0.04], der: [-0.02, 0.12, -0.26, -0.04] },
     automatizaciones: { x: 0.17, alto: 0.64, yaw: 0.62, cab: -0.1, pit: 0.26, ext: 0.6, tel: 0, fin: 0.6, foc: 0, izq: [-0.3, -0.06, -1.2, 0.22], der: [-0.3, 0.06, -1.2, -0.22] },
     como: { x: 0.84, alto: 0.64, yaw: -0.4, cab: 0.1, pit: 0.02, ext: 0, tel: 0, fin: 0.8, foc: 0, izq: [0.04, -0.12, -0.2, 0.04], der: [-0.02, 0.12, -0.26, -0.04] },
     contacto: { x: 0.83, alto: 0.64, yaw: -0.3, cab: 0.06, pit: 0.02, ext: 0, tel: 1, fin: 1, foc: 0, izq: [0.04, -0.14, -0.2, 0.04], der: [-0.5, 0.12, -1.75, -0.1] }
   };
+  Object.values(POSES).forEach((p) => { p.suelo = 0.82; });
   const AVANCE = {
     automatizaciones: Object.assign({}, POSES.automatizaciones, { ext: 1 }),
     como: Object.assign({}, POSES.como, { alto: 1.12, x: 0.85, yaw: -0.1, foc: 1 })
   };
   const raiz = document.documentElement;
-  const paginas = Array.from(document.querySelectorAll("[data-pose]")).map((s) => ({ s, h: s.querySelector(".hueco"), pose: POSES[s.dataset.pose], fin: AVANCE[s.dataset.pose], clave: s.dataset.pose, partes: Array.from(s.querySelectorAll(".destacado, .cols > div, .lado")) })).filter((q) => q.pose);
+  const espejo = (s, p) => (p && s.classList.contains("derecha") && s.dataset.pose !== "automatizaciones" ? Object.assign({}, p, { x: 1 - p.x, yaw: -p.yaw, cab: -p.cab }, s.dataset.pose === "como" ? { foc: 0, suelo: 0.62, alto: Math.min(p.alto, 0.95) } : {}) : p);
+  const paginas = Array.from(document.querySelectorAll("[data-pose]")).map((s) => ({ s, h: s.querySelector(".hueco"), pose: espejo(s, POSES[s.dataset.pose]), fin: espejo(s, AVANCE[s.dataset.pose]), clave: s.dataset.pose, partes: Array.from(s.querySelectorAll(".destacado, .cols > div, .lado")) })).filter((q) => q.pose);
   const metodo = paginas.find((q) => q.clave === "como");
   const pasos = metodo ? Array.from(metodo.s.querySelectorAll("[data-paso]")) : [];
   let etapa = -1;
@@ -826,7 +829,7 @@ function iniciar(host, datos) {
       if (mejor.clave === "automatizaciones") m.ext = 1;
       const heroe = mejor.clave === "portada";
       cercana = r.top < h * 0.8 && r.bottom > h * 0.22 ? mejor.clave : "";
-      m.px = r.left + r.width * (heroe ? 0.5 : 0.78);
+      m.px = r.left + r.width * (heroe ? 0.5 : mejor.clave === "dos" ? 0.66 : mejor.clave !== "automatizaciones" && mejor.s.classList.contains("derecha") ? 0.2 : 0.78);
       m.pa = r.height * 0.97;
       m.py = r.top + 4;
       m.corte = h + 80;
@@ -836,7 +839,7 @@ function iniciar(host, datos) {
     let m = paginas[0].pose;
     for (let i = 1; i < paginas.length; i++) {
       const t = paginas[i].s.getBoundingClientRect().top / h;
-      const k = curva(limite(paginas[i].clave === "dos" ? (0.42 - t) / 0.2 : (1 - t) / 0.62));
+      const k = curva(limite((1 - t) / 0.62));
       if (k > 0) m = mezclar(m, paginas[i].pose, k);
       if (paginas[i].fin && t <= 0) {
         const alto = paginas[i].s.offsetHeight / h - 1;
@@ -847,7 +850,7 @@ function iniciar(host, datos) {
     m.px = m.x * w;
     const base = Math.min(h, w * 0.72);
     m.pa = base * m.alto;
-    m.py = entre(h * 0.965 - base * Math.min(m.alto, 0.82), h * 0.5 - ((TOPE - CORAZON) * m.pa) / ALTO, m.foc);
+    m.py = entre(h * 0.965 - base * Math.min(m.alto, m.suelo), h * 0.5 - ((TOPE - CORAZON) * m.pa) / ALTO, m.foc);
     m.corte = h + 80;
     m.op = 1;
     return m;
@@ -1295,7 +1298,7 @@ function iniciar(host, datos) {
     }
   }
   let tocada = false;
-  const LIBRE = "a, button, input, select, textarea, label, nav, form";
+  const LIBRE = "a, button, summary, input, select, textarea, label, nav, form";
   function enlace(e) {
     const a = chico && globo.classList.contains("dice") ? dicho.querySelector("a") : null;
     return a && Array.from(a.getClientRects()).some((r) => e.clientX > r.left - 8 && e.clientX < r.right + 8 && e.clientY > r.top - 10 && e.clientY < r.bottom + 10) ? a : null;
@@ -1373,7 +1376,7 @@ function iniciar(host, datos) {
     if (performance.now() - consumido < 400 || quieto.matches) return;
     apunta = { x: e.clientX, y: e.clientY, hasta: performance.now() + 1700 };
     const cuenta = e.target.closest && e.target.closest("[data-dice]");
-    if (cuenta) pronuncia(cuenta.dataset.dice);
+    if (cuenta && !(chico && cuenta.matches("summary"))) pronuncia(cuenta.dataset.dice);
     const emo = e.target.closest && e.target.closest("[data-emo]");
     if (emo) { sentir(emo.dataset.emo); return; }
     if (e.target.closest && e.target.closest(LIBRE)) { sentir("atento", 1300); return; }

@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122426"
+CSS_V = "2026122431"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -343,15 +343,30 @@ def lab_panel(lang, desde, muestra=False):
     </div></section>"""
 
 
+def respuesta(lang, frase):
+    partes = frase.split("|", 1)[-1].replace("]]", "[[").split("[[")
+    enlace = escape(PORTADA[lang]["boton"][0], quote=True)
+    return "".join(f'<a href="{enlace}" target="_blank" rel="noopener">{escape(x)}</a>' if i % 2 else escape(x) for i, x in enumerate(partes))
+
+
+def preguntas(lang, lista, grupo):
+    return "\n".join(
+        f'            <details name="{grupo}"><summary data-emo="{r.split("|", 1)[0]}" data-dice="{escape(r, quote=True)}">{escape(q)}</summary><p class="dijo"><b>{escape(VOZ[lang]["nombre"])}</b><span>{respuesta(lang, r)}</span></p></details>'
+        for q, r in lista
+    )
+
+
 def dos_panel(lang, desde):
     t = PORTADA[lang]["dos"]
     lados = [
         f"""        <div class="lado" data-emo="{x['emo']}">
           <h3>{escape(x['titulo'])}</h3>
           <p>{escape(x['que'])}</p>
-          <dl>
-{chr(10).join(f"            <div><dt>{escape(a)}</dt><dd>{escape(b)}</dd></div>" for a, b in x['filas'])}
-          </dl>
+          <p class="dato"><span class="label">{escape(x['dato'][0])}</span> {escape(x['dato'][1])}</p>
+          <div class="faq">
+            <p class="label">{escape(t['pregunta'])}</p>
+{preguntas(lang, x['preguntas'], 'faq')}
+          </div>
           <a href="{destino(lang, desde, x['ir'][0])}">{escape(x['ir'][1])}</a>
         </div>"""
         for i, x in enumerate(t["lados"])
@@ -490,6 +505,10 @@ def pagina_viva(lang, aqui):
         cuerpo = [hero_panel(lang, desde), dos_panel(lang, desde)]
         tema = None
     cuerpo += [como_panel(lang)] + ([] if aqui else [lab_panel(lang, desde, True)]) + [contacto_panel(lang, desde, tema)]
+    lados = {"": ("como", "contacto"), "cons": ("contacto",), "lab": ("como",)}[aqui or ""]
+    for i, c in enumerate(cuerpo):
+        if any(f'data-pose="{x}"' in c for x in lados):
+            cuerpo[i] = c.replace("pagina izquierda", "pagina derecha", 1)
     cuerpo[0] = cuerpo[0].replace('<div class="hueco" aria-hidden="true"></div>', f'<div class="hueco" aria-hidden="true">{foto(lang)}</div>', 1)
     paneles = "\n\n".join(cuerpo)
     return desde, f"""{head}

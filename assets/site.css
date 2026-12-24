@@ -316,20 +316,16 @@ html { overflow-x: clip; }
 .lado.activa::before { width: 100%; }
 .lado h3 { font-size: 1.9rem; margin: 0; }
 .lado > p { margin: 8px 0 0; font-size: 1.05rem; line-height: 1.45; }
-.lado dl { margin: 14px 0 12px; }
-.lado dl div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
-.lado dt { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.6; color: var(--ink-soft); }
-.lado dd { margin: 0; font-size: 0.95rem; line-height: 1.4; }
 .home .dos .hueco { margin: 0; }
 @media (min-width: 1001px) {
-  .dos { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-right: 27%; }
+  .dos { grid-template-columns: minmax(0, 1fr) clamp(200px, 23vw, 340px) minmax(0, 1fr); gap: 0; }
+  .dos .lado:last-child { grid-column: 3; }
   .dos .hueco { display: none; }
-  .partido .frente { margin-right: 27%; }
+  .partido .frente { margin-right: 50%; }
   .home .pagina[data-pose="dos"] { padding-block: var(--tope) 50px; }
 }
 @media (max-width: 1000px) {
-  .home .dos .hueco { order: -1; margin: 12px 0 20px; }
-  .lado + .hueco + .lado { margin-top: 36px; }
+  .home .dos .hueco { margin: 28px 0 20px; }
 }
 @media (min-width: 1001px) {
   .solo-chico { display: none; }
@@ -368,8 +364,6 @@ html { overflow-x: clip; }
 @media (max-width: 400px) { .top nav { gap: 11px; } .top nav a, .top nav a.lang { font-size: 0.84rem; } .mark { font-size: 1.02rem; } }
 @media (min-width: 1001px) {
   .revista .actions { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .lado dl { margin: 10px 0 8px; }
-  .lado dl div { padding: 6px 0; }
 }
 @media (min-width: 1001px) and (max-height: 760px) { .lado h3 { font-size: 1.6rem; } .lado > p { font-size: 1rem; } }
 @media (min-width: 1200px) { .revista .actions { flex-flow: row nowrap; width: max-content; max-width: none; } }
@@ -535,3 +529,23 @@ html:has(#cons) .robot > .foto .voz { right: auto; left: 84%; }
 @media (prefers-reduced-motion: reduce) { .foto { animation: none; } }
 .hueco:has(> .foto) { position: relative; overflow-x: clip; overflow-y: visible; }
 @media (min-width: 1001px) { html:lang(en) .hero.revista h1 .frente { translate: 0 0.24em; } }
+.lado > .dato { font-size: 0.95rem; color: var(--ink); }
+.dato .label { margin-right: 8px; }
+.faq { margin: 16px 0 10px; }
+.faq > .label { margin: 0 0 8px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 0; list-style: none; cursor: pointer; font-size: 1rem; line-height: 1.35; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--dot); transition: background 160ms ease; }
+.faq summary:hover::after, .faq details[open] summary::after { background: var(--dot); }
+.faq .dijo { margin: 2px 0 14px; padding: 10px 14px 12px; border: 1px solid; border-radius: 14px; color: var(--dot); font-size: 1rem; line-height: 1.4; border-color: color-mix(in srgb, var(--dot) 42%, transparent); }
+.faq .dijo b { display: block; font-family: var(--mono); font-weight: 400; font-size: 0.75rem; color: var(--ink-soft); }
+.faq .dijo a { font-weight: 500; }
+@media (max-width: 1000px) { .faq summary { min-height: 48px; } }
+@media (min-width: 1001px) {
+  .con-robot:not(.sin-robot) .faq .dijo { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+  .robot[data-dos] .voz { max-width: min(42vw, 560px); padding: 10px 16px 12px; font-size: 1.05rem; }
+}
+@media (min-width: 1001px) and (max-height: 760px) { .faq summary { padding: 7px 0; } .faq { margin-top: 12px; } }
+@media (min-width: 1001px) { .pagina.derecha[data-pose="como"] > .pin > .cuerpo { margin-left: 48%; } .home .pagina.derecha[data-pose="como"] .titular .frente { margin-left: 48%; } }
+@media (max-width: 1000px) { .home .dos { margin-top: 24px; } }
