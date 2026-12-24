@@ -503,7 +503,7 @@ html.home { scroll-padding-top: 0; }
 .muestra .actions { margin-top: 22px; }
 @media (min-width: 1001px) { .muestra .destacado { margin-top: 0; } }
 .foto { --a: 0.66; --cx: 0.5; position: absolute; aspect-ratio: 0.9 / 1.24; background: center / 100% 100% no-repeat; transition: opacity 320ms ease; pointer-events: none; animation: respira 3.4s ease-in-out infinite; }
-.robot > .foto { --pa: calc(min(100vh, 72vw) * var(--a)); height: calc(var(--pa) * 1.24); top: calc(96.5vh - var(--pa) * 1.15); left: calc(100vw * var(--cx) - var(--pa) * 0.45); }
+.antes > .foto { --pa: calc(min(100vh, 72vw) * var(--a)); height: calc(var(--pa) * 1.24); top: calc(96.5vh - var(--pa) * 1.15); left: calc(100vw * var(--cx) - var(--pa) * 0.45); }
 .hueco > .foto { height: 120.28%; top: calc(4px - 14.55%); left: 50%; translate: -50% 0; }
 .pagina .hueco > .foto { left: 78%; }
 [data-estacion="normal"] .foto { background-image: url(pose/portada-normal.webp); }
@@ -514,15 +514,15 @@ html.home { scroll-padding-top: 0; }
 [data-estacion="navidad"]:has(#cons) .foto { background-image: url(pose/automatizaciones-navidad.webp); }
 [data-estacion="cumple"]:has(#cons) .foto { background-image: url(pose/automatizaciones-cumple.webp); }
 [data-estacion="primavera"]:has(#cons) .foto { background-image: url(pose/automatizaciones-primavera.webp); }
-html:has(#lab) .robot > .foto { --a: 0.6; --cx: 0.86; }
-html:has(#cons) .robot > .foto { --a: 0.64; --cx: 0.17; }
+html:has(#lab) .antes > .foto { --a: 0.6; --cx: 0.86; }
+html:has(#cons) .antes > .foto { --a: 0.64; --cx: 0.17; }
 .con-robot .foto { opacity: 0; visibility: hidden; transition: opacity 320ms ease, visibility 0s 320ms; animation: none; }
 .foto .voz { left: auto; right: 74%; top: 22%; width: max-content; max-width: 150px; animation: llama 500ms ease 2.6s forwards; }
-html:has(#cons) .robot > .foto .voz { right: auto; left: 84%; }
+html:has(#cons) .antes > .foto .voz { right: auto; left: 84%; }
 .foto .falla, .sin-robot .foto .tarda { display: none; }
 .sin-robot .foto .falla { display: inline; }
 .sin-robot .foto { animation: none; }
-@media (max-width: 1000px) { .robot > .foto { display: none; } .hero .foto .voz { max-width: 128px; right: 70%; } }
+@media (max-width: 1000px) { .antes > .foto { display: none; } .hero .foto .voz { max-width: 128px; right: 70%; } }
 @media (min-width: 1001px) { .hueco > .foto { display: none; } }
 @keyframes respira { 50% { transform: translateY(-3px); } }
 @keyframes llama { to { opacity: 1; } }
@@ -551,3 +551,4 @@ html:has(#cons) .robot > .foto .voz { right: auto; left: 84%; }
 @media (max-width: 1000px) { .home .dos { margin-top: 24px; } }
 .voz a.idioma::before { display: none; }
 .destacado.final { margin-top: 28px; }
+.antes { position: absolute; inset: 0 0 auto; height: 100vh; overflow: hidden; z-index: 1; pointer-events: none; }

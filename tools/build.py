@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122433"
+CSS_V = "2026122434"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -525,7 +525,8 @@ def pagina_viva(lang, aqui):
     paneles = "\n\n".join(cuerpo)
     return desde, f"""{head}
 <body class="home">
-{robot_div(lang, desde, alts).replace("></div>", f">{foto(lang)}</div>")}
+{robot_div(lang, desde, alts)}
+<div class="antes" aria-hidden="true">{foto(lang)}</div>
 <div class="app">
   {barra(lang, desde, alts, aqui)}
   <main class="track" id="track" aria-label="{escape(ini['contenido'])}">
