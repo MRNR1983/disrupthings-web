@@ -65,3 +65,7 @@ Disruptor alterna de lado para balancear. `lados` en `pagina_viva` (tools/build.
 
 - La foto de Disruptor (`assets/pose/`) se ve mientras carga el 3D y se queda si falla. Si cambia el robot: borrar las fotos y correr `python3 tools/pruebas/fotos.py`.
 - Toques: panza da cosquillas; la zona íntima lleva dos avisos y al tercero se va y regresa. Se prueba con `python3 tools/pruebas/toques.py`. Frases en `content/disruptor.json`.
+
+## Idiomas
+
+No se usa la IP. En EN, PT y RU los turnos de 46 horas van al final del Laboratorio. Si el navegador está en otro idioma, Disruptor ofrece cambiar una sola vez (`ofrece` en portada.json). Prueba: `tools/pruebas/idioma.py`. Baile: `tools/pruebas/baile.py`.

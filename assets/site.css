@@ -549,3 +549,5 @@ html:has(#cons) .robot > .foto .voz { right: auto; left: 84%; }
 @media (min-width: 1001px) and (max-height: 760px) { .faq summary { padding: 7px 0; } .faq { margin-top: 12px; } }
 @media (min-width: 1001px) { .pagina.derecha[data-pose="como"] > .pin > .cuerpo { margin-left: 48%; } .home .pagina.derecha[data-pose="como"] .titular .frente { margin-left: 48%; } }
 @media (max-width: 1000px) { .home .dos { margin-top: 24px; } }
+.voz a.idioma::before { display: none; }
+.destacado.final { margin-top: 28px; }

@@ -74,6 +74,9 @@
     "calma": [
       "Dame un segundo, estoy despertando.",
       "Hoy salgo en foto. Todo lo demás funciona igual."
+    ],
+    "baile": [
+      "feliz|¡Uy! Encontraste mi botón de bailar."
     ]
   },
   "en": {
@@ -151,6 +154,9 @@
     "calma": [
       "Give me a second, I'm waking up.",
       "I'm just a photo today. Everything else works."
+    ],
+    "baile": [
+      "feliz|Oops! You found my dance button."
     ]
   },
   "pt": {
@@ -228,6 +234,9 @@
     "calma": [
       "Só um segundo, estou acordando.",
       "Hoje apareço em foto. Todo o resto funciona."
+    ],
+    "baile": [
+      "feliz|Opa! Você achou o meu botão de dançar."
     ]
   },
   "ru": {
@@ -305,6 +314,9 @@
     "calma": [
       "Секунду, я просыпаюсь.",
       "Сегодня я на фото. Всё остальное работает."
+    ],
+    "baile": [
+      "feliz|Ой! Вы нашли мою кнопку для танцев."
     ]
   }
 }

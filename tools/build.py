@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122431"
+CSS_V = "2026122433"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -38,8 +38,9 @@ def ruta(desde, a):
     return relpath(a, base)
 
 
-def robot_div(lang, desde):
-    voz = escape(json.dumps({k: x for k, x in VOZ[lang].items() if k not in ("indice", "turnos", "etapas", "calma")} | {"agendar": PORTADA[lang]["boton"][0]}, ensure_ascii=False), quote=True)
+def robot_div(lang, desde, alts=None):
+    ofrece = {"ofrece": {l: [PORTADA["ofrece"][l], ruta(desde, alts[l])] for l in LENGUAS if l != lang}} if alts else {}
+    voz = escape(json.dumps({k: x for k, x in VOZ[lang].items() if k not in ("indice", "turnos", "etapas", "calma")} | {"agendar": PORTADA[lang]["boton"][0]} | ofrece, ensure_ascii=False), quote=True)
     return f'<div class="robot" data-robot="{ruta(desde, "assets/androide.bin")}?v={CSS_V}" data-voz="{voz}" aria-hidden="true"></div>'
 
 
@@ -314,6 +315,8 @@ def turnos_page():
 
 def lab_panel(lang, desde, muestra=False):
     ui = DATA["ui"][lang]
+    primero = None if lang == "es" else next(p for p in VISIBLES if p["id"] == "escuelas")
+    elegidos = [p for p in VISIBLES if p is not primero and (not muestra or p["id"] in PORTADA["muestra" if lang == "es" else "muestra_fuera"])]
     cards = "\n".join(
         f"""        <div class="pieza" data-emo="{p['emocion']}"{dice(VOZ[lang]['etapas'][p[lang]['status']])}>
           {status_label(p, lang)}
@@ -321,7 +324,7 @@ def lab_panel(lang, desde, muestra=False):
           <p>{escape(p[lang]['lead'])}</p>
           <a href="{ruta(desde, page_path(lang, p))}">{escape(ui['more'])}</a>
         </div>"""
-        for p in VISIBLES if not muestra or p["id"] in PORTADA["muestra"]
+        for p in elegidos
     )
     d = DATA["destacado"][lang]
     extra = "" if lang == "es" else ' hreflang="es-MX"'
@@ -329,17 +332,26 @@ def lab_panel(lang, desde, muestra=False):
     marca = f' data-menu="{todo}"' if muestra else ' id="lab"'
     sub = "" if muestra else f'<div class="head"><p class="sub">{escape(PORTADA[lang]["paginas"]["lab"]["sub"])}</p></div>'
     ver = f'\n      <div class="actions"><a class="btn ghost" href="{todo}">{escape(PORTADA[lang]["inicio"]["ver_lab"])}</a></div>' if muestra else ""
+    turnos = f'''      <a class="destacado" data-emo="atento"{dice(VOZ[lang]['turnos'])} href="{ruta(desde, TURNOS['pagina'])}"{extra} data-foco>
+        <span><span class="label live">{escape(d['status'])}</span><strong class="nombre">{escape(d['title'])}</strong></span>
+        <span><span class="texto">{escape(d['lead'])}</span><span class="ir">{escape(d['go'])}</span></span>
+      </a>'''
+    arriba, abajo = turnos, ""
+    if primero:
+        x = primero[lang]
+        arriba = f'''      <a class="destacado" data-emo="{primero['emocion']}"{dice(VOZ[lang]['etapas'][x['status']])} href="{ruta(desde, page_path(lang, primero))}" data-foco>
+        <span><span class="label live">{escape(x['status'])}</span><strong class="nombre">{escape(x['title'])}</strong></span>
+        <span><span class="texto">{escape(x['lead'])}</span><span class="ir">{escape(ui['more'])}</span></span>
+      </a>'''
+        abajo = "" if muestra else "\n" + turnos.replace(" data-foco", "").replace('class="destacado"', 'class="destacado final"')
     return f"""    <section data-name="{escape(ui['section'])}" class="panel block pagina izquierda{" muestra" if muestra else ""}" data-pose="laboratorio"{marca}><div class="pin">
       {titular(lang, 'muestra' if muestra else 'laboratorio', 'h2' if muestra else 'h1')}
       <div class="hueco" aria-hidden="true"></div>
       {sub}
-      <a class="destacado" data-emo="atento"{dice(VOZ[lang]['turnos'])} href="{ruta(desde, TURNOS['pagina'])}"{extra} data-foco>
-        <span><span class="label live">{escape(d['status'])}</span><strong class="nombre">{escape(d['title'])}</strong></span>
-        <span><span class="texto">{escape(d['lead'])}</span><span class="ir">{escape(d['go'])}</span></span>
-      </a>
+{arriba}
       <div class="cols c3">
 {cards}
-      </div>{ver}
+      </div>{abajo}{ver}
     </div></section>"""
 
 
@@ -461,8 +473,8 @@ def hero_panel(lang, desde):
     palabras = lambda xs: " ".join(f"<span>{escape(x)}</span>" for x in xs)
     es = lambda u: "" if lang == "es" or u != "@turnos" else ' hreflang="es-MX"'
     lineas = "\n".join(
-        f'          <li><a data-emo="{PORTADA["emociones"][i - 1]}"{dice(VOZ[lang]["indice"][i - 1])} href="{destino(lang, desde, u)}"{es(u)}><span class="num">{i:02d}</span><strong>{escape(h)}</strong><span class="nota">{escape(x)}</span></a></li>'
-        for i, (u, h, x) in enumerate(t["lineas"], 1)
+        f'          <li><a data-emo="{PORTADA["emociones"][i - 1]}"{dice(VOZ[lang]["indice"][i - 1])} href="{destino(lang, desde, u)}"{es(u)}><span class="num">{n:02d}</span><strong>{escape(h)}</strong><span class="nota">{escape(x)}</span></a></li>'
+        for n, (i, (u, h, x)) in enumerate(((i, r) for i, r in enumerate(t["lineas"], 1) if lang == "es" or r[0] != "@turnos"), 1)
     )
     return f"""    <section data-name="{escape(t['inicio']['portada'])}" class="panel hero revista" data-pose="portada"><div class="pin">
       <h1 aria-label="{escape(t['leer'])}"><span class="linea atras" data-ajuste aria-hidden="true">{palabras(t['titulo'])}</span> <span class="linea frente" aria-hidden="true">{palabras(t['titulo2'])}</span></h1>
@@ -513,7 +525,7 @@ def pagina_viva(lang, aqui):
     paneles = "\n\n".join(cuerpo)
     return desde, f"""{head}
 <body class="home">
-{robot_div(lang, desde).replace("></div>", f">{foto(lang)}</div>")}
+{robot_div(lang, desde, alts).replace("></div>", f">{foto(lang)}</div>")}
 <div class="app">
   {barra(lang, desde, alts, aqui)}
   <main class="track" id="track" aria-label="{escape(ini['contenido'])}">

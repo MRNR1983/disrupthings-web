@@ -575,7 +575,21 @@ function iniciar(host, datos) {
     desde = performance.now();
     mover();
   }
-  let suya = 0, risa = 0, risaK = 0, faltas = 0, falta = 0, fuga = 0, fuera = 0, regresa = false;
+  const habla = (navigator.language || "").slice(0, 2).toLowerCase();
+  let oferta = (voces.ofrece || {})[habla];
+  try { if (localStorage.getItem("ofrecido")) oferta = null; } catch (e) { oferta = null; }
+  let suya = 0, risa = 0, risaK = 0, faltas = 0, falta = 0, fuga = 0, fuera = 0, regresa = false, baile = 0, compas = -1, bailaK = 0;
+  const PULSO = 460;
+  const COREO = [
+    [[-0.2, 2.5, -0.2, 0.2], [0.3, 0.72, -0.3, -1.7]],
+    [[0.3, 0.72, -0.3, -1.7], [-0.2, 2.5, -0.2, 0.2]],
+    [[0.3, 0.72, -0.3, -1.7], [0.3, 0.72, -0.3, -1.7]],
+    [[0.3, 0.72, -0.3, -1.7], [0.3, 0.72, -0.3, -1.7]],
+    [[-0.9, 0.2, -1.5, 0], [0.5, 0.2, -1.5, 0]],
+    [[0.5, 0.2, -1.5, 0], [-0.9, 0.2, -1.5, 0]],
+    [[-0.2, 1.5, -0.1, 1.4], [-0.2, 1.5, -0.1, 1.4]],
+    [[-0.2, 2.5, -0.2, 0.3], [-0.2, 2.5, -0.2, 0.3]]
+  ];
   function aparte(cual) {
     decir(cual);
     suya = performance.now() + 4200;
@@ -632,7 +646,10 @@ function iniciar(host, datos) {
       dichas.add(clave);
       fija = clave;
       if (clave === "portada") acto = ahora;
-      decir(clave === "portada" && chico ? "movil" : clave);
+      if (clave === paginas[0].clave && oferta) {
+        pronuncia(oferta[0]);
+        try { localStorage.setItem("ofrecido", "1"); } catch (e) { oferta = oferta || null; }
+      } else decir(clave === "portada" && chico ? "movil" : clave);
     }
     if (!chico && !interno && clave !== "como" && Math.abs(scrollY - bajada) > (clave === "portada" ? 60 : h * 0.32)) frase = "";
     if (clave === "como" && !chico && ahora - estable > 450) {
@@ -660,8 +677,8 @@ function iniciar(host, datos) {
       dicho.replaceChildren(...frase.slice(frase.indexOf("|") + 1).split(/\[\[|\]\]/).map((t, i) => {
         if (i % 2 === 0) return document.createTextNode(t);
         const a = document.createElement("a");
-        a.href = voces.agendar;
-        a.target = "_blank";
+        if (oferta && frase === oferta[0]) { a.href = oferta[1]; a.className = "idioma"; }
+        else { a.href = voces.agendar; a.target = "_blank"; }
         a.rel = "noopener";
         a.tabIndex = -1;
         a.textContent = t;
@@ -958,7 +975,7 @@ function iniciar(host, datos) {
     if (!toma) {
       giro += impulso * dt;
       impulso *= Math.exp(-dt / 420);
-      if (ahora - suelto > 900) {
+      if (ahora - suelto > (Math.cos(actual.yaw + giro) < -0.2 && !baile ? 3200 : 900)) {
         const casa = Math.round(giro / (Math.PI * 2)) * Math.PI * 2;
         giro += (casa - giro) * (1 - Math.exp(-dt / 380));
       }
@@ -1085,12 +1102,24 @@ function iniciar(host, datos) {
     cabeza.rotation.z = peso.triste * 0.13 + peso.guino * 0.2 - peso.atento * 0.1;
     cuerpo.rotation.x = peso.triste * 0.08 - peso.sorpresa * 0.08;
     cuerpo.rotation.y = actual.yaw + mirax * (chico ? 0.34 : 0.12) + giro + pleno("enojado") * Math.sin(s * 34) * 0.018;
+    const tb = baile ? (ahora - baile) / PULSO : -1;
+    if (tb >= 17) baile = 0;
+    const golpe = tb >= 1 && tb < 17 ? Math.floor(tb - 1) : -1;
+    if (golpe !== compas) {
+      compas = golpe;
+      if (golpe >= 0 && golpe % 2 === 0) document.dispatchEvent(new CustomEvent("puntos:onda", { detail: { x: actual.px, y: actual.py + actual.pa } }));
+    }
+    bailaK += ((golpe >= 0 ? 1 : 0) - bailaK) * (1 - Math.exp(-dt / 120));
+    const ritmo = ((tb - 1) * Math.PI);
     risaK += ((ahora < risa ? 1 : 0) - risaK) * (1 - Math.exp(-dt / 110));
-    cuerpo.rotation.z = risaK * Math.sin(s * 21) * 0.045;
+    cuerpo.rotation.z = risaK * Math.sin(s * 21) * 0.045 + bailaK * Math.sin(ritmo) * 0.09;
+    cuerpo.rotation.y += bailaK * Math.sin(ritmo) * 0.32 + (tb >= 15 && tb < 17 ? curva((tb - 15) / 2) * Math.PI * 2 : 0);
+    cabeza.rotation.z -= bailaK * Math.sin(ritmo) * 0.16;
     cuerpo.rotation.x += risaK * (0.13 + Math.sin(s * 25) * 0.03);
     cabeza.rotation.z += risaK * Math.sin(s * 17) * 0.09;
     cuerpo.rotation.y += marchaK * (rumbo * 1.15 - actual.yaw);
     cuerpo.position.y = -PISO - TALLE - Math.abs(Math.sin(paso)) * 0.03 * marchaK - levanta * 0.42 + flota * (0.15 + Math.sin(s * 1.6) * 0.02) - peso.triste * 0.03;
+    cuerpo.position.y -= bailaK * (0.05 + 0.05 * Math.cos(ritmo * 2));
     flotaba = flota;
     if (flota) {
       cabeza.rotation.y = entre(cabeza.rotation.y, -cuerpo.rotation.y, flota);
@@ -1106,7 +1135,7 @@ function iniciar(host, datos) {
       const dobla = Math.max(0, Math.cos(fase)) * 0.85 * marchaK;
       const pose = k.l < 0 ? [-0.05, 0.07] : [0.03, 0.05];
       const patea = tira * (k.l > 0 ? 0.55 : 0.15) + Math.sin(ahora / 90) * 0.18 * (tCae < 0.17 ? 1 : 0);
-      const flexion = levanta * 0.95 + peso.triste * 0.1 ;
+      const flexion = levanta * 0.95 + peso.triste * 0.1 + bailaK * (0.2 + 0.2 * Math.cos(ritmo * 2)) + bailaK * Math.max(0, Math.sin(ritmo) * k.l) * 0.25;
       k.cadera.rotation.set(-(pose[0] + adelante) - patea - flexion, k.l * 0.14, k.l * (0.07 + tira * 0.12 + pleno("enojado") * 0.08));
       k.rodilla.rotation.x = pose[1] + dobla + patea * 1.2 + flexion * 1.9;
       k.tobillo.rotation.x = -(k.cadera.rotation.x + k.rodilla.rotation.x) * (1 - tira * 0.6);
@@ -1140,6 +1169,7 @@ function iniciar(host, datos) {
         lleva(pleno("enojado"), [0.3, 0.72, -0.3, -1.7]);
         lleva(pleno("triste"), [-0.06, 0.02, -0.12, -0.02]);
         lleva(pleno("sorpresa"), [-0.12, 0.5, -0.55, 0.1]);
+        if (bailaK > 0.01) lleva(bailaK, COREO[Math.max(0, golpe) % 8][l < 0 ? 0 : 1]);
         lleva(risaK, [-0.38, 0.3, -1.5 + Math.sin(s * 24 + l) * 0.07, -0.75]);
         lleva(flota, [-0.16, 0.62 + Math.sin(s * 1.6) * 0.03, -0.2, 0.12]);
         if (l > 0) lleva(pleno("atento") * (1 - actual.ext), [-0.35, 0.02, -2.2, -0.35]);
@@ -1241,6 +1271,11 @@ function iniciar(host, datos) {
     if (y > -0.92 && y < -0.45 && Math.abs(x) < 0.2) return "intimo";
     return y >= -0.45 && y < 0.24 && Math.abs(x) < 0.3 ? "panza" : "cuerpo";
   }
+  function espalda(e) {
+    const u = actual.pa / ALTO;
+    const y = TOPE - (e.clientY - actual.py) / u;
+    return Math.cos(actual.yaw + giro) < -0.2 && y > -1 && y < -0.3 && Math.abs(e.clientX - actual.px) / u < 0.34;
+  }
   function irPaso(n) {
     const r = metodo.s.getBoundingClientRect();
     scrollTo({ top: r.top + scrollY + ((Math.min(n, pasos.length - 1) + 0.5) / pasos.length) * (r.height - h), behavior: "instant" });
@@ -1256,6 +1291,15 @@ function iniciar(host, datos) {
     golpes = t - ultimo < 1400 ? golpes + 1 : 1;
     ultimo = t;
     if (singular || fuga) return;
+    if (baile) return;
+    if (espalda(e)) {
+      golpes = 0;
+      baile = t;
+      compas = -1;
+      sentir("feliz", PULSO * 17);
+      aparte("baile");
+      return;
+    }
     if (z === "intimo") {
       golpes = 0;
       risa = 0;

@@ -355,7 +355,7 @@
             ],
             [
               "Can I use one already?",
-              "feliz|Yes. 46-hour shifts for Mexico is available: we redesign your company's shifts in 10 business days."
+              "feliz|You can already try three pilots: for schools, for law firms and for checking the news."
             ],
             [
               "What is a pilot?",
@@ -596,7 +596,7 @@
             ],
             [
               "Já posso usar algum?",
-              "feliz|Sim. Turnos de 46 horas para o México já está disponível: redesenhamos os turnos em 10 dias úteis."
+              "feliz|Já dá para testar três pilotos: para escolas, para escritórios de advocacia e para checar notícias."
             ],
             [
               "O que é um piloto?",
@@ -826,7 +826,7 @@
             ],
             [
               "Уже можно чем-то пользоваться?",
-              "feliz|Да. Смены по 46 часов для Мексики уже доступны: перестраиваем смены за 10 рабочих дней."
+              "feliz|Уже можно попробовать три пилота: для школ, для юридических фирм и для проверки новостей."
             ],
             [
               "Что такое пилот?",
@@ -929,5 +929,16 @@
   "muestra": [
     "escuelas",
     "legal"
-  ]
+  ],
+  "muestra_fuera": [
+    "escuelas",
+    "legal",
+    "faro"
+  ],
+  "ofrece": {
+    "es": "feliz|¡Hola! Este sitio también está en español. [[Cambiar a español]]",
+    "en": "feliz|Hi! This site is also in English. [[Switch to English]]",
+    "pt": "feliz|Oi! Este site também está em português. [[Mudar para português]]",
+    "ru": "feliz|Привет! Этот сайт есть и на русском. [[Перейти на русский]]"
+  }
 }
