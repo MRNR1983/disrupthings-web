@@ -7,9 +7,8 @@
       "dir": "proyectos",
       "home": "./",
       "back": "Volver al inicio",
-      "other_lang": "English",
-      "section": "Laboratorio",
-      "section_sub": "Productos propios: lo que ya funciona y lo que estamos probando. Cada uno se describe por lo que hace.",
+      "other_lang": "Español",
+      "section": "En el laboratorio",
       "more": "Ver el proyecto",
       "problem": "El problema",
       "how": "Cómo funciona",
@@ -29,9 +28,8 @@
       "dir": "en/projects",
       "home": "../",
       "back": "Back to home",
-      "other_lang": "Español",
-      "section": "Lab",
-      "section_sub": "Our own products: what already works and what we are testing. Each one is described by what it does.",
+      "other_lang": "English",
+      "section": "In the lab",
       "more": "See the project",
       "problem": "The problem",
       "how": "How it works",
@@ -45,12 +43,59 @@
       "privacy": "Privacy notice (in Spanish)",
       "terms_href": "../terminos.html",
       "privacy_href": "../privacidad.html"
+    },
+    "pt": {
+      "lang": "pt-BR",
+      "dir": "pt/projetos",
+      "home": "../",
+      "back": "Voltar ao início",
+      "other_lang": "Português",
+      "section": "No laboratório",
+      "more": "Ver o projeto",
+      "problem": "O problema",
+      "how": "Como funciona",
+      "does": "O que faz",
+      "care": "Como cuidamos disso",
+      "demo": "Agendar uma demo",
+      "demo_sub": "30 minutos, em espanhol ou inglês. Mostramos como funciona com um caso parecido com o seu.",
+      "others": "Outros projetos",
+      "rights": "© 2026 Disrupthings · Cidade do México",
+      "terms": "Termos (em espanhol)",
+      "privacy": "Aviso de privacidade (em espanhol)",
+      "terms_href": "../terminos.html",
+      "privacy_href": "../privacidad.html"
+    },
+    "ru": {
+      "lang": "ru",
+      "dir": "ru/proekty",
+      "home": "../",
+      "back": "На главную",
+      "other_lang": "Русский",
+      "section": "В лаборатории",
+      "more": "Смотреть проект",
+      "problem": "Проблема",
+      "how": "Как это работает",
+      "does": "Что он делает",
+      "care": "Как мы за этим следим",
+      "demo": "Записаться на демо",
+      "demo_sub": "30 минут, на испанском или английском. Покажем, как это работает, на примере, похожем на ваш.",
+      "others": "Другие проекты",
+      "rights": "© 2026 Disrupthings · Мехико",
+      "terms": "Условия (на испанском)",
+      "privacy": "Политика конфиденциальности (на испанском)",
+      "terms_href": "../terminos.html",
+      "privacy_href": "../privacidad.html"
     }
   },
   "proyectos": [
     {
       "id": "escuelas",
-      "slug": { "es": "agentes-para-escuelas", "en": "school-agents" },
+      "slug": {
+        "es": "agentes-para-escuelas",
+        "en": "school-agents",
+        "pt": "agentes-para-escolas",
+        "ru": "agenty-dlya-shkol"
+      },
       "demo": true,
       "live": true,
       "es": {
@@ -59,9 +104,18 @@
         "lead": "Una acción del maestro se vuelve seguimiento personalizado para cada familia, por los canales que ya usan.",
         "problem": "Lo que pasa en clase rara vez llega completo a casa, y el maestro no tiene tiempo de escribirle a cada familia. Antes de empezar el ciclo, casi nadie revisa si el libro elegido cubre el programa oficial.",
         "how": [
-          ["El maestro da su clase", "Graba la clase desde el celular. La transcripción y las notas quedan guardadas por grupo y por tema."],
-          ["El sistema prepara el material", "Planes, exámenes, rúbricas y guías de estudio a partir del programa y de lo que se vio en clase. El maestro revisa y edita todo."],
-          ["Cada familia recibe lo suyo", "Una sola conversación de WhatsApp por familia, más avisos generales. Los avisos llegan cuando pasa algo: un examen, un tema que costó trabajo."]
+          [
+            "El maestro da su clase",
+            "Graba la clase desde el celular. La transcripción y las notas quedan guardadas por grupo y por tema."
+          ],
+          [
+            "El sistema prepara el material",
+            "Planes, exámenes, rúbricas y guías de estudio a partir del programa y de lo que se vio en clase. El maestro revisa y edita todo."
+          ],
+          [
+            "Cada familia recibe lo suyo",
+            "Una sola conversación de WhatsApp por familia, más avisos generales. Los avisos llegan cuando pasa algo: un examen, un tema que costó trabajo."
+          ]
         ],
         "does": [
           "Revisa si el libro cubre el programa oficial y propone alternativas si no",
@@ -79,9 +133,18 @@
         "lead": "One action from the teacher becomes personalized follow-up for every family, through the channels they already use.",
         "problem": "What happens in class rarely reaches home in full, and teachers have no time to write to every family. Before the school year starts, almost no one checks whether the chosen textbook covers the official curriculum.",
         "how": [
-          ["The teacher teaches", "They record the class from their phone. The transcript and notes are saved by group and by topic."],
-          ["The system prepares the material", "Plans, exams, rubrics and study guides, built from the curriculum and from what was covered in class. The teacher reviews and edits everything."],
-          ["Each family gets what is theirs", "One WhatsApp conversation per family, plus general announcements. Alerts arrive when something happens: an exam, a topic that was hard."]
+          [
+            "The teacher teaches",
+            "They record the class from their phone. The transcript and notes are saved by group and by topic."
+          ],
+          [
+            "The system prepares the material",
+            "Plans, exams, rubrics and study guides, built from the curriculum and from what was covered in class. The teacher reviews and edits everything."
+          ],
+          [
+            "Each family gets what is theirs",
+            "One WhatsApp conversation per family, plus general announcements. Alerts arrive when something happens: an exam, a topic that was hard."
+          ]
         ],
         "does": [
           "Checks whether the textbook covers the official curriculum and suggests alternatives if it does not",
@@ -92,22 +155,96 @@
           "Generates the school supply list and lets families buy it on WhatsApp, personalized"
         ],
         "care": "The teacher approves everything that reaches families. Practice material is labeled as practice, never as an official exam."
+      },
+      "sitio": "publicada",
+      "emocion": "feliz",
+      "pt": {
+        "status": "Piloto aberto",
+        "title": "Agentes para escolas",
+        "lead": "Uma ação do professor vira acompanhamento personalizado para cada família, pelos canais que ela já usa.",
+        "problem": "O que acontece na aula raramente chega completo em casa, e o professor não tem tempo de escrever para cada família. Antes do início do ano letivo, quase ninguém confere se o livro escolhido cobre o programa oficial.",
+        "how": [
+          [
+            "O professor dá a sua aula",
+            "Grava a aula pelo celular. A transcrição e as notas ficam guardadas por turma e por tema."
+          ],
+          [
+            "O sistema prepara o material",
+            "Planos, provas, rubricas e guias de estudo a partir do programa e do que foi visto em aula. O professor revisa e edita tudo."
+          ],
+          [
+            "Cada família recebe o que é seu",
+            "Uma única conversa de WhatsApp por família, mais avisos gerais. Os avisos chegam quando algo acontece: uma prova, um tema que deu trabalho."
+          ]
+        ],
+        "does": [
+          "Confere se o livro cobre o programa oficial e propõe alternativas se não",
+          "Monta o plano do ano letivo, semana a semana",
+          "Gera provas e rubricas que o professor revisa e edita",
+          "Prepara guias de estudo e provas de prática a partir das notas de aula",
+          "Responde às perguntas das famílias e passa para a escola o que precisa de uma pessoa",
+          "Gera a lista de material e permite comprá-la pelo WhatsApp, com personalização"
+        ],
+        "care": "O professor aprova tudo o que chega às famílias. As práticas são marcadas como prática, nunca como prova oficial."
+      },
+      "ru": {
+        "status": "Открытый пилот",
+        "title": "Агенты для школ",
+        "lead": "Одно действие учителя превращается в персональное сопровождение для каждой семьи — в тех каналах, которыми она уже пользуется.",
+        "problem": "То, что происходит на уроке, редко доходит до дома полностью, а писать каждой семье учителю некогда. Перед началом учебного года почти никто не проверяет, охватывает ли выбранный учебник официальную программу.",
+        "how": [
+          [
+            "Учитель ведёт урок",
+            "Записывает урок на телефон. Расшифровка и заметки сохраняются по классам и темам."
+          ],
+          [
+            "Система готовит материалы",
+            "Планы, контрольные, критерии оценки и пособия на основе программы и того, что было на уроке. Учитель всё проверяет и правит."
+          ],
+          [
+            "Каждая семья получает своё",
+            "Один чат в WhatsApp на семью плюс общие объявления. Сообщения приходят, когда что-то происходит: контрольная или трудная тема."
+          ]
+        ],
+        "does": [
+          "Проверяет, охватывает ли учебник официальную программу, и предлагает замену, если нет",
+          "Составляет план учебного года по неделям",
+          "Создаёт контрольные и критерии оценки, которые проверяет и правит учитель",
+          "Готовит пособия и тренировочные работы по заметкам с уроков",
+          "Отвечает на вопросы семей и передаёт школе то, где нужен человек",
+          "Составляет список школьных принадлежностей и позволяет купить их через WhatsApp, с персонализацией"
+        ],
+        "care": "Учитель утверждает всё, что получают семьи. Тренировочные работы помечены как тренировочные и никогда не выдаются за официальный экзамен."
       }
     },
     {
       "id": "legal",
-      "slug": { "es": "asistente-legal", "en": "legal-assistant" },
+      "slug": {
+        "es": "asistente-legal",
+        "en": "legal-assistant",
+        "pt": "assistente-juridico",
+        "ru": "yuridicheskiy-pomoshchnik"
+      },
       "demo": true,
       "live": true,
       "es": {
-        "status": "Disponible",
+        "status": "Piloto abierto",
         "title": "Asistente legal para despachos",
         "lead": "Atiende, califica y agenda las 24 horas. El abogado recibe cada caso resumido antes de la cita.",
         "problem": "Las consultas llegan el viernes en la noche, el sábado temprano o el domingo, y nadie contesta hasta el lunes. Para entonces, el cliente ya buscó otro despacho.",
         "how": [
-          ["Se configura para tu despacho", "Tus áreas de práctica, tus horarios, tus reglas y tu forma de hablar."],
-          ["Se conecta a tus canales", "WhatsApp, Instagram, Messenger, tu sitio web y tu correo."],
-          ["Trabaja todo el día", "Atiende, califica el caso, agenda la cita y le entrega al abogado el expediente resumido."]
+          [
+            "Se configura para tu despacho",
+            "Tus áreas de práctica, tus horarios, tus reglas y tu forma de hablar."
+          ],
+          [
+            "Se conecta a tus canales",
+            "WhatsApp, Instagram, Messenger, tu sitio web y tu correo."
+          ],
+          [
+            "Trabaja todo el día",
+            "Atiende, califica el caso, agenda la cita y le entrega al abogado el expediente resumido."
+          ]
         ],
         "does": [
           "Primer contacto y calificación del caso, a cualquier hora",
@@ -122,14 +259,23 @@
         "extra": "Condiciones de fundador para los primeros 10 despachos."
       },
       "en": {
-        "status": "Available",
+        "status": "Open pilot",
         "title": "Legal assistant for law firms",
         "lead": "It answers, qualifies and books 24 hours a day. The lawyer gets every case summarized before the appointment.",
         "problem": "Inquiries arrive Friday night, early Saturday or on Sunday, and nobody answers until Monday. By then the client has found another firm.",
         "how": [
-          ["Set up for your firm", "Your practice areas, your hours, your rules and your tone."],
-          ["Connected to your channels", "WhatsApp, Instagram, Messenger, your website and your email."],
-          ["Works around the clock", "It answers, qualifies the case, books the appointment and hands the lawyer a summarized case file."]
+          [
+            "Set up for your firm",
+            "Your practice areas, your hours, your rules and your tone."
+          ],
+          [
+            "Connected to your channels",
+            "WhatsApp, Instagram, Messenger, your website and your email."
+          ],
+          [
+            "Works around the clock",
+            "It answers, qualifies the case, books the appointment and hands the lawyer a summarized case file."
+          ]
         ],
         "does": [
           "First contact and case qualification, at any hour",
@@ -142,11 +288,326 @@
         ],
         "care": "It introduces itself as the firm's assistant, never as a person. It only answers within each practice area; on criminal matters it informs and connects with the lawyer. A lawyer reviews every draft before it goes out.",
         "extra": "Founding terms for the first 10 firms."
+      },
+      "sitio": "publicada",
+      "emocion": "atento",
+      "pt": {
+        "status": "Piloto aberto",
+        "title": "Assistente jurídico para escritórios",
+        "lead": "Atende, qualifica e agenda 24 horas por dia. O advogado recebe cada caso resumido antes da reunião.",
+        "problem": "As consultas chegam na sexta à noite, no sábado cedo ou no domingo, e ninguém responde até segunda. A essa altura, o cliente já procurou outro escritório.",
+        "how": [
+          [
+            "É configurado para o seu escritório",
+            "As suas áreas de atuação, os seus horários, as suas regras e o seu jeito de falar."
+          ],
+          [
+            "Conecta-se aos seus canais",
+            "WhatsApp, Instagram, Messenger, o seu site e o seu e-mail."
+          ],
+          [
+            "Trabalha o dia todo",
+            "Atende, qualifica o caso, agenda a reunião e entrega ao advogado o caso resumido."
+          ]
+        ],
+        "does": [
+          "Primeiro contato e qualificação do caso, a qualquer hora",
+          "Agenda de reuniões com lembretes",
+          "Dossiê e documentos do cliente em ordem",
+          "Rascunhos de peças para revisão do advogado",
+          "Prazos e cálculos: verbas trabalhistas, pensão, prazos processuais",
+          "Acompanhamento, retenção e recomendações depois do caso",
+          "Pesquisa de apoio e relatórios do escritório"
+        ],
+        "care": "Apresenta-se como assistente do escritório, nunca como pessoa. Só responde dentro de cada área de atuação; em temas penais, informa e conecta com o advogado. Todo rascunho é revisado por um advogado antes de sair.",
+        "extra": "Condições de fundador para os primeiros 10 escritórios."
+      },
+      "ru": {
+        "status": "Открытый пилот",
+        "title": "Помощник для юридических фирм",
+        "lead": "Отвечает, оценивает обращения и записывает на встречи круглосуточно. Юрист получает краткое изложение каждого дела до встречи.",
+        "problem": "Обращения приходят в пятницу вечером, рано утром в субботу или в воскресенье, и до понедельника никто не отвечает. К этому времени клиент уже нашёл другую фирму.",
+        "how": [
+          [
+            "Настраивается под вашу фирму",
+            "Ваши области практики, график, правила и манера общения."
+          ],
+          [
+            "Подключается к вашим каналам",
+            "WhatsApp, Instagram, Messenger, ваш сайт и почта."
+          ],
+          [
+            "Работает весь день",
+            "Отвечает, оценивает дело, назначает встречу и передаёт юристу краткое досье."
+          ]
+        ],
+        "does": [
+          "Первый контакт и оценка дела в любое время",
+          "Запись на встречи с напоминаниями",
+          "Досье и документы клиента в порядке",
+          "Черновики документов для проверки юристом",
+          "Сроки и расчёты: трудовые выплаты, пенсия, процессуальные сроки",
+          "Сопровождение, удержание и рекомендации после дела",
+          "Подготовительные исследования и отчёты фирмы"
+        ],
+        "care": "Представляется помощником фирмы и никогда не выдаёт себя за человека. Отвечает только в рамках каждой области практики; по уголовным вопросам даёт информацию и связывает с юристом. Каждый черновик проверяет юрист, прежде чем он уйдёт.",
+        "extra": "Условия для первых клиентов — для первых 10 фирм."
+      }
+    },
+    {
+      "id": "faro",
+      "slug": {
+        "es": "faro-revision-de-notas",
+        "en": "faro-news-review",
+        "pt": "faro-revisao-de-noticias",
+        "ru": "faro-proverka-novostey"
+      },
+      "demo": true,
+      "live": true,
+      "sitio": "publicada",
+      "emocion": "atento",
+      "es": {
+        "status": "Piloto abierto",
+        "title": "Faro: revisa las notas con evidencia",
+        "lead": "Le das una nota, una captura o un audio, y te muestra qué afirma, qué evidencia tiene y qué le falta. Tú decides.",
+        "problem": "Una noticia llega por mensaje y nadie tiene tiempo de buscar de dónde salió. Se comparte igual lo que tiene sustento y lo que no.",
+        "how": [
+          [
+            "Subes la nota",
+            "Un enlace, un texto, una imagen o un audio."
+          ],
+          [
+            "Separa cada afirmación",
+            "Una nota puede tener una parte con evidencia y otra sin ella. Cada una se revisa por su cuenta."
+          ],
+          [
+            "Ves la evidencia",
+            "Las fuentes, lo que dicen y lo que todavía falta para probarlo."
+          ]
+        ],
+        "does": [
+          "Revisa política, sociedad, economía, ciencia, tecnología, cultura, espectáculos y deportes",
+          "Muestra la fuente de cada resultado",
+          "Dice cuándo se hizo el análisis, porque la información cambia",
+          "Responde preguntas usando sólo lo que está en esa nota",
+          "Genera una tarjeta para compartir el resultado"
+        ],
+        "care": "No te dice qué pensar: enseña la evidencia y lo que falta. Puede equivocarse, por eso cada resultado lleva sus fuentes y su fecha."
+      },
+      "en": {
+        "status": "Open pilot",
+        "title": "Faro: reviews news against evidence",
+        "lead": "Give it a story, a screenshot or an audio clip and it shows what it claims, what evidence it has and what is missing. You decide.",
+        "problem": "A story arrives by message and nobody has time to find out where it came from. What is well founded and what isn't get shared the same way.",
+        "how": [
+          [
+            "You upload the story",
+            "A link, a text, an image or an audio clip."
+          ],
+          [
+            "It separates each claim",
+            "A story can have one part with evidence and another without. Each one is reviewed on its own."
+          ],
+          [
+            "You see the evidence",
+            "The sources, what they say and what is still needed to prove it."
+          ]
+        ],
+        "does": [
+          "Reviews politics, society, economy, science, technology, culture, entertainment and sports",
+          "Shows the source behind every result",
+          "Says when the analysis was made, because information changes",
+          "Answers questions using only what is in that story",
+          "Creates a card to share the result"
+        ],
+        "care": "It doesn't tell you what to think: it shows the evidence and what is missing. It can be wrong, so every result carries its sources and its date."
+      },
+      "pt": {
+        "status": "Piloto aberto",
+        "title": "Faro: confere notícias com evidências",
+        "lead": "Você envia uma notícia, uma captura de tela ou um áudio, e ele mostra o que afirma, que evidência tem e o que falta. Você decide.",
+        "problem": "Uma notícia chega por mensagem e ninguém tem tempo de buscar de onde saiu. O que tem fundamento e o que não tem são compartilhados do mesmo jeito.",
+        "how": [
+          [
+            "Você envia a notícia",
+            "Um link, um texto, uma imagem ou um áudio."
+          ],
+          [
+            "Ele separa cada afirmação",
+            "Uma notícia pode ter uma parte com evidência e outra sem. Cada uma é conferida separadamente."
+          ],
+          [
+            "Você vê a evidência",
+            "As fontes, o que dizem e o que ainda falta para provar."
+          ]
+        ],
+        "does": [
+          "Confere política, sociedade, economia, ciência, tecnologia, cultura, entretenimento e esportes",
+          "Mostra a fonte de cada resultado",
+          "Diz quando a análise foi feita, porque a informação muda",
+          "Responde a perguntas usando só o que está naquela notícia",
+          "Gera um cartão para compartilhar o resultado"
+        ],
+        "care": "Ele não diz o que pensar: mostra a evidência e o que falta. Pode errar, por isso cada resultado traz as suas fontes e a sua data."
+      },
+      "ru": {
+        "status": "Открытый пилот",
+        "title": "Faro: проверяет новости по доказательствам",
+        "lead": "Дайте новость, снимок экрана или аудио — и увидите, что в ней утверждается, какие есть доказательства и чего не хватает. Решаете вы.",
+        "problem": "Новость приходит в сообщении, и ни у кого нет времени искать, откуда она взялась. Обоснованным и необоснованным делятся одинаково.",
+        "how": [
+          [
+            "Вы загружаете новость",
+            "Ссылку, текст, изображение или аудио."
+          ],
+          [
+            "Faro разделяет утверждения",
+            "В одной новости часть может быть подтверждена, а часть нет. Каждое утверждение проверяется отдельно."
+          ],
+          [
+            "Вы видите доказательства",
+            "Источники, что в них сказано и чего ещё не хватает."
+          ]
+        ],
+        "does": [
+          "Проверяет политику, общество, экономику, науку, технологии, культуру, шоу-бизнес и спорт",
+          "Показывает источник каждого результата",
+          "Указывает, когда сделан анализ, потому что информация меняется",
+          "Отвечает на вопросы только по тому, что есть в этой новости",
+          "Создаёт карточку, чтобы поделиться результатом"
+        ],
+        "care": "Не говорит вам, что думать: показывает доказательства и то, чего не хватает. Может ошибаться, поэтому у каждого результата есть источники и дата."
+      }
+    },
+    {
+      "id": "certifica",
+      "slug": {
+        "es": "respuestas-de-ia-con-evidencia",
+        "en": "ai-answers-with-evidence",
+        "pt": "respostas-de-ia-com-evidencia",
+        "ru": "otvety-ii-s-dokazatelstvami"
+      },
+      "demo": true,
+      "live": false,
+      "sitio": "publicada",
+      "emocion": "guino",
+      "es": {
+        "status": "En desarrollo",
+        "title": "Respuestas de IA con evidencia",
+        "lead": "Revisa lo que tu IA va a contestar antes de que le llegue a la persona: confirma lo que tiene sustento, completa lo que falta y deja constancia.",
+        "problem": "La IA de una empresa puede contestar con seguridad algo que no es cierto. Cuando alguien reclama, no hay forma de saber de dónde salió la respuesta.",
+        "how": [
+          [
+            "Lee la respuesta antes de enviarla",
+            "Separa cada dato que tu IA está a punto de decir."
+          ],
+          [
+            "Confirma y completa",
+            "Lo que tiene fuente pasa. Lo que está incompleto se completa con su fuente. Lo que no se sostiene se detiene."
+          ],
+          [
+            "Deja constancia",
+            "Guarda qué se contestó, con qué evidencia y cuándo."
+          ]
+        ],
+        "does": [
+          "Funciona con la IA que ya usas",
+          "Revisa contra tus documentos y las fuentes que apruebes",
+          "Marca lo que necesita una persona",
+          "Guarda un registro que se puede comprobar después"
+        ],
+        "care": "Está en desarrollo. Es una constancia de evidencia, no una certificación oficial. Antes de empezar te decimos por escrito qué datos se usan y dónde."
+      },
+      "en": {
+        "status": "In development",
+        "title": "AI answers with evidence",
+        "lead": "It reviews what your AI is about to answer before it reaches the person: it confirms what is well founded, completes what is missing and keeps a record.",
+        "problem": "A company's AI can confidently say something that isn't true. When someone complains, there is no way to know where the answer came from.",
+        "how": [
+          [
+            "It reads the answer before it is sent",
+            "It separates every fact your AI is about to state."
+          ],
+          [
+            "It confirms and completes",
+            "What has a source goes through. What is incomplete is completed with its source. What doesn't hold up is stopped."
+          ],
+          [
+            "It keeps a record",
+            "It saves what was answered, with what evidence and when."
+          ]
+        ],
+        "does": [
+          "Works with the AI you already use",
+          "Checks against your documents and the sources you approve",
+          "Flags what needs a person",
+          "Keeps a record that can be verified later"
+        ],
+        "care": "It is in development. It is a record of evidence, not an official certification. Before starting we tell you in writing what data is used and where."
+      },
+      "pt": {
+        "status": "Em desenvolvimento",
+        "title": "Respostas de IA com evidência",
+        "lead": "Confere o que a sua IA vai responder antes de chegar à pessoa: confirma o que tem fundamento, completa o que falta e deixa registro.",
+        "problem": "A IA de uma empresa pode responder com segurança algo que não é verdade. Quando alguém reclama, não há como saber de onde saiu a resposta.",
+        "how": [
+          [
+            "Lê a resposta antes do envio",
+            "Separa cada dado que a sua IA está prestes a dizer."
+          ],
+          [
+            "Confirma e completa",
+            "O que tem fonte passa. O que está incompleto é completado com a sua fonte. O que não se sustenta é barrado."
+          ],
+          [
+            "Deixa registro",
+            "Guarda o que foi respondido, com que evidência e quando."
+          ]
+        ],
+        "does": [
+          "Funciona com a IA que você já usa",
+          "Confere com os seus documentos e as fontes que você aprovar",
+          "Marca o que precisa de uma pessoa",
+          "Guarda um registro que pode ser verificado depois"
+        ],
+        "care": "Está em desenvolvimento. É um registro de evidência, não uma certificação oficial. Antes de começar, dizemos por escrito quais dados são usados e onde."
+      },
+      "ru": {
+        "status": "В разработке",
+        "title": "Ответы ИИ с доказательствами",
+        "lead": "Проверяет, что собирается ответить ваш ИИ, прежде чем ответ дойдёт до человека: подтверждает обоснованное, дополняет недостающее и сохраняет запись.",
+        "problem": "ИИ компании может уверенно сказать неправду. А когда кто-то жалуется, невозможно узнать, откуда взялся ответ.",
+        "how": [
+          [
+            "Читает ответ до отправки",
+            "Выделяет каждый факт, который собирается сообщить ваш ИИ."
+          ],
+          [
+            "Подтверждает и дополняет",
+            "То, у чего есть источник, проходит. Неполное дополняется с указанием источника. Необоснованное останавливается."
+          ],
+          [
+            "Сохраняет запись",
+            "Что было отвечено, на каких доказательствах и когда."
+          ]
+        ],
+        "does": [
+          "Работает с ИИ, который вы уже используете",
+          "Сверяет с вашими документами и одобренными вами источниками",
+          "Отмечает то, где нужен человек",
+          "Хранит запись, которую можно проверить позже"
+        ],
+        "care": "Продукт в разработке. Это запись о доказательствах, а не официальная сертификация. До начала письменно сообщим, какие данные используются и где."
       }
     },
     {
       "id": "titulacion",
-      "slug": { "es": "titulacion-por-experiencia", "en": "degree-by-experience" },
+      "slug": {
+        "es": "titulacion-por-experiencia",
+        "en": "degree-by-experience",
+        "pt": "diploma-por-experiencia",
+        "ru": "diplom-po-opytu"
+      },
       "demo": true,
       "live": false,
       "es": {
@@ -155,9 +616,18 @@
         "lead": "Para quien ya sabe hacer su trabajo y quiere el título oficial: diagnóstico, estudio por temas y simulacro del examen, en un solo lugar.",
         "problem": "En México se puede obtener un título oficial demostrando lo que ya sabes, por el Acuerdo 286 de la SEP. Pero la información está dispersa y no hay una forma clara de prepararse para el examen.",
         "how": [
-          ["Diagnóstico", "Antes de estudiar, sabes qué temas ya dominas y cuáles no."],
-          ["Estudio por temas", "Un banco de preguntas por tema, escrito y revisado de antemano."],
-          ["Simulacro", "Un examen completo en tiempo real, para llegar sin sorpresas."]
+          [
+            "Diagnóstico",
+            "Antes de estudiar, sabes qué temas ya dominas y cuáles no."
+          ],
+          [
+            "Estudio por temas",
+            "Un banco de preguntas por tema, escrito y revisado de antemano."
+          ],
+          [
+            "Simulacro",
+            "Un examen completo en tiempo real, para llegar sin sorpresas."
+          ]
         ],
         "does": [
           "Explica el trámite paso a paso, con sus fuentes",
@@ -174,9 +644,18 @@
         "lead": "For people who already know their job and want the official degree: diagnosis, study by topic and a mock exam, in one place.",
         "problem": "In Mexico you can earn an official degree by proving what you already know, through the SEP's Acuerdo 286. But the information is scattered and there is no clear way to prepare for the exam.",
         "how": [
-          ["Diagnosis", "Before studying, you learn which topics you already master and which you do not."],
-          ["Study by topic", "A question bank per topic, written and reviewed in advance."],
-          ["Mock exam", "A full exam in real time, so there are no surprises."]
+          [
+            "Diagnosis",
+            "Before studying, you learn which topics you already master and which you do not."
+          ],
+          [
+            "Study by topic",
+            "A question bank per topic, written and reviewed in advance."
+          ],
+          [
+            "Mock exam",
+            "A full exam in real time, so there are no surprises."
+          ]
         ],
         "does": [
           "Explains the process step by step, with its sources",
@@ -186,53 +665,195 @@
           "Helps you put together the admission file"
         ],
         "care": "Questions are written and reviewed in advance, never invented on the spot. Every fact about the process links to its official source."
+      },
+      "sitio": "publicada",
+      "emocion": "feliz",
+      "pt": {
+        "status": "Em desenvolvimento",
+        "title": "Diploma oficial por experiência",
+        "lead": "Para quem já sabe fazer o seu trabalho e quer o diploma oficial mexicano: diagnóstico, estudo por temas e simulado da prova, em um só lugar.",
+        "problem": "No México é possível obter um diploma oficial demonstrando o que você já sabe, pelo Acordo 286 da SEP. Mas a informação está espalhada e não há uma forma clara de se preparar para a prova.",
+        "how": [
+          [
+            "Diagnóstico",
+            "Antes de estudar, você sabe quais temas já domina e quais não."
+          ],
+          [
+            "Estudo por temas",
+            "Um banco de perguntas por tema, escrito e revisado com antecedência."
+          ],
+          [
+            "Simulado",
+            "Uma prova completa em tempo real, para chegar sem surpresas."
+          ]
+        ],
+        "does": [
+          "Explica o trâmite passo a passo, com as suas fontes",
+          "Diagnóstico por tema antes de começar",
+          "Banco de perguntas organizado por tema",
+          "Simulado completo da prova em tempo real",
+          "Ajuda a montar o dossiê de admissão"
+        ],
+        "care": "As perguntas são escritas e revisadas antes; não são inventadas na hora. Cada dado do trâmite traz a sua fonte oficial."
+      },
+      "ru": {
+        "status": "В разработке",
+        "title": "Официальный диплом по опыту",
+        "lead": "Для тех, кто уже умеет делать свою работу и хочет официальный мексиканский диплом: диагностика, подготовка по темам и пробный экзамен в одном месте.",
+        "problem": "В Мексике можно получить официальный диплом, подтвердив то, что вы уже умеете, по Соглашению 286 Министерства образования (SEP). Но информация разрознена, и понятного способа подготовиться к экзамену нет.",
+        "how": [
+          [
+            "Диагностика",
+            "До начала подготовки вы знаете, какими темами уже владеете, а какими нет."
+          ],
+          [
+            "Подготовка по темам",
+            "Банк вопросов по каждой теме, написанный и проверенный заранее."
+          ],
+          [
+            "Пробный экзамен",
+            "Полный экзамен в реальном времени, чтобы обойтись без сюрпризов."
+          ]
+        ],
+        "does": [
+          "Объясняет процедуру шаг за шагом, со ссылками на источники",
+          "Диагностика по темам до начала",
+          "Банк вопросов, разложенный по темам",
+          "Полный пробный экзамен в реальном времени",
+          "Помогает собрать документы для допуска"
+        ],
+        "care": "Вопросы пишутся и проверяются заранее, а не придумываются на ходу. У каждого факта о процедуре есть официальный источник."
       }
     },
     {
       "id": "reclamos",
-      "slug": { "es": "reclamos-de-vuelos", "en": "flight-claims" },
+      "slug": {
+        "es": "reclamos-de-vuelos",
+        "en": "flight-claims",
+        "pt": "reclamacoes-de-voos",
+        "ru": "vozvrat-za-reysy"
+      },
       "demo": true,
       "live": false,
       "es": {
         "status": "Experimento",
-        "title": "Reclamos de vuelos",
-        "lead": "Un agente que le reclama a la aerolínea por ti cuando tu vuelo se retrasa, pierden tu equipaje o te atienden mal. Solo cobra si recuperas algo.",
-        "problem": "Casi nadie reclama: el trámite es largo, cada aerolínea pide algo distinto y no queda claro cuánto te toca.",
+        "title": "Reclamos",
+        "lead": "Un agente que te ayuda a reclamar cuando tu vuelo se atrasa, aparece un cargo que no es tuyo o un servicio no cumple.",
+        "problem": "Casi nadie reclama: el trámite es largo, cada empresa pide algo distinto y no queda claro qué te toca.",
         "how": [
-          ["Nos cuentas qué pasó", "Subes tu pase de abordar y tus comprobantes."],
-          ["El agente reclama", "Arma el reclamo con lo que pide cada aerolínea, lo presenta y le da seguimiento."],
-          ["Solo cobra si ganas", "Si la aerolínea paga, nos quedamos con un porcentaje de lo recuperado."]
+          [
+            "Nos cuentas qué pasó",
+            "Subes tus comprobantes y el agente te pide sólo lo que falta."
+          ],
+          [
+            "El agente arma el reclamo",
+            "Reúne lo que pide cada empresa y te dice ante quién se presenta."
+          ],
+          [
+            "Le da seguimiento",
+            "Sabes en qué va y qué sigue. Lo que se recupera es tuyo."
+          ]
         ],
         "does": [
-          "Revisa si tu caso califica antes de empezar",
+          "Revisa si tu caso procede antes de empezar",
           "Arma el reclamo con los documentos correctos",
-          "Presenta el reclamo y le da seguimiento",
+          "Te dice ante quién reclamar y con qué regla",
           "Te avisa en cada paso"
         ],
-        "care": "Estamos investigando qué aerolíneas en México pagan sin llegar a un pleito, cuánto y en cuánto tiempo. La demo muestra el flujo completo."
+        "care": "Es un experimento: estamos probando qué reclamos avanzan, con quién y en cuánto tiempo. Antes de empezar te decimos si tu caso procede y cuánto cuesta."
       },
       "en": {
         "status": "Experiment",
-        "title": "Flight claims",
-        "lead": "An agent that files your claim with the airline when your flight is delayed, your luggage is lost or the service is bad. It only charges if you recover something.",
-        "problem": "Almost nobody files a claim: the process is long, every airline asks for something different and it is unclear how much you are owed.",
+        "title": "Claims",
+        "lead": "An agent that helps you claim when your flight is delayed, a charge is not yours or a service falls short.",
+        "problem": "Almost nobody files a claim: the process is long, every company asks for something different and it is unclear what you are owed.",
         "how": [
-          ["Tell us what happened", "Upload your boarding pass and receipts."],
-          ["The agent files the claim", "It builds the claim with what each airline asks for, submits it and follows up."],
-          ["It only charges if you win", "If the airline pays, we keep a percentage of what is recovered."]
+          [
+            "Tell us what happened",
+            "Upload your receipts and the agent asks only for what is missing."
+          ],
+          [
+            "The agent builds the claim",
+            "It gathers what each company asks for and tells you where to file it."
+          ],
+          [
+            "It follows up",
+            "You know where it stands and what comes next. What is recovered is yours."
+          ]
         ],
         "does": [
-          "Checks whether your case qualifies before starting",
+          "Checks whether your case holds before starting",
           "Builds the claim with the right documents",
-          "Submits the claim and follows up",
+          "Tells you who to claim from and under which rule",
           "Keeps you posted at every step"
         ],
-        "care": "We are researching which airlines in Mexico pay without going to court, how much and how fast. The demo shows the full flow."
+        "care": "This is an experiment: we are testing which claims move forward, with whom and how fast. Before starting we tell you whether your case holds and what it costs."
+      },
+      "sitio": "publicada",
+      "emocion": "enojado",
+      "pt": {
+        "status": "Experimento",
+        "title": "Reclamações",
+        "lead": "Um agente que ajuda você a reclamar quando o voo atrasa, aparece uma cobrança que não é sua ou um serviço não cumpre o prometido.",
+        "problem": "Quase ninguém reclama: o trâmite é longo, cada empresa pede algo diferente e não fica claro a que você tem direito.",
+        "how": [
+          [
+            "Você conta o que aconteceu",
+            "Envia os seus comprovantes e o agente pede só o que falta."
+          ],
+          [
+            "O agente monta a reclamação",
+            "Reúne o que cada empresa pede e diz a quem se apresenta."
+          ],
+          [
+            "Faz o acompanhamento",
+            "Você sabe em que ponto está e o que vem depois. O que for recuperado é seu."
+          ]
+        ],
+        "does": [
+          "Verifica se o seu caso procede antes de começar",
+          "Monta a reclamação com os documentos corretos",
+          "Diz a quem reclamar e com base em qual regra",
+          "Avisa você a cada passo"
+        ],
+        "care": "É um experimento: estamos testando quais reclamações avançam, com quem e em quanto tempo. Antes de começar, dizemos se o seu caso procede e quanto custa."
+      },
+      "ru": {
+        "status": "Эксперимент",
+        "title": "Претензии",
+        "lead": "Агент, который помогает предъявить претензию, когда рейс задержали, списали чужой платёж или услугу не оказали как обещали.",
+        "problem": "Почти никто не жалуется: процедура долгая, каждая компания требует своё, и непонятно, что вам положено.",
+        "how": [
+          [
+            "Вы рассказываете, что случилось",
+            "Загружаете подтверждения, а агент просит только то, чего не хватает."
+          ],
+          [
+            "Агент готовит претензию",
+            "Собирает то, что требует каждая компания, и говорит, куда её подавать."
+          ],
+          [
+            "Следит за ходом дела",
+            "Вы знаете, на каком всё этапе и что дальше. То, что удалось вернуть, — ваше."
+          ]
+        ],
+        "does": [
+          "Проверяет, есть ли основания, прежде чем начать",
+          "Готовит претензию с нужными документами",
+          "Говорит, куда обращаться и по какому правилу",
+          "Сообщает вам о каждом шаге"
+        ],
+        "care": "Это эксперимент: мы проверяем, какие претензии продвигаются, с кем и за какое время. До начала скажем, есть ли у вас основания и сколько это стоит."
       }
     },
     {
       "id": "acompanamiento",
-      "slug": { "es": "acompanamiento", "en": "companion" },
+      "slug": {
+        "es": "acompanamiento",
+        "en": "companion",
+        "pt": "companhia-para-idosos",
+        "ru": "zabota-o-pozhilyh"
+      },
       "demo": null,
       "live": false,
       "es": {
@@ -241,9 +862,18 @@
         "lead": "Agentes que acompañan a personas mayores o enfermas, conectados a sus relojes y sensores, y que avisan a su familia o a quien las cuida.",
         "problem": "Muchas personas mayores pasan buena parte del día solas. La familia se entera tarde de lo que pasa, y quien las cuida no puede estar todo el tiempo.",
         "how": [
-          ["Conversa con la persona", "Le hace compañía, le recuerda sus pendientes y la escucha."],
-          ["Se conecta a sus dispositivos", "Relojes inteligentes, sensores y otros aparatos de la casa."],
-          ["Avisa a quien importa", "La familia o el cuidador reciben lo necesario, cuando hace falta."]
+          [
+            "Conversa con la persona",
+            "Le hace compañía, le recuerda sus pendientes y la escucha."
+          ],
+          [
+            "Se conecta a sus dispositivos",
+            "Relojes inteligentes, sensores y otros aparatos de la casa."
+          ],
+          [
+            "Avisa a quien importa",
+            "La familia o el cuidador reciben lo necesario, cuando hace falta."
+          ]
         ],
         "does": [
           "Compañía y conversación diaria",
@@ -260,9 +890,18 @@
         "lead": "Agents that keep older or ill people company, connected to their watches and sensors, and that alert their family or caregivers.",
         "problem": "Many older adults spend much of the day alone. Families learn late about what happens, and caregivers cannot be there all the time.",
         "how": [
-          ["It talks with the person", "It keeps them company, reminds them of their tasks and listens."],
-          ["It connects to their devices", "Smartwatches, sensors and other devices at home."],
-          ["It alerts the people who matter", "Family or caregivers get what they need, when they need it."]
+          [
+            "It talks with the person",
+            "It keeps them company, reminds them of their tasks and listens."
+          ],
+          [
+            "It connects to their devices",
+            "Smartwatches, sensors and other devices at home."
+          ],
+          [
+            "It alerts the people who matter",
+            "Family or caregivers get what they need, when they need it."
+          ]
         ],
         "does": [
           "Daily company and conversation",
@@ -272,11 +911,74 @@
         ],
         "care": "It handles health data, so it goes through a full legal review before launch.",
         "soon": "We are not booking demos yet. We will show it once the review is done."
+      },
+      "sitio": "publicada",
+      "emocion": "guino",
+      "pt": {
+        "status": "Em pesquisa",
+        "title": "Companhia para pessoas idosas",
+        "lead": "Agentes que acompanham pessoas idosas ou doentes, conectados aos seus relógios e sensores, e que avisam a família ou quem cuida delas.",
+        "problem": "Muitas pessoas idosas passam boa parte do dia sozinhas. A família fica sabendo tarde do que acontece, e quem cuida delas não pode estar presente o tempo todo.",
+        "how": [
+          [
+            "Conversa com a pessoa",
+            "Faz companhia, lembra os seus compromissos e a escuta."
+          ],
+          [
+            "Conecta-se aos seus dispositivos",
+            "Relógios inteligentes, sensores e outros aparelhos da casa."
+          ],
+          [
+            "Avisa quem importa",
+            "A família ou o cuidador recebem o necessário, quando é preciso."
+          ]
+        ],
+        "does": [
+          "Companhia e conversa diária",
+          "Lembretes de tarefas e consultas",
+          "Leitura de relógios inteligentes e sensores",
+          "Avisos à família ou ao cuidador"
+        ],
+        "care": "Lida com dados de saúde, por isso passa por uma revisão legal completa antes do lançamento.",
+        "soon": "Ainda não agendamos demos. Vamos mostrá-lo quando a revisão terminar."
+      },
+      "ru": {
+        "status": "Исследование",
+        "title": "Помощник для пожилых людей",
+        "lead": "Агенты, которые составляют компанию пожилым или больным людям, подключены к их часам и датчикам и сообщают семье или тем, кто о них заботится.",
+        "problem": "Многие пожилые люди проводят большую часть дня в одиночестве. Семья поздно узнаёт о том, что происходит, а тот, кто за ними ухаживает, не может быть рядом всё время.",
+        "how": [
+          [
+            "Разговаривает с человеком",
+            "Составляет компанию, напоминает о делах и слушает."
+          ],
+          [
+            "Подключается к устройствам",
+            "Умные часы, датчики и другие домашние приборы."
+          ],
+          [
+            "Сообщает тем, кому важно",
+            "Семья или сиделка получают нужное, когда это требуется."
+          ]
+        ],
+        "does": [
+          "Ежедневное общение и компания",
+          "Напоминания о делах и визитах",
+          "Чтение данных умных часов и датчиков",
+          "Сообщения семье или сиделке"
+        ],
+        "care": "Работает с данными о здоровье, поэтому до запуска проходит полную юридическую проверку.",
+        "soon": "Мы пока не проводим демо. Покажем, когда закончится проверка."
       }
     },
     {
       "id": "evaluacion",
-      "slug": { "es": "evaluacion-de-ia", "en": "ai-evaluation" },
+      "slug": {
+        "es": "evaluacion-de-ia",
+        "en": "ai-evaluation",
+        "pt": "avaliacao-de-ia",
+        "ru": "ocenka-ii"
+      },
       "demo": true,
       "live": false,
       "es": {
@@ -285,18 +987,27 @@
         "lead": "Mide a tus agentes de IA antes de que salgan y mientras trabajan: calidad, costo y fallas, con números.",
         "problem": "La mayoría de los agentes salen sin pruebas. Cuando algo falla, nadie sabe desde cuándo, a cuántos clientes afectó ni cuánto costó.",
         "how": [
-          ["Pruebas antes de salir", "Casos de prueba y rúbricas por tarea, con una calificación clara."],
-          ["Cada cambio se revisa", "Una mejora no puede romper lo que ya funcionaba."],
-          ["Monitoreo en operación", "Calidad, costo y fallas de cada día, con alertas."]
+          [
+            "Pruebas antes de salir",
+            "Casos de prueba y rúbricas por tarea, con una calificación clara."
+          ],
+          [
+            "Cada cambio se revisa",
+            "Una mejora no puede romper lo que ya funcionaba."
+          ],
+          [
+            "Monitoreo en operación",
+            "Calidad, costo y fallas de cada día, con alertas."
+          ]
         ],
         "does": [
           "Conjuntos de prueba y rúbricas por tarea",
           "Pruebas de regresión en cada cambio",
           "Monitoreo diario de calidad, costo y fallas",
           "Filtro rápido de sí o no antes de usar un modelo grande",
-          "Corre en tu equipo, sin sacar tus datos"
+          "Diseñado para correr en tu equipo"
         ],
-        "care": "Las pruebas y el monitoreo corren en tu equipo; tus datos no salen para medir."
+        "care": "Está en desarrollo. Lo diseñamos para que las pruebas puedan correr en tu equipo; antes de empezar te decimos por escrito qué datos se usan y dónde."
       },
       "en": {
         "status": "In development",
@@ -304,19 +1015,116 @@
         "lead": "Measure your AI agents before they launch and while they work: quality, cost and failures, in numbers.",
         "problem": "Most agents launch untested. When something breaks, nobody knows since when, how many customers it affected or what it cost.",
         "how": [
-          ["Tests before launch", "Test cases and rubrics per task, with a clear score."],
-          ["Every change is checked", "An improvement cannot break what already worked."],
-          ["Monitoring in production", "Daily quality, cost and failures, with alerts."]
+          [
+            "Tests before launch",
+            "Test cases and rubrics per task, with a clear score."
+          ],
+          [
+            "Every change is checked",
+            "An improvement cannot break what already worked."
+          ],
+          [
+            "Monitoring in production",
+            "Daily quality, cost and failures, with alerts."
+          ]
         ],
         "does": [
           "Test sets and rubrics per task",
           "Regression tests on every change",
           "Daily monitoring of quality, cost and failures",
           "A fast yes-or-no check before calling a large model",
-          "Runs on your own equipment, without moving your data"
+          "Designed to run on your own machines"
         ],
-        "care": "Tests and monitoring run on your equipment; your data never leaves to be measured."
+        "care": "It is in development. We are designing it so tests can run on your own machines; before starting we tell you in writing which data is used and where."
+      },
+      "sitio": "publicada",
+      "emocion": "atento",
+      "pt": {
+        "status": "Em desenvolvimento",
+        "title": "Avaliação de agentes de IA",
+        "lead": "Meça os seus agentes de IA antes de entrarem em operação e enquanto trabalham: qualidade, custo e falhas, com números.",
+        "problem": "A maioria dos agentes entra em operação sem testes. Quando algo falha, ninguém sabe desde quando, quantos clientes afetou nem quanto custou.",
+        "how": [
+          [
+            "Testes antes de lançar",
+            "Casos de teste e rubricas por tarefa, com uma nota clara."
+          ],
+          [
+            "Cada mudança é revisada",
+            "Uma melhoria não pode quebrar o que já funcionava."
+          ],
+          [
+            "Monitoramento em operação",
+            "Qualidade, custo e falhas de cada dia, com alertas."
+          ]
+        ],
+        "does": [
+          "Conjuntos de teste e rubricas por tarefa",
+          "Testes de regressão em cada mudança",
+          "Monitoramento diário de qualidade, custo e falhas",
+          "Filtro rápido de sim ou não antes de usar um modelo grande",
+          "Projetado para rodar no seu computador"
+        ],
+        "care": "Está em desenvolvimento. Projetamos para que os testes possam rodar no seu computador; antes de começar, dizemos por escrito quais dados são usados e onde."
+      },
+      "ru": {
+        "status": "В разработке",
+        "title": "Оценка ИИ-агентов",
+        "lead": "Измеряйте своих ИИ-агентов до запуска и во время работы: качество, стоимость и сбои — в цифрах.",
+        "problem": "Большинство агентов запускают без тестов. Когда что-то ломается, никто не знает, с какого момента, скольких клиентов это затронуло и сколько стоило.",
+        "how": [
+          [
+            "Тесты до запуска",
+            "Тестовые случаи и критерии для каждой задачи, с понятной оценкой."
+          ],
+          [
+            "Проверяется каждое изменение",
+            "Улучшение не должно ломать то, что уже работало."
+          ],
+          [
+            "Мониторинг в работе",
+            "Качество, стоимость и сбои за каждый день, с оповещениями."
+          ]
+        ],
+        "does": [
+          "Наборы тестов и критерии для каждой задачи",
+          "Регрессионные тесты при каждом изменении",
+          "Ежедневный мониторинг качества, стоимости и сбоев",
+          "Быстрый фильтр «да или нет» перед обращением к большой модели",
+          "Рассчитан на работу на вашем компьютере"
+        ],
+        "care": "Продукт в разработке. Мы проектируем его так, чтобы тесты могли работать на вашем компьютере; до начала письменно сообщим, какие данные используются и где."
       }
     }
-  ]
+  ],
+  "destacado": {
+    "es": {
+      "status": "Disponible",
+      "title": "Turnos de 46 horas",
+      "lead": "Desde el 1 de enero de 2027 la semana máxima baja a 46 horas. Rediseñamos los turnos de tu empresa en 10 días hábiles y te decimos, en pesos, cuánto cuesta no hacerlo.",
+      "go": "Calcular mi costo",
+      "url": "turnos-46-horas.html"
+    },
+    "en": {
+      "status": "Available",
+      "title": "46-hour shifts in Mexico",
+      "lead": "From January 1, 2027 the maximum work week drops to 46 hours. We redesign your company's shifts in 10 business days and tell you, in pesos, what it costs not to.",
+      "go": "Calculate my cost (in Spanish)",
+      "url": "../turnos-46-horas.html"
+    },
+    "pt": {
+      "status": "Disponível",
+      "title": "Turnos de 46 horas no México",
+      "lead": "A partir de 1º de janeiro de 2027 a semana máxima cai para 46 horas. Redesenhamos os turnos da sua empresa em 10 dias úteis e dizemos, em pesos, quanto custa não fazer isso.",
+      "go": "Calcular o meu custo (em espanhol)",
+      "url": "../turnos-46-horas.html"
+    },
+    "ru": {
+      "status": "Доступно",
+      "title": "Смены по 46 часов в Мексике",
+      "lead": "С 1 января 2027 года максимальная рабочая неделя сокращается до 46 часов. За 10 рабочих дней перестраиваем смены вашей компании и показываем в песо, во что обойдётся бездействие.",
+      "go": "Рассчитать затраты (на испанском)",
+      "url": "../turnos-46-horas.html"
+    }
+  }
 }

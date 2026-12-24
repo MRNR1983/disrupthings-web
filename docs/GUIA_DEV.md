@@ -1,0 +1,55 @@
+# Guía para DEV
+
+Sitio estático de Disrupthings en español, inglés, portugués y ruso. Rama de trabajo: `turnos-46`. `main` tiene la versión anterior.
+
+## Reglas
+
+- DEV construye y prueba. Rumbo, precios y textos de venta los define el CEO; Mauricio aprueba.
+- Nada se publica en disrupthings.com sin el "dale" de Mauricio.
+- La vista previa es siempre el mismo artefacto: "Sitio DS, Disruptor". No se crean enlaces nuevos.
+- Este repositorio es público: aquí no van llaves, datos de clientes, estrategia ni pendientes de seguridad.
+- Código sin comentarios. Todo cambio pasa las pruebas antes de avisar.
+
+## Dónde está cada cosa
+
+- `content/`: todos los textos. `portada.json` (inicio, menú, método, contacto), `disruptor.json` (lo que dice Disruptor), `automatizaciones.json` (Consultoría), `proyectos.json` (Laboratorio y proyectos).
+- `tools/build.py`: genera todas las páginas. El HTML no se edita a mano, salvo aviso, términos y 404. Al cambiar algo de `assets/` se sube `CSS_V`.
+- `tools/robot/robot.js`: Disruptor. Se compila a `assets/automata.js` con `tools/robot/build.sh`.
+- `tools/robot/esculpir.py`: cuerpo de Disruptor, genera `assets/androide.bin`.
+- `assets/puntos.js`: puntos del fondo en espiral de phi. `assets/portada.js`: ajuste de títulos y menú. `assets/site.js`: idiomas y transición entre páginas.
+- En `disruptor.json`, el texto entre `[[ ]]` abre la agenda.
+
+## Decisiones de diseño
+
+- Consultoría va primero en todo. La portada es la entrada general; Laboratorio es la entrada desde redes.
+- Color DS (`--dot`): voz de Disruptor, puntos ortográficos y detalles de temporada. Nada más.
+- Disruptor cruza texto sólo mientras se mueve. Su globo nunca tapa letras ni botones; si no cabe, no sale.
+- Dice cosas útiles, con humor ligero. No presume actitud.
+- Un detalle por temporada, por fecha. Se prueba con `?temporada=navidad`, `cumple` o `primavera`.
+- Los puntos del fondo casi no se ven.
+
+## Trabajar
+
+```
+python3 tools/build.py
+sh tools/robot/build.sh
+python3 -m http.server 8123
+python3 tools/pruebas/ver.py
+python3 tools/pruebas/fijo.py
+python3 tools/pruebas/fallas.py
+python3 tools/pruebas/vista_previa.py /tmp/ds/vista
+```
+
+Las pruebas usan Playwright con Google Chrome. `ver.py` revisa todas las páginas a 390 y 1280 px, claro y oscuro; `fijo.py`, que los títulos fijos no se encimen; `fallas.py`, que Disruptor aparezca aunque falle el 3D o la red. `vista_previa.py` prepara la carpeta para el artefacto.
+
+## Primera tarea: Laboratorio como entrada desde redes
+
+1. Enlace corto `/lab`.
+2. Imagen propia al compartir Laboratorio, en los cuatro idiomas.
+3. Salida clara a Consultoría: "¿Tienes esto en tu empresa? Lo resolvemos."
+4. Marcar el origen en los enlaces de agenda, para saber de dónde llega cada llamada.
+
+## Pendientes
+
+- Probar en un teléfono real, incluida la mirada por inclinación.
+- Revisión de portugués y ruso por una persona nativa.

@@ -1,0 +1,120 @@
+{
+  "pagina": "turnos-46-horas.html",
+  "revisado": "2026-12-23",
+  "calculo": {
+    "actual": 48,
+    "maxima": 46,
+    "factor": 2,
+    "personas": 100,
+    "sueldo": 10000
+  },
+  "titulo": "Turnos de 46 horas",
+  "h1": "Tus turnos de 48 horas ya no caben.",
+  "lead": "Desde el 1 de enero de 2027 la semana máxima es de 46 horas. Rediseñamos tus turnos en 10 días hábiles, con precio cerrado y por videollamada.",
+  "descripcion": "Rediseñamos los turnos de tu empresa para la semana de 46 horas en 10 días hábiles. Calcula cuánto te cuesta no cambiarlos.",
+  "cta": "Agendar una llamada",
+  "calc": {
+    "titulo": "¿Cuánto te cuesta seguir igual?",
+    "personas": "Personas que trabajan 48 horas",
+    "sueldo": "Sueldo mensual promedio, en pesos",
+    "resultado": "Al mes, en horas extra",
+    "vacio": "Pon tus datos",
+    "nota": "Son 2 horas extra al doble por persona cada semana. Es un estimado: no incluye cuotas ni impuestos. El cálculo se hace en tu navegador y no guardamos nada."
+  },
+  "recibes": [
+    [
+      "Tu número real",
+      "Horas que sobran, horas extra y costo por área, con tus propios datos."
+    ],
+    [
+      "Turnos nuevos",
+      "Un horario por persona que respeta las 46 horas, los descansos y tus horas pico."
+    ],
+    [
+      "Comparación en pesos",
+      "Lo que pagas hoy, lo que pagarías sin cambios y lo que pagas con los turnos nuevos."
+    ],
+    [
+      "Plan hasta 2030",
+      "El mismo cálculo para 44, 42 y 40 horas, porque el límite baja cada enero."
+    ]
+  ],
+  "prueba": "En una prueba con datos ficticios de una tienda de 80 personas, el horario nuevo costó 8.3% menos que el rol fijo a 46 horas. Tu resultado depende de tu operación.",
+  "precios": [
+    [
+      "Hasta 100 personas",
+      "$60,000"
+    ],
+    [
+      "De 101 a 250 personas",
+      "$120,000"
+    ],
+    [
+      "Más de 250 personas",
+      "Desde $180,000"
+    ]
+  ],
+  "precios_nota": "Pago único en pesos mexicanos más IVA: 60% al empezar y 40% al entregar. Si después quieres que ajustemos los turnos cada mes, son $15,000 mensuales. Los turnos nocturnos y mixtos se revisan aparte antes de cotizar.",
+  "conviene": [
+    [
+      "El sueldo no baja",
+      "La reforma reduce horas sin reducir salarios ni prestaciones."
+    ],
+    [
+      "El registro electrónico va por etapas",
+      "Más de 250 personas: 1 de mayo de 2027. De 51 a 250: 1 de enero de 2029. De 11 a 50: 1 de enero de 2030. El límite de 46 horas aplica desde enero de 2027."
+    ],
+    [
+      "No sustituimos a tu abogado laboral",
+      "Entregamos el horario y el cálculo. Los cambios de contrato los revisa tu área legal."
+    ]
+  ],
+  "horario": {
+    "es": {
+      "titulo": "Así se reparte la semana",
+      "persona": "Persona",
+      "dias": [
+        "L",
+        "M",
+        "M",
+        "J",
+        "V",
+        "S",
+        "D"
+      ],
+      "total": "Horas",
+      "dia": "Por día",
+      "descanso": "Descanso",
+      "corto": "Turno corto",
+      "nota": "Ejemplo con datos ficticios: siete personas con turnos de 8 horas. Cada quien trabaja 46 horas y descansa un día. Los turnos cortos caen en días distintos, así que siempre hay seis personas y cada día sólo pierde 2 horas."
+    },
+    "en": {
+      "titulo": "How the week is shared out",
+      "persona": "Person",
+      "dias": [
+        "M",
+        "T",
+        "W",
+        "T",
+        "F",
+        "S",
+        "S"
+      ],
+      "total": "Hours",
+      "dia": "Per day",
+      "descanso": "Day off",
+      "corto": "Short shift",
+      "nota": "Example with made-up data: seven people on 8-hour shifts. Each one works 46 hours and has one day off. The short shifts fall on different days, so there are always six people and each day loses only 2 hours."
+    }
+  },
+  "fuentes": [
+    [
+      "Decreto de la reforma, 1 de mayo de 2026",
+      "https://sidof.segob.gob.mx/notas/5786537"
+    ],
+    [
+      "Reglas del registro electrónico, 16 de diciembre de 2026",
+      "https://sidof.segob.gob.mx/notas/docFuente/5807804"
+    ]
+  ]
+}

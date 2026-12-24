@@ -1,0 +1,873 @@
+{
+  "es": {
+    "titulo": [
+      "Consultoría"
+    ],
+    "titulo2": [
+      "de",
+      "IA."
+    ],
+    "leer": "Consultoría de IA",
+    "frase": "Automatizamos empresas y creamos productos para todos.",
+    "texto": "En la consultoría resolvemos tus problemas. En el laboratorio inventamos herramientas que les sirven a muchos.",
+    "boton": [
+      "https://calendly.com/disrupthings/diagnostico",
+      "Agendar una llamada"
+    ],
+    "indice": "Índice",
+    "lineas": [
+      [
+        "@cons",
+        "Consultoría",
+        "Resolvemos tus problemas"
+      ],
+      [
+        "@lab",
+        "Laboratorio",
+        "Productos para todos"
+      ],
+      [
+        "@turnos",
+        "Semana laboral de 46 horas",
+        "Obligatoria desde enero de 2027"
+      ],
+      [
+        "@como",
+        "Método",
+        "Funcionando en 3 semanas"
+      ],
+      [
+        "@contacto",
+        "Hablemos",
+        "30 minutos por videollamada"
+      ]
+    ],
+    "titulares": {
+      "laboratorio": [
+        "Laboratorio",
+        "inventamos productos para todos"
+      ],
+      "automatizaciones": [
+        "Consultoría",
+        "resolvemos tus problemas"
+      ],
+      "como": [
+        "Método",
+        "funcionando en máximo 3 semanas"
+      ],
+      "contacto": [
+        "Hablemos",
+        "¿sigues haciendo tu operación a mano?"
+      ],
+      "dos": [
+        "Dos caminos",
+        [
+          "soluciones para tu empresa",
+          "o productos para todos"
+        ]
+      ]
+    },
+    "dos": {
+      "nombre": "Laboratorio o consultoría",
+      "id": "diferencia",
+      "lados": [
+        {
+          "titulo": "Consultoría",
+          "que": "Trabajamos en tu empresa: automatizamos lo que se sigue haciendo a mano y dirigimos tu producto por horas o por mes.",
+          "filas": [
+            [
+              "El problema",
+              "Es tuyo."
+            ],
+            [
+              "Recibes",
+              "Una solución hecha sólo para tu operación y tus herramientas."
+            ],
+            [
+              "Cuándo",
+              "Máximo 3 semanas, con fecha fija y precio cerrado."
+            ],
+            [
+              "Ejemplo",
+              "Reportes y conciliaciones que se arman solos."
+            ]
+          ],
+          "ir": [
+            "@cons",
+            "Quiero resolver un problema"
+          ],
+          "emo": "guino"
+        },
+        {
+          "titulo": "Laboratorio",
+          "que": "Inventamos productos. Vemos un problema que se repite en muchas empresas y personas, y construimos la solución.",
+          "filas": [
+            [
+              "La idea",
+              "Es nuestra."
+            ],
+            [
+              "Recibes",
+              "Un producto ya hecho, que sirve igual para muchos."
+            ],
+            [
+              "Cuándo",
+              "Cada producto dice si está disponible o todavía en prueba."
+            ],
+            [
+              "Ejemplo",
+              "Tus turnos rediseñados para la semana laboral de 46 horas, en 10 días hábiles."
+            ]
+          ],
+          "ir": [
+            "@lab",
+            "Quiero ver los productos"
+          ],
+          "emo": "feliz"
+        }
+      ]
+    },
+    "boton2": [
+      "@cons",
+      "Ver qué automatizamos"
+    ],
+    "inicio": {
+      "meta": "Disrupthings | Consultoría y laboratorio de IA",
+      "descripcion": "Consultoría y laboratorio de IA en la Ciudad de México. Automatizamos empresas y creamos productos para todos.",
+      "og": "Automatizamos empresas y creamos productos para todos.",
+      "locale": "es_MX",
+      "nav": "Principal",
+      "contenido": "Contenido",
+      "portada": "Portada",
+      "anclas": {
+        "laboratorio": "laboratorio",
+        "como": "como",
+        "contacto": "contacto"
+      },
+      "menu": [
+        "Consultoría",
+        "Laboratorio",
+        "Contacto"
+      ],
+      "idioma": "Idioma",
+      "como_nombre": "Cómo trabajamos",
+      "como_sub": "El plazo corre desde el anticipo. Si el proyecto es más grande, lo dividimos en entregas de 3 semanas, cada una con su fecha.",
+      "como": [
+        [
+          "Día 1",
+          "Diagnóstico",
+          "30 minutos por videollamada para escoger una tarea.",
+          "Tú hablas y nosotros escuchamos. Yo también, no tengo boca para interrumpir."
+        ],
+        [
+          "2 días hábiles",
+          "Propuesta",
+          "Alcance, fecha y precio cerrado por escrito.",
+          "Todo por escrito. Mi memoria es buena, pero el papel no se reinicia."
+        ],
+        [
+          "Semana 1",
+          "Diseño",
+          "Ves un prototipo con tus datos reales.",
+          "Si algo no te gusta, dilo ahora. En la semana 3 me pongo sentimental."
+        ],
+        [
+          "Semana 2",
+          "Construcción",
+          "Lo conectamos con las herramientas que ya usas.",
+          "Esta semana no duermo. Bueno, nunca duermo."
+        ],
+        [
+          "Semana 3",
+          "Pruebas",
+          "Tu equipo lo prueba y aprueba lo importante.",
+          "Intenten romperlo. A mí me rompen a cada rato y aquí sigo."
+        ],
+        [
+          "Cada mes",
+          "Operación",
+          "Si nos pasamos de la fecha, el primer mes de mantenimiento es gratis.",
+          "Ya trabaja solo. Yo regreso a posar con el teléfono."
+        ]
+      ],
+      "contacto": "Contacto",
+      "atiende": [
+        "Habla con nuestro equipo humano.",
+        ""
+      ],
+      "copiar": [
+        "Copiar",
+        "Copiado",
+        "Selecciona y copia"
+      ],
+      "feliz": "Feliz 2027."
+    },
+    "paginas": {
+      "cons": {
+        "pagina": "consultoria.html",
+        "titulo": "Consultoría de IA y automatización",
+        "sub": "Dinos qué se sigue haciendo a mano. Lo automatizamos a tu medida y queda funcionando en máximo 3 semanas, con fecha fija y precio cerrado por escrito."
+      },
+      "lab": {
+        "pagina": "laboratorio.html",
+        "titulo": "Laboratorio de IA: nuestros productos",
+        "sub": "Aquí están las muestras de nuestro trabajo. Vemos un problema que se repite y construimos la solución; cada producto dice en qué etapa va."
+      }
+    }
+  },
+  "en": {
+    "titulo": [
+      "Consulting"
+    ],
+    "titulo2": [
+      "in",
+      "AI."
+    ],
+    "leer": "AI consulting",
+    "frase": "We automate companies and create products for everyone.",
+    "texto": "In consulting we solve your problems. In the lab we invent tools that are useful to many.",
+    "boton": [
+      "https://calendly.com/disrupthings/diagnostico",
+      "Book a call"
+    ],
+    "indice": "Contents",
+    "lineas": [
+      [
+        "@cons",
+        "Consulting",
+        "We solve your problems"
+      ],
+      [
+        "@lab",
+        "Lab",
+        "Products for everyone"
+      ],
+      [
+        "@turnos",
+        "The 46-hour work week",
+        "Mandatory in Mexico from 2027"
+      ],
+      [
+        "@como",
+        "Method",
+        "Running in 3 weeks"
+      ],
+      [
+        "@contacto",
+        "Let's talk",
+        "30 minutes by video call"
+      ]
+    ],
+    "titulares": {
+      "laboratorio": [
+        "Lab",
+        "we invent products for everyone"
+      ],
+      "automatizaciones": [
+        "Consulting",
+        "we solve your problems"
+      ],
+      "como": [
+        "Method",
+        "running in 3 weeks at most"
+      ],
+      "contacto": [
+        "Let's talk",
+        "still running your operation by hand?"
+      ],
+      "dos": [
+        "Two routes",
+        [
+          "solutions for your company,",
+          "or products for everyone"
+        ]
+      ]
+    },
+    "dos": {
+      "nombre": "Lab or consulting",
+      "id": "difference",
+      "lados": [
+        {
+          "titulo": "Consulting",
+          "que": "We work in your company: we automate what is still done by hand and lead your product by the hour or by the month.",
+          "filas": [
+            [
+              "The problem",
+              "Is yours."
+            ],
+            [
+              "You get",
+              "A solution made only for your operation and your tools."
+            ],
+            [
+              "When",
+              "3 weeks at most, with a fixed date and a fixed price."
+            ],
+            [
+              "Example",
+              "Reports and reconciliations that build themselves."
+            ]
+          ],
+          "ir": [
+            "@cons",
+            "I want to solve a problem"
+          ],
+          "emo": "guino"
+        },
+        {
+          "titulo": "Lab",
+          "que": "We invent products. We see a problem that repeats across many companies and people, and we build the solution.",
+          "filas": [
+            [
+              "The idea",
+              "Is ours."
+            ],
+            [
+              "You get",
+              "A finished product that works the same way for many."
+            ],
+            [
+              "When",
+              "Each product says whether it is available or still being tested."
+            ],
+            [
+              "Example",
+              "Your shifts redesigned for Mexico's 46-hour work week, in 10 business days."
+            ]
+          ],
+          "ir": [
+            "@lab",
+            "I want to see the products"
+          ],
+          "emo": "feliz"
+        }
+      ]
+    },
+    "boton2": [
+      "@cons",
+      "See what we automate"
+    ],
+    "inicio": {
+      "meta": "Disrupthings | AI consulting and lab",
+      "descripcion": "AI consulting and lab in Mexico City. We automate companies and create products for everyone.",
+      "og": "We automate companies and create products for everyone.",
+      "locale": "en_US",
+      "nav": "Main",
+      "contenido": "Content",
+      "portada": "Home",
+      "anclas": {
+        "laboratorio": "lab",
+        "como": "how",
+        "contacto": "contact"
+      },
+      "menu": [
+        "Consulting",
+        "Lab",
+        "Contact"
+      ],
+      "idioma": "Language",
+      "como_nombre": "How we work",
+      "como_sub": "The clock starts with the advance payment. If the project is bigger, we split it into 3-week deliveries, each with its own date.",
+      "como": [
+        [
+          "Day 1",
+          "Diagnosis",
+          "30 minutes by video call to choose one task.",
+          "You talk, we listen. Me too: I have no mouth to interrupt with."
+        ],
+        [
+          "2 business days",
+          "Proposal",
+          "Scope, date and fixed price in writing.",
+          "Everything in writing. My memory is good, but paper never reboots."
+        ],
+        [
+          "Week 1",
+          "Design",
+          "You see a prototype with your real data.",
+          "If you don't like something, say it now. By week 3 I get sentimental."
+        ],
+        [
+          "Week 2",
+          "Build",
+          "We connect it to the tools you already use.",
+          "I don't sleep this week. Well, I never sleep."
+        ],
+        [
+          "Week 3",
+          "Testing",
+          "Your team tries it and approves what matters.",
+          "Try to break it. People break me all the time and I'm still here."
+        ],
+        [
+          "Every month",
+          "Operation",
+          "If we miss the date, the first month of maintenance is free.",
+          "It works on its own now. I'll go back to posing with the phone."
+        ]
+      ],
+      "contacto": "Contact",
+      "atiende": [
+        "Talk to our human team.",
+        ""
+      ],
+      "copiar": [
+        "Copy",
+        "Copied",
+        "Select and copy"
+      ],
+      "feliz": "Happy 2027."
+    },
+    "paginas": {
+      "cons": {
+        "pagina": "en/consulting.html",
+        "titulo": "AI consulting and automation",
+        "sub": "Tell us what is still done by hand. We automate it to fit you and it is running in 3 weeks at most, with a fixed date and a fixed price in writing."
+      },
+      "lab": {
+        "pagina": "en/lab.html",
+        "titulo": "AI lab: our products",
+        "sub": "These are samples of our work. We see a problem that repeats and build the solution; each product says what stage it is in."
+      }
+    }
+  },
+  "emociones": [
+    "guino",
+    "feliz",
+    "triste",
+    "atento",
+    "feliz"
+  ],
+  "pt": {
+    "titulo": [
+      "Consultoria"
+    ],
+    "titulo2": [
+      "de",
+      "IA."
+    ],
+    "leer": "Consultoria de IA",
+    "frase": "Automatizamos empresas e criamos produtos para todos.",
+    "texto": "Na consultoria resolvemos os seus problemas. No laboratório inventamos ferramentas que servem para muitos.",
+    "boton": [
+      "https://calendly.com/disrupthings/diagnostico",
+      "Agendar uma chamada"
+    ],
+    "boton2": [
+      "@cons",
+      "Ver o que automatizamos"
+    ],
+    "indice": "Índice",
+    "lineas": [
+      [
+        "@cons",
+        "Consultoria",
+        "Resolvemos os seus problemas"
+      ],
+      [
+        "@lab",
+        "Laboratório",
+        "Produtos para todos"
+      ],
+      [
+        "@turnos",
+        "Semana de 46 horas",
+        "Lei do México, 2027 (em espanhol)"
+      ],
+      [
+        "@como",
+        "Método",
+        "Funcionando em 3 semanas"
+      ],
+      [
+        "@contacto",
+        "Vamos conversar",
+        "30 minutos por videochamada"
+      ]
+    ],
+    "titulares": {
+      "laboratorio": [
+        "Laboratório",
+        "inventamos produtos para todos"
+      ],
+      "automatizaciones": [
+        "Consultoria",
+        "resolvemos os seus problemas"
+      ],
+      "como": [
+        "Método",
+        "funcionando em no máximo 3 semanas"
+      ],
+      "contacto": [
+        "Conversamos?",
+        "você ainda faz a sua operação à mão?"
+      ],
+      "dos": [
+        "Dois caminhos",
+        [
+          "soluções para a sua empresa",
+          "ou produtos para todos"
+        ]
+      ]
+    },
+    "dos": {
+      "nombre": "Laboratório ou consultoria",
+      "id": "diferenca",
+      "lados": [
+        {
+          "titulo": "Consultoria",
+          "que": "Trabalhamos na sua empresa: automatizamos o que ainda é feito à mão e dirigimos o seu produto por hora ou por mês.",
+          "filas": [
+            [
+              "O problema",
+              "É seu."
+            ],
+            [
+              "Você recebe",
+              "Uma solução feita só para a sua operação e as suas ferramentas."
+            ],
+            [
+              "Quando",
+              "Máximo de 3 semanas, com data fixa e preço fechado."
+            ],
+            [
+              "Exemplo",
+              "Relatórios e conciliações que se montam sozinhos."
+            ]
+          ],
+          "ir": [
+            "@cons",
+            "Quero resolver um problema"
+          ],
+          "emo": "guino"
+        },
+        {
+          "titulo": "Laboratório",
+          "que": "Inventamos produtos. Vemos um problema que se repete em muitas empresas e pessoas, e construímos a solução.",
+          "filas": [
+            [
+              "A ideia",
+              "É nossa."
+            ],
+            [
+              "Você recebe",
+              "Um produto pronto, que serve igual para muitos."
+            ],
+            [
+              "Quando",
+              "Cada produto diz se está disponível ou ainda em teste."
+            ],
+            [
+              "Exemplo",
+              "Agentes para escolas: cada família recebe acompanhamento próprio."
+            ]
+          ],
+          "ir": [
+            "@lab",
+            "Quero ver os produtos"
+          ],
+          "emo": "feliz"
+        }
+      ]
+    },
+    "inicio": {
+      "meta": "Disrupthings | Consultoria e laboratório de IA",
+      "descripcion": "Consultoria e laboratório de IA na Cidade do México. Automatizamos empresas e criamos produtos para todos.",
+      "og": "Automatizamos empresas e criamos produtos para todos.",
+      "locale": "pt_BR",
+      "nav": "Principal",
+      "contenido": "Conteúdo",
+      "portada": "Início",
+      "anclas": {
+        "laboratorio": "laboratorio",
+        "como": "como",
+        "contacto": "contato"
+      },
+      "menu": [
+        "Consultoria",
+        "Laboratório",
+        "Contato"
+      ],
+      "idioma": "Idioma",
+      "como_nombre": "Como trabalhamos",
+      "como_sub": "O prazo corre a partir do adiantamento. Se o projeto for maior, dividimos em entregas de 3 semanas, cada uma com a sua data.",
+      "como": [
+        [
+          "Dia 1",
+          "Diagnóstico",
+          "30 minutos por videochamada para escolher uma tarefa.",
+          "Você fala e nós escutamos. Eu também: não tenho boca para interromper."
+        ],
+        [
+          "2 dias úteis",
+          "Proposta",
+          "Escopo, data e preço fechado por escrito.",
+          "Tudo por escrito. A minha memória é boa, mas o papel não reinicia."
+        ],
+        [
+          "Semana 1",
+          "Design",
+          "Você vê um protótipo com os seus dados reais.",
+          "Se não gostar de algo, diga agora. Na semana 3 eu fico sentimental."
+        ],
+        [
+          "Semana 2",
+          "Construção",
+          "Conectamos com as ferramentas que você já usa.",
+          "Esta semana eu não durmo. Bom, eu nunca durmo."
+        ],
+        [
+          "Semana 3",
+          "Testes",
+          "A sua equipe testa e aprova o que importa.",
+          "Tentem quebrar. Me quebram o tempo todo e continuo aqui."
+        ],
+        [
+          "Todo mês",
+          "Operação",
+          "Se passarmos da data, o primeiro mês de manutenção é grátis.",
+          "Já trabalha sozinho. Eu volto a posar com o telefone."
+        ]
+      ],
+      "contacto": "Contato",
+      "atiende": [
+        "Fale com a nossa equipe humana.",
+        "A chamada é em espanhol ou inglês."
+      ],
+      "copiar": [
+        "Copiar",
+        "Copiado",
+        "Selecione e copie"
+      ],
+      "feliz": "Feliz 2027."
+    },
+    "paginas": {
+      "cons": {
+        "pagina": "pt/consultoria.html",
+        "titulo": "Consultoria de IA e automação",
+        "sub": "Conte o que ainda é feito à mão. Automatizamos sob medida e fica funcionando em no máximo 3 semanas, com data fixa e preço fechado por escrito."
+      },
+      "lab": {
+        "pagina": "pt/laboratorio.html",
+        "titulo": "Laboratório de IA: os nossos produtos",
+        "sub": "Aqui estão as amostras do nosso trabalho. Vemos um problema que se repete e construímos a solução; cada produto diz em que etapa está."
+      }
+    }
+  },
+  "ru": {
+    "titulo": [
+      "Консалтинг"
+    ],
+    "titulo2": [
+      "по",
+      "ИИ."
+    ],
+    "leer": "Консалтинг по ИИ",
+    "frase": "Автоматизируем компании и создаём продукты для всех.",
+    "texto": "В консалтинге решаем ваши задачи. В лаборатории придумываем инструменты, полезные многим.",
+    "boton": [
+      "https://calendly.com/disrupthings/diagnostico",
+      "Записаться на звонок"
+    ],
+    "boton2": [
+      "@cons",
+      "Что мы автоматизируем"
+    ],
+    "indice": "Содержание",
+    "lineas": [
+      [
+        "@cons",
+        "Консалтинг",
+        "Решаем ваши задачи"
+      ],
+      [
+        "@lab",
+        "Лаборатория",
+        "Продукты для всех"
+      ],
+      [
+        "@turnos",
+        "Рабочая неделя 46 часов",
+        "Закон Мексики (на испанском)"
+      ],
+      [
+        "@como",
+        "Метод",
+        "Работает за 3 недели"
+      ],
+      [
+        "@contacto",
+        "Созвонимся",
+        "30 минут по видеосвязи"
+      ]
+    ],
+    "titulares": {
+      "laboratorio": [
+        "Лаборатория",
+        "придумываем продукты для всех"
+      ],
+      "automatizaciones": [
+        "Консалтинг",
+        "решаем ваши задачи"
+      ],
+      "como": [
+        "Метод",
+        "работает не более чем за 3 недели"
+      ],
+      "contacto": [
+        "Созвонимся?",
+        "всё ещё работаете вручную?"
+      ],
+      "dos": [
+        "Два пути",
+        [
+          "решения для вашей компании",
+          "или продукты для всех"
+        ]
+      ]
+    },
+    "dos": {
+      "nombre": "Лаборатория или консалтинг",
+      "id": "raznitsa",
+      "lados": [
+        {
+          "titulo": "Консалтинг",
+          "que": "Мы работаем в вашей компании: автоматизируем то, что делают вручную, и руководим вашим продуктом почасово или помесячно.",
+          "filas": [
+            [
+              "Задача",
+              "Ваша."
+            ],
+            [
+              "Получаете",
+              "Решение только под ваши процессы и инструменты."
+            ],
+            [
+              "Когда",
+              "Не более 3 недель, с точной датой и твёрдой ценой."
+            ],
+            [
+              "Пример",
+              "Отчёты и сверки, которые собираются сами."
+            ]
+          ],
+          "ir": [
+            "@cons",
+            "Хочу решить задачу"
+          ],
+          "emo": "guino"
+        },
+        {
+          "titulo": "Лаборатория",
+          "que": "Мы придумываем продукты. Видим задачу, которая повторяется у многих компаний и людей, и создаём решение.",
+          "filas": [
+            [
+              "Идея",
+              "Наша."
+            ],
+            [
+              "Получаете",
+              "Готовый продукт, одинаково полезный многим."
+            ],
+            [
+              "Когда",
+              "У каждого продукта указано, доступен он или ещё проверяется."
+            ],
+            [
+              "Пример",
+              "Агенты для школ: каждая семья получает своё сопровождение."
+            ]
+          ],
+          "ir": [
+            "@lab",
+            "Хочу посмотреть продукты"
+          ],
+          "emo": "feliz"
+        }
+      ]
+    },
+    "inicio": {
+      "meta": "Disrupthings | Консалтинг и лаборатория ИИ",
+      "descripcion": "Консалтинг и лаборатория ИИ в Мехико. Автоматизируем компании и создаём продукты для всех.",
+      "og": "Автоматизируем компании и создаём продукты для всех.",
+      "locale": "ru_RU",
+      "nav": "Основное меню",
+      "contenido": "Содержимое",
+      "portada": "Главная",
+      "anclas": {
+        "laboratorio": "laboratoriya",
+        "como": "metod",
+        "contacto": "kontakt"
+      },
+      "menu": [
+        "Консалтинг",
+        "Лаборатория",
+        "Контакты"
+      ],
+      "idioma": "Язык",
+      "como_nombre": "Как мы работаем",
+      "como_sub": "Срок отсчитывается с аванса. Если проект больше, делим его на этапы по 3 недели, у каждого своя дата.",
+      "como": [
+        [
+          "День 1",
+          "Диагностика",
+          "30 минут по видеосвязи, чтобы выбрать одну задачу.",
+          "Вы говорите, мы слушаем. Я тоже: перебивать мне нечем, рта нет."
+        ],
+        [
+          "2 рабочих дня",
+          "Предложение",
+          "Объём, дата и твёрдая цена в письменном виде.",
+          "Всё письменно. Память у меня хорошая, но бумага не перезагружается."
+        ],
+        [
+          "Неделя 1",
+          "Проектирование",
+          "Вы видите прототип на своих реальных данных.",
+          "Если что-то не нравится, скажите сейчас. К третьей неделе я становлюсь сентиментальным."
+        ],
+        [
+          "Неделя 2",
+          "Разработка",
+          "Подключаем к инструментам, которые вы уже используете.",
+          "На этой неделе я не сплю. Впрочем, я никогда не сплю."
+        ],
+        [
+          "Неделя 3",
+          "Проверка",
+          "Ваша команда пробует и утверждает важное.",
+          "Попробуйте сломать. Меня ломают постоянно, а я всё ещё здесь."
+        ],
+        [
+          "Каждый месяц",
+          "Работа",
+          "Если не уложимся в срок, первый месяц обслуживания бесплатно.",
+          "Дальше работает само. А я пойду позировать с телефоном."
+        ]
+      ],
+      "contacto": "Контакты",
+      "atiende": [
+        "Поговорите с нашей командой людей.",
+        "Звонок проходит на испанском или английском."
+      ],
+      "copiar": [
+        "Копировать",
+        "Скопировано",
+        "Выделите и скопируйте"
+      ],
+      "feliz": "С Новым 2027 годом."
+    },
+    "paginas": {
+      "cons": {
+        "pagina": "ru/konsalting.html",
+        "titulo": "Консалтинг и автоматизация с ИИ",
+        "sub": "Расскажите, что до сих пор делают вручную. Автоматизируем это под вас, и всё заработает не более чем за 3 недели, с точной датой и твёрдой ценой в письменном виде."
+      },
+      "lab": {
+        "pagina": "ru/laboratoriya.html",
+        "titulo": "Лаборатория ИИ: наши продукты",
+        "sub": "Здесь примеры нашей работы. Видим задачу, которая повторяется, и создаём решение; у каждого продукта указано, на каком он этапе."
+      }
+    }
+  }
+}

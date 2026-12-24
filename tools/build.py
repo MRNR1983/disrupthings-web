@@ -1,20 +1,128 @@
 import json
 import re
 from html import escape
+from posixpath import dirname, relpath
 from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026102001"
+CSS_V = "2026122410"
 FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap"
-START, END = "<!-- proyectos:inicio -->", "<!-- proyectos:fin -->"
+TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
+VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
+AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
+PORTADA = json.loads((ROOT / "content" / "portada.json").read_text(encoding="utf-8"))
+LENGUAS = ("es", "en", "pt", "ru")
+SIGLAS = {"es": "ES", "en": "EN", "pt": "PT", "ru": "RU"}
+RAICES = {"es": "", "en": "en/", "pt": "pt/", "ru": "ru/"}
+OG = {"es": "og.png", "en": "og-en.png", "pt": "og-pt.png", "ru": "og-ru.png"}
+LLEGADA = 'try{var p=sessionStorage.getItem("iris");if(p){sessionStorage.removeItem("iris");p=p.split(",");var r=document.documentElement;r.style.setProperty("--ix",p[0]+"px");r.style.setProperty("--iy",p[1]+"px");r.classList.add("llega");r.dataset.paso="1"}}catch(e){}'
+FONTS_RU = "https://fonts.googleapis.com/css2?family=Onest:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap"
+VISIBLES = [p for p in DATA["proyectos"] if p["sitio"] != "guardada"]
 
 
 def booking(slug, topic=None):
     url = DATA["booking_base"] + slug
     return url + "?a1=" + quote(topic) if topic else url
+
+
+def dice(texto):
+    return f' data-dice="{escape(texto, quote=True)}"'
+
+
+def ruta(desde, a):
+    base = dirname(desde) or "."
+    if a == "" or a.endswith("/"):
+        r = relpath(a or ".", base)
+        return "./" if r == "." else r + "/"
+    return relpath(a, base)
+
+
+def robot_div(lang, desde):
+    voz = escape(json.dumps({k: x for k, x in VOZ[lang].items() if k not in ("indice", "turnos", "etapas")} | {"agendar": PORTADA[lang]["boton"][0]}, ensure_ascii=False), quote=True)
+    return f'<div class="robot" data-robot="{ruta(desde, "assets/androide.bin")}?v={CSS_V}" data-voz="{voz}" aria-hidden="true"></div>'
+
+
+def destino(lang, desde, token, aqui=()):
+    ini = PORTADA[lang]["inicio"]
+    if token in ("@cons", "@lab"):
+        clave = token[1:]
+        return "#" + clave if clave in aqui else ruta(desde, PORTADA[lang]["paginas"][clave]["pagina"])
+    if token == "@turnos":
+        return ruta(desde, TURNOS["pagina"])
+    if token in ("@como", "@contacto"):
+        return "#" + ini["anclas"][token[1:]]
+    return token
+
+
+def cabeza(lang, desde, titulo, desc, alts, og_titulo=None, og_desc=None, og=None, robots="", clase=""):
+    a = lambda f: ruta(desde, "assets/" + f)
+    otras = "".join(f'\n<link rel="alternate" hreflang="{DATA["ui"][l]["lang"]}" href="{SITE}{u}">' for l, u in alts.items())
+    if alts:
+        otras += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{alts["es"]}">'
+    url = SITE + desde.replace("index.html", "")
+    return f"""<!doctype html>
+<html lang="{DATA['ui'][lang]['lang']}"{clase}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{escape(titulo)}</title>
+<meta name="description" content="{escape(desc)}">
+<link rel="canonical" href="{url}">{robots}{otras}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Disrupthings">
+<meta property="og:locale" content="{PORTADA[lang]['inicio']['locale']}">
+<meta property="og:title" content="{escape(og_titulo or titulo)}">
+<meta property="og:description" content="{escape(og_desc or desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}assets/{og or OG[lang]}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@disrupthings">
+<meta name="theme-color" content="#F8F8F8">
+<link rel="icon" href="{a('favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{a('apple-touch-icon.png')}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS_RU if lang == 'ru' else FONTS}">
+<link rel="stylesheet" href="{a('site.css')}?v={CSS_V}">
+<script>{LLEGADA}</script>
+</head>"""
+
+
+def barra(lang, desde, alts, aqui=""):
+    ini = PORTADA[lang]["inicio"]
+    cons, lab, contacto = ini["menu"]
+    pag = PORTADA[lang]["paginas"]
+    hoy = lambda k: ' aria-current="page"' if k == aqui else ""
+    opciones = "".join(
+        f'<a href="{ruta(desde, alts.get(l, RAICES[l]))}" hreflang="{DATA["ui"][l]["lang"]}" lang="{DATA["ui"][l]["lang"]}"{" aria-current=" + chr(34) + "true" + chr(34) if l == lang else ""}>{escape(DATA["ui"][l]["other_lang"])}</a>'
+        for l in LENGUAS
+    )
+    llamar = "#" + ini["anclas"]["contacto"] if aqui is not None else ruta(desde, RAICES[lang]) + "#" + ini["anclas"]["contacto"]
+    return f"""<header class="top">
+    <a class="mark" href="{ruta(desde, RAICES[lang])}">Disrupthings<span>.</span></a>
+    <nav aria-label="{escape(ini['nav'])}">
+      <a href="{ruta(desde, pag['cons']['pagina'])}"{hoy('cons')}>{escape(cons)}</a>
+      <a href="{ruta(desde, pag['lab']['pagina'])}"{hoy('lab')}>{escape(lab)}</a>
+      <a class="solo-ancho" href="{llamar}">{escape(contacto)}</a>
+      <details class="idiomas"><summary aria-label="{escape(ini['idioma'])}: {escape(DATA['ui'][lang]['other_lang'])}">{SIGLAS[lang]}</summary><div>{opciones}</div></details>
+    </nav>
+  </header>"""
+
+
+def pie(lang, desde):
+    ui = DATA["ui"][lang]
+    es = "" if lang == "es" else ' hreflang="es-MX"'
+    return f"""<footer>
+    <span>{escape(ui['rights'])}</span>
+    <nav aria-label="Legal"><a href="{ruta(desde, 'terminos.html')}"{es}>{escape(ui['terms'])}</a><a href="{ruta(desde, 'privacidad.html')}"{es}>{escape(ui['privacy'])}</a></nav>
+  </footer>"""
+
+
+def guiones(desde, *nombres):
+    return "\n".join(f'<script src="{ruta(desde, "assets/" + n)}?v={CSS_V}"{" defer" if n == "automata.js" else ""}></script>' for n in nombres)
 
 
 def page_path(lang, p):
@@ -28,12 +136,9 @@ def status_label(p, lang):
 
 def project_page(p, lang):
     ui = DATA["ui"][lang]
-    other = "en" if lang == "es" else "es"
     t = p[lang]
-    up = "../" * ui["dir"].count("/") + "../"
-    self_url = SITE + page_path(lang, p)
-    alt = {l: SITE + page_path(l, p) for l in ("es", "en")}
-    other_href = up + page_path(other, p)
+    desde = page_path(lang, p)
+    alts = {l: page_path(l, p) for l in LENGUAS}
     how = "\n".join(
         f'        <div><span class="label">0{i + 1}</span><h3>{escape(h)}</h3><p>{escape(d)}</p></div>'
         for i, (h, d) in enumerate(t["how"])
@@ -42,51 +147,28 @@ def project_page(p, lang):
     extra = f'\n      <p class="fine">{escape(t["extra"])}</p>' if t.get("extra") else ""
     if p["demo"]:
         cta = (
-            f'    <section class="cta">\n'
+            f'    <section class="cta" data-foco>\n'
             f'      <p>{escape(ui["demo_sub"])}</p>\n'
             f'      <a class="btn" href="{escape(booking(DATA["diagnostico"], t["title"]))}" target="_blank" rel="noopener">{escape(ui["demo"])}</a>\n'
             f'    </section>'
         )
     else:
         cta = f'    <section class="cta">\n      <p>{escape(t["soon"])}</p>\n    </section>'
-    others = "\n".join(
-        f'        <a href="{up + page_path(lang, q)}">{escape(q[lang]["title"])}</a>'
-        for q in DATA["proyectos"] if q["id"] != p["id"]
-    )
-    return f"""<!doctype html>
-<html lang="{ui['lang']}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{escape(t['title'])} | Disrupthings</title>
-<meta name="description" content="{escape(t['lead'])}">
-<link rel="canonical" href="{self_url}">
-<link rel="alternate" hreflang="es-MX" href="{alt['es']}">
-<link rel="alternate" hreflang="en" href="{alt['en']}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Disrupthings">
-<meta property="og:title" content="{escape(t['title'])} | Disrupthings">
-<meta property="og:description" content="{escape(t['lead'])}">
-<meta property="og:url" content="{self_url}">
-<meta property="og:image" content="{SITE}assets/{'og.png' if lang == 'es' else 'og-en.png'}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F7F8F7">
-<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="{up}assets/site.css?v={CSS_V}">
-</head>
+    otros = [q for q in VISIBLES if q["id"] != p["id"] and q["sitio"] == "publicada"]
+    links = "\n".join(f'        <a href="{ruta(desde, page_path(lang, q))}">{escape(q[lang]["title"])}</a>' for q in otros)
+    others = f"""
+    <nav class="others" aria-label="{escape(ui['others'])}">
+      <span class="label">{escape(ui['others'])}</span>
+      <div>
+{links}
+      </div>
+    </nav>""" if otros else ""
+    robots = '\n<meta name="robots" content="noindex">' if p["sitio"] == "oculta" else ""
+    return f"""{cabeza(lang, desde, t['title'] + ' | Disrupthings', t['lead'], alts, robots=robots)}
 <body>
+{robot_div(lang, desde)}
 <div class="wrap">
-  <header class="top">
-    <a class="mark" href="{up + ('' if lang == 'es' else 'en/')}">Disrupthings<span>.</span></a>
-    <nav aria-label="{'Principal' if lang == 'es' else 'Main'}">
-      <a href="{up + ('' if lang == 'es' else 'en/')}">{escape(ui['back'])}</a>
-      <a class="lang" href="{other_href}" hreflang="{DATA['ui'][other]['lang']}" lang="{DATA['ui'][other]['lang']}">{escape(ui['other_lang'])}</a>
-    </nav>
-  </header>
+  {barra(lang, desde, alts, None)}
   <main class="proj">
     <section class="proj-hero">
       {status_label(p, lang)}
@@ -113,91 +195,358 @@ def project_page(p, lang):
       <h2>{escape(ui['care'])}</h2>
       <p class="promise">{escape(t['care'])}</p>{extra}
     </section>
-{cta}
-    <nav class="others" aria-label="{escape(ui['others'])}">
-      <span class="label">{escape(ui['others'])}</span>
-      <div>
-{others}
-      </div>
-    </nav>
+{cta}{others}
   </main>
-  <footer>
-    <span>{escape(ui['rights'])}</span>
-    <nav aria-label="Legal"><a href="{up}terminos.html">{escape(ui['terms'])}</a><a href="{up}privacidad.html">{escape(ui['privacy'])}</a></nav>
-  </footer>
+  {pie(lang, desde)}
 </div>
+{guiones(desde, 'site.js', 'puntos.js', 'automata.js')}
 </body>
 </html>
 """
 
 
-def home_panel(lang):
-    ui = DATA["ui"][lang]
-    prefix = "proyectos/" if lang == "es" else "projects/"
-    cards = "\n".join(
-        f"""        <div>
-          {status_label(p, lang)}
-          <h3>{escape(p[lang]['title'])}</h3>
-          <p>{escape(p[lang]['lead'])}</p>
-          <a href="{prefix}{p['slug'][lang]}.html">{escape(ui['more'])}</a>
-        </div>"""
-        for p in DATA["proyectos"]
+def cols(items, numbered=False):
+    return "\n".join(
+        "        <div>" + (f'<span class="label">0{i + 1}</span>' if numbered else "") + f"<h3>{escape(h)}</h3><p>{escape(x)}</p></div>"
+        for i, (h, x) in enumerate(items)
     )
-    pid = "productos" if lang == "es" else "products"
-    return f"""{START}
-    <section data-name="{escape(ui['section'])}" class="panel block" id="{pid}"><div class="pin">
-      <div class="head"><h2>{escape(ui['section'])}</h2><p class="sub">{escape(ui['section_sub'])}</p></div>
+
+
+def horario(lang):
+    h, c = TURNOS["horario"][lang], TURNOS["calculo"]
+    largo, corto = 8, 8 - (c["actual"] - c["maxima"])
+    n = len(h["dias"])
+    filas = [[0 if d == i else corto if d == (i + 1) % n else largo for d in range(n)] for i in range(n)]
+    if any(sum(f) != c["maxima"] for f in filas):
+        raise SystemExit("schedule does not add up")
+    def celda(v):
+        if v == 0:
+            return f'<td class="off"><span class="sr-only">{escape(h["descanso"])}</span><span aria-hidden="true">·</span></td>'
+        if v == corto:
+            return f'<td class="corto">{v}<span class="sr-only"> {escape(h["corto"])}</span></td>'
+        return f"<td>{v}</td>"
+    head = "".join(f'<th scope="col">{escape(d)}</th>' for d in h["dias"])
+    rows = "\n".join(f'          <tr><th scope="row">{i + 1}</th>{"".join(celda(v) for v in f)}<td class="sum">{sum(f)}</td></tr>' for i, f in enumerate(filas))
+    pie = "".join(f"<td>{sum(f[d] for f in filas)}</td>" for d in range(n))
+    return f"""      <figure class="horario">
+        <figcaption>{escape(h['titulo'])}<span class="label"><i class="corto" aria-hidden="true"></i>{escape(h['corto'])}</span></figcaption>
+        <table>
+          <thead><tr><th scope="col"><span class="sr-only">{escape(h['persona'])}</span></th>{head}<th scope="col">{escape(h['total'])}</th></tr></thead>
+          <tbody>
+{rows}
+          </tbody>
+          <tfoot><tr><th scope="row">{escape(h['dia'])}</th>{pie}<td class="sum">{sum(map(sum, filas))}</td></tr></tfoot>
+        </table>
+        <p class="fine">{escape(h['nota'])}</p>
+      </figure>"""
+
+
+def turnos_page():
+    t, c, k = TURNOS, TURNOS["calculo"], TURNOS["calc"]
+    desde = t["pagina"]
+    book = escape(booking(DATA["diagnostico"], t["titulo"]))
+    filas = "\n".join(f"          <tr><th scope=\"row\">{escape(a)}</th><td>{escape(b)}</td></tr>" for a, b in t["precios"])
+    fuentes = " · ".join(f'<a href="{escape(u)}" target="_blank" rel="noopener">{escape(n)}</a>' for n, u in t["fuentes"])
+    return f"""{cabeza('es', desde, t['titulo'] + ' | Disrupthings', t['descripcion'], {}, og_titulo=t['h1'], og='og-turnos.png')}
+<body>
+{robot_div("es", desde)}
+<div class="wrap">
+  {barra('es', desde, {}, None)}
+  <main class="proj">
+    <section class="proj-hero">
+      <h1>{escape(t['h1'])}</h1>
+      <p class="lead">{escape(t['lead'])}</p>
+      <div class="actions"><a class="btn" href="{book}" target="_blank" rel="noopener">{escape(t['cta'])}</a></div>
+    </section>
+    <section>
+      <h2>{escape(k['titulo'])}</h2>
+      <form class="calc" id="calc" data-foco data-actual="{c['actual']}" data-maxima="{c['maxima']}" data-factor="{c['factor']}" data-vacio="{escape(k['vacio'])}">
+        <div class="calc-in">
+          <label>{escape(k['personas'])}<input id="personas" type="number" min="1" max="100000" step="1" value="{c['personas']}" inputmode="numeric"></label>
+          <label>{escape(k['sueldo'])}<input id="sueldo" type="number" min="1" max="1000000" step="1" value="{c['sueldo']}" inputmode="numeric"></label>
+        </div>
+        <output for="personas sueldo"><span class="label">{escape(k['resultado'])}</span><strong id="costo"></strong></output>
+      </form>
+      <p class="fine">{escape(k['nota'])}</p>
+    </section>
+    <section>
+      <h2>Qué recibes</h2>
+{horario('es')}
+      <div class="cols c2">
+{cols(t['recibes'])}
+      </div>
+      <p class="fine">{escape(t['prueba'])}</p>
+    </section>
+    <section>
+      <h2>Cuánto cuesta</h2>
+      <table class="precios"><tbody>
+{filas}
+      </tbody></table>
+      <p class="fine">{escape(t['precios_nota'])}</p>
+    </section>
+    <section>
+      <h2>Lo que conviene saber</h2>
+      <div class="cols c3">
+{cols(t['conviene'])}
+      </div>
+      <p class="fine">Fuentes oficiales: {fuentes}.</p>
+    </section>
+    <section class="cta" data-foco>
+      <p>30 minutos por videollamada. Trae cuántas personas tienes y a qué hora se te junta el trabajo.</p>
+      <a class="btn" href="{book}" target="_blank" rel="noopener">{escape(t['cta'])}</a>
+    </section>
+  </main>
+  {pie('es', desde)}
+</div>
+{guiones(desde, 'turnos.js', 'site.js', 'puntos.js', 'automata.js')}
+</body>
+</html>
+"""
+
+
+def lab_panel(lang, desde):
+    ui = DATA["ui"][lang]
+    cards = "\n".join(
+        f"""        <div class="pieza" data-emo="{p['emocion']}"{dice(VOZ[lang]['etapas'][p[lang]['status']])}>
+          {status_label(p, lang)}
+          <h2>{escape(p[lang]['title'])}</h2>
+          <p>{escape(p[lang]['lead'])}</p>
+          <a href="{ruta(desde, page_path(lang, p))}">{escape(ui['more'])}</a>
+        </div>"""
+        for p in VISIBLES
+    )
+    d = DATA["destacado"][lang]
+    extra = "" if lang == "es" else ' hreflang="es-MX"'
+    return f"""    <section data-name="{escape(ui['section'])}" class="panel block pagina izquierda" data-pose="laboratorio" id="lab"><div class="pin">
+      {titular(lang, 'laboratorio', 'h1')}
+      <div class="hueco" aria-hidden="true"></div>
+      <div class="head"><p class="sub">{escape(PORTADA[lang]['paginas']['lab']['sub'])}</p></div>
+      <a class="destacado" data-emo="triste"{dice(VOZ[lang]['turnos'])} href="{ruta(desde, TURNOS['pagina'])}"{extra} data-foco>
+        <span><span class="label live">{escape(d['status'])}</span><strong class="nombre">{escape(d['title'])}</strong></span>
+        <span><span class="texto">{escape(d['lead'])}</span><span class="ir">{escape(d['go'])}</span></span>
+      </a>
       <div class="cols c3">
 {cards}
       </div>
-    </div></section>
-    {END}"""
+    </div></section>"""
 
 
-def patch_home(path, lang):
-    html = path.read_text(encoding="utf-8")
-    panel = home_panel(lang)
-    if START in html:
-        html = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda m: panel, html, flags=re.S)
+def dos_panel(lang, desde):
+    t = PORTADA[lang]["dos"]
+    lados = [
+        f"""        <div class="lado" data-emo="{x['emo']}">
+          <h3>{escape(x['titulo'])}</h3>
+          <p>{escape(x['que'])}</p>
+          <dl>
+{chr(10).join(f"            <div><dt>{escape(a)}</dt><dd>{escape(b)}</dd></div>" for a, b in x['filas'])}
+          </dl>
+          <a href="{destino(lang, desde, x['ir'][0])}">{escape(x['ir'][1])}</a>
+        </div>"""
+        for i, x in enumerate(t["lados"])
+    ]
+    return f"""    <section data-name="{escape(t['nombre'])}" class="panel block pagina" data-pose="dos" id="{t['id']}"><div class="pin">
+      {titular(lang, 'dos')}
+      <div class="dos">
+{lados[0]}
+        <div class="hueco" aria-hidden="true"></div>
+{lados[1]}
+      </div>
+    </div></section>"""
+
+
+def auto_panel(lang, desde):
+    t = AUTO[lang]
+    c = t["cpo"]
+    pregunta, muestra = c["muestra"]
+    fuerte, texto = t["promesa"]
+    lista = "\n".join(f'        <div data-emo="{AUTO["emociones"][i]}"><span class="label">0{i + 1}</span><h2>{escape(h)}</h2><p>{escape(d)}</p></div>' for i, (h, d) in enumerate(t["items"]))
+    return f"""    <section data-name="{escape(PORTADA[lang]['titulares']['automatizaciones'][0])}" class="panel block pagina derecha larga" data-pose="automatizaciones" id="cons"><div class="pin">
+      {titular(lang, 'automatizaciones', 'h1')}
+      <div class="cuerpo">
+      <div class="hueco" aria-hidden="true"></div>
+      <div class="head"><p class="sub">{escape(PORTADA[lang]['paginas']['cons']['sub'])}</p></div>
+      <div class="cols c3" data-foco>
+{lista}
+      </div>
+      <p class="promise"><strong>{escape(fuerte)}</strong> {escape(texto)}</p>
+      <h2 class="aparte">{escape(c['titulo'])}</h2>
+      <p class="sub">{escape(c['sub'])}</p>
+      <div class="cols modos">
+{cols(c['modos'])}
+      </div>
+      <h3 class="casos">{escape(c['casos'])}</h3>
+      <ul class="industrias">{"".join(f"<li>{escape(x)}</li>" for x in c['lista'])}</ul>
+      <p class="muestra">{escape(pregunta)} <a href="{destino(lang, desde, '@lab')}">{escape(muestra)}</a></p>
+      <h2 class="aparte">{escape(t['quien'])}</h2>
+      <p class="sub">{escape(t['quien_sub'])}</p>
+      <ul class="industrias">{"".join(f"<li>{escape(x)}</li>" for x in t['industrias'])}</ul>
+      </div>
+    </div></section>"""
+
+
+def como_panel(lang):
+    ini = PORTADA[lang]["inicio"]
+    pasos = "\n".join(
+        f'        <li data-paso="{escape(voz, quote=True)}"><span class="label">{escape(cuando)}</span><div><h3><button type="button">{escape(h)}</button></h3><p>{escape(d)}</p><p class="dijo"><b>{escape(VOZ[lang]["nombre"])}</b>{escape(voz)}</p></div></li>'
+        for cuando, h, d, voz in ini["como"]
+    )
+    return f"""    <section data-name="{escape(ini['como_nombre'])}" class="panel block pagina izquierda" data-pose="como" id="{ini['anclas']['como']}"><div class="pin">
+      {titular(lang, 'como')}
+      <div class="cuerpo">
+      <div class="hueco" aria-hidden="true"></div>
+      <div class="head"><p class="sub">{escape(ini['como_sub'])}</p></div>
+      <ol class="pasos">
+{pasos}
+      </ol>
+      </div>
+    </div></section>"""
+
+
+def contacto_panel(lang, desde, tema=None):
+    t = PORTADA[lang]
+    ini = t["inicio"]
+    copiar, copiado, manual = ini["copiar"]
+    fuerte, resto = ini["atiende"]
+    return f"""    <section data-name="{escape(ini['contacto'])}" class="panel block contact pagina izquierda" data-pose="contacto" id="{ini['anclas']['contacto']}"><div class="pin">
+      {titular(lang, 'contacto')}
+      <div class="hueco" aria-hidden="true"></div>
+      <p class="atiende"><strong>{escape(fuerte)}</strong> {escape(resto)}</p>
+      <div class="contact-row" data-foco>
+        <code id="mail">hola@disrupthings.com</code>
+        <button class="copy" data-emo="guino" id="copy" type="button" data-idle="{escape(copiar)}" data-copied="{escape(copiado)}" data-manual="{escape(manual)}"><span id="copy-label">{escape(copiar)}</span></button>
+        <a class="btn" data-emo="feliz" id="book" href="{escape(booking(DATA['diagnostico'], tema))}" target="_blank" rel="noopener">{escape(t['boton'][1])}</a>
+      </div>
+      <p class="feliz" hidden>{escape(ini['feliz'])}</p>
+      {pie(lang, desde)}
+    </div></section>"""
+
+
+def titular(lang, clave, nivel="h2"):
+    atras, frente = PORTADA[lang]["titulares"][clave]
+    if isinstance(frente, list):
+        mitades = lambda xs: " ".join(f"<span>{escape(x)}</span>" for x in xs)
+        return f'<{nivel} class="titular partido"><span class="atras" data-ajuste>{mitades(atras.split(" ", 1))}</span> <span class="frente">{mitades(frente)}</span></{nivel}>'
+    return f'<{nivel} class="titular"><span class="atras" data-ajuste>{escape(atras)}</span> <span class="frente">{escape(frente)}</span></{nivel}>'
+
+
+def hero_panel(lang, desde):
+    t = PORTADA[lang]
+    palabras = lambda xs: " ".join(f"<span>{escape(x)}</span>" for x in xs)
+    es = lambda u: "" if lang == "es" or u != "@turnos" else ' hreflang="es-MX"'
+    lineas = "\n".join(
+        f'          <li><a data-emo="{PORTADA["emociones"][i - 1]}"{dice(VOZ[lang]["indice"][i - 1])} href="{destino(lang, desde, u)}"{es(u)}><span class="num">{i:02d}</span><strong>{escape(h)}</strong><span class="nota">{escape(x)}</span></a></li>'
+        for i, (u, h, x) in enumerate(t["lineas"], 1)
+    )
+    return f"""    <section data-name="{escape(t['inicio']['portada'])}" class="panel hero revista" data-pose="portada"><div class="pin">
+      <h1 aria-label="{escape(t['leer'])}"><span class="linea atras" data-ajuste aria-hidden="true">{palabras(t['titulo'])}</span> <span class="linea frente" aria-hidden="true">{palabras(t['titulo2'])}</span></h1>
+      <div class="hueco" aria-hidden="true"></div>
+      <div class="izq">
+        <p class="frase">{escape(t['frase'])}</p>
+        <p class="texto">{escape(t['texto'])}</p>
+        <div class="actions" data-foco><a class="btn" data-emo="feliz" href="{t['boton'][0]}" target="_blank" rel="noopener">{escape(t['boton'][1])}</a><a class="btn ghost" href="{destino(lang, desde, t['boton2'][0])}">{escape(t['boton2'][1])}</a></div>
+      </div>
+      <nav class="indice" aria-label="{escape(t['indice'])}">
+        <p class="label">{escape(t['indice'])}</p>
+        <ol>
+{lineas}
+        </ol>
+      </nav>
+    </div></section>"""
+
+
+def guia(lang, desde, aqui):
+    t = PORTADA[lang]
+    return '<nav class="guia" aria-label="' + escape(t["indice"]) + '">' + "".join(
+        f'<a href="{destino(lang, desde, u, (aqui,))}"><b>{escape(h)}</b></a>' for u, h, _ in t["lineas"] if u != "@turnos"
+    ) + "</nav>"
+
+
+def pagina_viva(lang, aqui):
+    t = PORTADA[lang]
+    ini = t["inicio"]
+    camino = lambda l: PORTADA[l]["paginas"][aqui]["pagina"] if aqui else RAICES[l]
+    desde = camino(lang) if aqui else RAICES[lang] + "index.html"
+    alts = {l: camino(l) for l in LENGUAS}
+    if aqui:
+        p = t["paginas"][aqui]
+        frente = t["titulares"]["automatizaciones" if aqui == "cons" else "laboratorio"][1]
+        head = cabeza(lang, desde, p["titulo"] + " | Disrupthings", p["sub"], alts, og_titulo=frente[0].upper() + frente[1:], clase=' class="home"')
+        cuerpo = [auto_panel(lang, desde) if aqui == "cons" else lab_panel(lang, desde)]
+        tema = p["titulo"]
     else:
-        name = "Lo que funciona" if lang == "es" else "What works"
-        pattern = r'    <section data-name="' + re.escape(name) + r'".*?</div></section>'
-        html, n = re.subn(pattern, lambda m: "    " + panel, html, count=1, flags=re.S)
-        if n != 1:
-            raise SystemExit(f"no products panel in {path}")
-    html = re.sub(r'https://calendly\.com/disrupthings/[a-z0-9-]+', booking(DATA["diagnostico"]), html)
-    html = re.sub(r'site\.css\?v=\d+', f"site.css?v={CSS_V}", html)
-    path.write_text(html, encoding="utf-8")
+        head = cabeza(lang, desde, ini["meta"], ini["descripcion"], alts, og_desc=ini["og"], clase=' class="home"')
+        cuerpo = [hero_panel(lang, desde), dos_panel(lang, desde)]
+        tema = None
+    cuerpo += [como_panel(lang), contacto_panel(lang, desde, tema)]
+    paneles = "\n\n".join(cuerpo)
+    return desde, f"""{head}
+<body class="home">
+{robot_div(lang, desde)}
+<div class="app">
+  {barra(lang, desde, alts, aqui)}
+  <main class="track" id="track" aria-label="{escape(ini['contenido'])}">
+{paneles}
+  </main>
+  {guia(lang, desde, aqui)}
+</div>
+{guiones(desde, 'site.js', 'portada.js', 'puntos.js', 'automata.js')}
+</body>
+</html>
+"""
 
 
 def sitemap():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-    day = "2026-10-20"
-    pairs = [("", "en/")] + [(page_path("es", p), page_path("en", p)) for p in DATA["proyectos"]]
-    for es, en in pairs:
-        for loc in (es, en):
-            lines.append(f'  <url><loc>{SITE}{loc}</loc><lastmod>{day}</lastmod>')
-            lines.append(f'    <xhtml:link rel="alternate" hreflang="es-MX" href="{SITE}{es}"/>')
-            lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/></url>')
+    day = TURNOS["revisado"]
+    grupos = [RAICES] + [{l: PORTADA[l]["paginas"][k]["pagina"] for l in LENGUAS} for k in ("cons", "lab")]
+    grupos += [{l: page_path(l, p) for l in LENGUAS} for p in VISIBLES if p["sitio"] == "publicada"]
+    for g in grupos:
+        for loc in g.values():
+            lines.append(f"  <url><loc>{SITE}{loc}</loc><lastmod>{day}</lastmod>")
+            lines += [f'    <xhtml:link rel="alternate" hreflang="{DATA["ui"][l]["lang"]}" href="{SITE}{u}"/>' for l, u in g.items()]
+            lines[-1] += "</url>"
+    lines.append(f"  <url><loc>{SITE}{TURNOS['pagina']}</loc><lastmod>{day}</lastmod></url>")
     for legal in ("privacidad.html", "terminos.html"):
-        lines.append(f"  <url><loc>{SITE}{legal}</loc><lastmod>2026-10-13</lastmod></url>")
+        lines.append(f"  <url><loc>{SITE}{legal}</loc><lastmod>2026-10-23</lastmod></url>")
     lines.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def puntos(html):
+    html = html.replace('<span class="pt">.</span>', ".")
+    cabecera, cuerpo = html.split("</head>", 1)
+    salida, mudo = [], ""
+    for t in re.split(r"(<[^>]+>)", cuerpo):
+        if t.startswith("<"):
+            m = re.match(r"<(/?)(script|style|textarea|option)\b", t)
+            if m:
+                mudo = "" if m[1] else m[2]
+        elif not mudo:
+            t = re.sub(r"\.(?=\s|$)", '<span class="pt">.</span>', t)
+        salida.append(t)
+    return cabecera + "</head>" + "".join(salida)
+
+
 def main():
-    for lang in ("es", "en"):
+    for lang in LENGUAS:
         out = ROOT / DATA["ui"][lang]["dir"]
         out.mkdir(parents=True, exist_ok=True)
         for p in DATA["proyectos"]:
-            (ROOT / page_path(lang, p)).write_text(project_page(p, lang), encoding="utf-8")
-    patch_home(ROOT / "index.html", "es")
-    patch_home(ROOT / "en" / "index.html", "en")
+            page = ROOT / page_path(lang, p)
+            if p["sitio"] == "guardada":
+                page.unlink(missing_ok=True)
+            else:
+                page.write_text(puntos(project_page(p, lang)), encoding="utf-8")
+    (ROOT / TURNOS["pagina"]).write_text(puntos(turnos_page()), encoding="utf-8")
+    for lang in LENGUAS:
+        for aqui in ("", "cons", "lab"):
+            camino, html = pagina_viva(lang, aqui)
+            (ROOT / camino).write_text(puntos(html), encoding="utf-8")
     sitemap()
     for f in ("privacidad.html", "terminos.html", "404.html"):
         fp = ROOT / f
-        fp.write_text(re.sub(r'site\.css\?v=\d+', f"site.css?v={CSS_V}", fp.read_text(encoding="utf-8")), encoding="utf-8")
+        fp.write_text(puntos(re.sub(r'site\.css\?v=\d+', f"site.css?v={CSS_V}", fp.read_text(encoding="utf-8"))), encoding="utf-8")
     print("ok")
 
 

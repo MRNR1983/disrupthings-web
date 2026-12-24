@@ -1,47 +1,226 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://disrupthings.com/</loc><lastmod>2026-10-20</lastmod>
+  <url><loc>https://disrupthings.com/</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/"/></url>
-  <url><loc>https://disrupthings.com/en/</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/"/></url>
+  <url><loc>https://disrupthings.com/en/</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/"/></url>
-  <url><loc>https://disrupthings.com/proyectos/agentes-para-escuelas.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/"/></url>
+  <url><loc>https://disrupthings.com/pt/</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/"/></url>
+  <url><loc>https://disrupthings.com/ru/</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/"/></url>
+  <url><loc>https://disrupthings.com/consultoria.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/consultoria.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/consultoria.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/konsalting.html"/></url>
+  <url><loc>https://disrupthings.com/en/consulting.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/consultoria.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/consultoria.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/konsalting.html"/></url>
+  <url><loc>https://disrupthings.com/pt/consultoria.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/consultoria.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/consultoria.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/konsalting.html"/></url>
+  <url><loc>https://disrupthings.com/ru/konsalting.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/consultoria.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/consultoria.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/konsalting.html"/></url>
+  <url><loc>https://disrupthings.com/laboratorio.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/laboratorio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/lab.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/laboratorio.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/laboratoriya.html"/></url>
+  <url><loc>https://disrupthings.com/en/lab.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/laboratorio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/lab.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/laboratorio.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/laboratoriya.html"/></url>
+  <url><loc>https://disrupthings.com/pt/laboratorio.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/laboratorio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/lab.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/laboratorio.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/laboratoriya.html"/></url>
+  <url><loc>https://disrupthings.com/ru/laboratoriya.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/laboratorio.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/lab.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/laboratorio.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/laboratoriya.html"/></url>
+  <url><loc>https://disrupthings.com/proyectos/agentes-para-escuelas.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/agentes-para-escuelas.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/school-agents.html"/></url>
-  <url><loc>https://disrupthings.com/en/projects/school-agents.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/school-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/agentes-para-escolas.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/agenty-dlya-shkol.html"/></url>
+  <url><loc>https://disrupthings.com/en/projects/school-agents.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/agentes-para-escuelas.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/school-agents.html"/></url>
-  <url><loc>https://disrupthings.com/proyectos/asistente-legal.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/school-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/agentes-para-escolas.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/agenty-dlya-shkol.html"/></url>
+  <url><loc>https://disrupthings.com/pt/projetos/agentes-para-escolas.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/agentes-para-escuelas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/school-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/agentes-para-escolas.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/agenty-dlya-shkol.html"/></url>
+  <url><loc>https://disrupthings.com/ru/proekty/agenty-dlya-shkol.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/agentes-para-escuelas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/school-agents.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/agentes-para-escolas.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/agenty-dlya-shkol.html"/></url>
+  <url><loc>https://disrupthings.com/proyectos/asistente-legal.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/asistente-legal.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/legal-assistant.html"/></url>
-  <url><loc>https://disrupthings.com/en/projects/legal-assistant.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/legal-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/assistente-juridico.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/yuridicheskiy-pomoshchnik.html"/></url>
+  <url><loc>https://disrupthings.com/en/projects/legal-assistant.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/asistente-legal.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/legal-assistant.html"/></url>
-  <url><loc>https://disrupthings.com/proyectos/titulacion-por-experiencia.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/legal-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/assistente-juridico.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/yuridicheskiy-pomoshchnik.html"/></url>
+  <url><loc>https://disrupthings.com/pt/projetos/assistente-juridico.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/asistente-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/legal-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/assistente-juridico.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/yuridicheskiy-pomoshchnik.html"/></url>
+  <url><loc>https://disrupthings.com/ru/proekty/yuridicheskiy-pomoshchnik.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/asistente-legal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/legal-assistant.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/assistente-juridico.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/yuridicheskiy-pomoshchnik.html"/></url>
+  <url><loc>https://disrupthings.com/proyectos/faro-revision-de-notas.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/faro-revision-de-notas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/faro-news-review.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/faro-revisao-de-noticias.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/faro-proverka-novostey.html"/></url>
+  <url><loc>https://disrupthings.com/en/projects/faro-news-review.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/faro-revision-de-notas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/faro-news-review.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/faro-revisao-de-noticias.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/faro-proverka-novostey.html"/></url>
+  <url><loc>https://disrupthings.com/pt/projetos/faro-revisao-de-noticias.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/faro-revision-de-notas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/faro-news-review.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/faro-revisao-de-noticias.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/faro-proverka-novostey.html"/></url>
+  <url><loc>https://disrupthings.com/ru/proekty/faro-proverka-novostey.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/faro-revision-de-notas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/faro-news-review.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/faro-revisao-de-noticias.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/faro-proverka-novostey.html"/></url>
+  <url><loc>https://disrupthings.com/proyectos/respuestas-de-ia-con-evidencia.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/respuestas-de-ia-con-evidencia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/ai-answers-with-evidence.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/respostas-de-ia-com-evidencia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/otvety-ii-s-dokazatelstvami.html"/></url>
+  <url><loc>https://disrupthings.com/en/projects/ai-answers-with-evidence.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/respuestas-de-ia-con-evidencia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/ai-answers-with-evidence.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/respostas-de-ia-com-evidencia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/otvety-ii-s-dokazatelstvami.html"/></url>
+  <url><loc>https://disrupthings.com/pt/projetos/respostas-de-ia-com-evidencia.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/respuestas-de-ia-con-evidencia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/ai-answers-with-evidence.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/respostas-de-ia-com-evidencia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/otvety-ii-s-dokazatelstvami.html"/></url>
+  <url><loc>https://disrupthings.com/ru/proekty/otvety-ii-s-dokazatelstvami.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/respuestas-de-ia-con-evidencia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/ai-answers-with-evidence.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/respostas-de-ia-com-evidencia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/otvety-ii-s-dokazatelstvami.html"/></url>
+  <url><loc>https://disrupthings.com/proyectos/titulacion-por-experiencia.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/titulacion-por-experiencia.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/degree-by-experience.html"/></url>
-  <url><loc>https://disrupthings.com/en/projects/degree-by-experience.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/degree-by-experience.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/diploma-por-experiencia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/diplom-po-opytu.html"/></url>
+  <url><loc>https://disrupthings.com/en/projects/degree-by-experience.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/titulacion-por-experiencia.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/degree-by-experience.html"/></url>
-  <url><loc>https://disrupthings.com/proyectos/reclamos-de-vuelos.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/degree-by-experience.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/diploma-por-experiencia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/diplom-po-opytu.html"/></url>
+  <url><loc>https://disrupthings.com/pt/projetos/diploma-por-experiencia.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/titulacion-por-experiencia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/degree-by-experience.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/diploma-por-experiencia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/diplom-po-opytu.html"/></url>
+  <url><loc>https://disrupthings.com/ru/proekty/diplom-po-opytu.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/titulacion-por-experiencia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/degree-by-experience.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/diploma-por-experiencia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/diplom-po-opytu.html"/></url>
+  <url><loc>https://disrupthings.com/proyectos/reclamos-de-vuelos.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/reclamos-de-vuelos.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/flight-claims.html"/></url>
-  <url><loc>https://disrupthings.com/en/projects/flight-claims.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/flight-claims.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/reclamacoes-de-voos.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/vozvrat-za-reysy.html"/></url>
+  <url><loc>https://disrupthings.com/en/projects/flight-claims.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/reclamos-de-vuelos.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/flight-claims.html"/></url>
-  <url><loc>https://disrupthings.com/proyectos/acompanamiento.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/flight-claims.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/reclamacoes-de-voos.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/vozvrat-za-reysy.html"/></url>
+  <url><loc>https://disrupthings.com/pt/projetos/reclamacoes-de-voos.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/reclamos-de-vuelos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/flight-claims.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/reclamacoes-de-voos.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/vozvrat-za-reysy.html"/></url>
+  <url><loc>https://disrupthings.com/ru/proekty/vozvrat-za-reysy.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/reclamos-de-vuelos.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/flight-claims.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/reclamacoes-de-voos.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/vozvrat-za-reysy.html"/></url>
+  <url><loc>https://disrupthings.com/proyectos/acompanamiento.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/acompanamiento.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/companion.html"/></url>
-  <url><loc>https://disrupthings.com/en/projects/companion.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/companion.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/companhia-para-idosos.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/zabota-o-pozhilyh.html"/></url>
+  <url><loc>https://disrupthings.com/en/projects/companion.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/acompanamiento.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/companion.html"/></url>
-  <url><loc>https://disrupthings.com/proyectos/evaluacion-de-ia.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/companion.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/companhia-para-idosos.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/zabota-o-pozhilyh.html"/></url>
+  <url><loc>https://disrupthings.com/pt/projetos/companhia-para-idosos.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/acompanamiento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/companion.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/companhia-para-idosos.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/zabota-o-pozhilyh.html"/></url>
+  <url><loc>https://disrupthings.com/ru/proekty/zabota-o-pozhilyh.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/acompanamiento.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/companion.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/companhia-para-idosos.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/zabota-o-pozhilyh.html"/></url>
+  <url><loc>https://disrupthings.com/proyectos/evaluacion-de-ia.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/evaluacion-de-ia.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/ai-evaluation.html"/></url>
-  <url><loc>https://disrupthings.com/en/projects/ai-evaluation.html</loc><lastmod>2026-10-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/ai-evaluation.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/avaliacao-de-ia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/ocenka-ii.html"/></url>
+  <url><loc>https://disrupthings.com/en/projects/ai-evaluation.html</loc><lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/evaluacion-de-ia.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/ai-evaluation.html"/></url>
-  <url><loc>https://disrupthings.com/privacidad.html</loc><lastmod>2026-10-13</lastmod></url>
-  <url><loc>https://disrupthings.com/terminos.html</loc><lastmod>2026-10-13</lastmod></url>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/ai-evaluation.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/avaliacao-de-ia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/ocenka-ii.html"/></url>
+  <url><loc>https://disrupthings.com/pt/projetos/avaliacao-de-ia.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/evaluacion-de-ia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/ai-evaluation.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/avaliacao-de-ia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/ocenka-ii.html"/></url>
+  <url><loc>https://disrupthings.com/ru/proekty/ocenka-ii.html</loc><lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://disrupthings.com/proyectos/evaluacion-de-ia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disrupthings.com/en/projects/ai-evaluation.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://disrupthings.com/pt/projetos/avaliacao-de-ia.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://disrupthings.com/ru/proekty/ocenka-ii.html"/></url>
+  <url><loc>https://disrupthings.com/turnos-46-horas.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://disrupthings.com/privacidad.html</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://disrupthings.com/terminos.html</loc><lastmod>2026-10-23</lastmod></url>
 </urlset>

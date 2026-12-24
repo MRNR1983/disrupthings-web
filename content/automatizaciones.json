@@ -1,0 +1,318 @@
+{
+  "es": {
+    "titulo": "Automatizaciones",
+    "que": "Lo que construimos",
+    "items": [
+      [
+        "Automatización de procesos",
+        "Las tareas que se repiten todos los días se hacen solas, y con ellas bajan los errores de captura."
+      ],
+      [
+        "Integración de sistemas",
+        "Tus herramientas comparten la información sin que nadie copie datos de una a otra."
+      ],
+      [
+        "Agentes de IA",
+        "Atienden y resuelven a cualquier hora, y pasan a una persona lo que necesita criterio."
+      ],
+      [
+        "Automatización financiera",
+        "Reportes, cobranza y conciliaciones que se arman solos y cuadran."
+      ],
+      [
+        "Documentos y contratos",
+        "Contratos, licitaciones y quejas leídos y resumidos. Una persona de tu equipo aprueba antes de que algo salga."
+      ],
+      [
+        "Seguimiento de prospectos",
+        "Cada prospecto se califica, recibe seguimiento y su cita queda agendada con recordatorio."
+      ]
+    ],
+    "promesa": [
+      "Fecha fija por escrito.",
+      "Evaluamos cada trabajo para que quede funcionando en máximo 3 semanas; si el proyecto es más amplio, lo dividimos en entregas de 3 semanas, cada una con su fecha. Si nos pasamos de la fecha de la propuesta, tu primer mes de mantenimiento corre por nuestra cuenta. El precio exacto sale de un diagnóstico de 30 minutos."
+    ],
+    "quien": "Para quién",
+    "quien_sub": "Cualquier empresa con procesos que se repiten.",
+    "industrias": [
+      "Servicios financieros",
+      "Legal y cumplimiento",
+      "Salud",
+      "Manufactura y logística",
+      "Comercio y tiendas en línea",
+      "Construcción y bienes raíces",
+      "Educación",
+      "Recursos humanos",
+      "Hospitalidad y turismo",
+      "Medios y agencias"
+    ],
+    "cpo": {
+      "titulo": "Un director de producto, por el tiempo que lo necesites",
+      "sub": "Alguien con experiencia que decide qué construir, en qué orden y con quién, sin contratarlo de tiempo completo.",
+      "modos": [
+        [
+          "Por hora",
+          "Para una decisión concreta: revisar tu plan, una propuesta o a un proveedor."
+        ],
+        [
+          "Por suscripción",
+          "Horas fijas cada mes para dar rumbo, ordenar prioridades y revisar avances."
+        ],
+        [
+          "Medio tiempo",
+          "Dentro de tu equipo, con metas claras y a cargo del producto."
+        ]
+      ],
+      "casos": "Por ejemplo, si",
+      "lista": [
+        "Tienes una idea y no sabes qué construir primero.",
+        "Tu proveedor cobra y no avanza.",
+        "Quieres usar IA y no sabes por dónde empezar.",
+        "Tu equipo trabaja mucho, pero nadie decide qué va primero."
+      ],
+      "muestra": [
+        "¿Quieres ver cómo trabajamos?",
+        "En el laboratorio están las muestras."
+      ]
+    }
+  },
+  "en": {
+    "titulo": "Automation",
+    "que": "What we build",
+    "items": [
+      [
+        "Process automation",
+        "The tasks repeated every day run on their own, and data-entry errors go down with them."
+      ],
+      [
+        "Systems integration",
+        "Your tools share information without anyone copying data from one to another."
+      ],
+      [
+        "AI agents",
+        "They answer and resolve at any hour, and hand over to a person what needs judgment."
+      ],
+      [
+        "Financial automation",
+        "Reports, collections and reconciliations that build themselves and add up."
+      ],
+      [
+        "Documents and contracts",
+        "Contracts, tenders and complaints read and summarized. A person on your team approves before anything goes out."
+      ],
+      [
+        "Lead follow-up",
+        "Every lead is qualified, followed up, and booked with a reminder."
+      ]
+    ],
+    "promesa": [
+      "A fixed date in writing.",
+      "We scope every job to be running in 3 weeks at most; if the project is larger, we split it into 3-week deliveries, each with its own date. If we miss the date in the proposal, your first month of maintenance is on us. The exact price comes out of a 30-minute assessment."
+    ],
+    "quien": "Who it is for",
+    "quien_sub": "Any company with processes that repeat.",
+    "industrias": [
+      "Financial services",
+      "Legal and compliance",
+      "Health",
+      "Manufacturing and logistics",
+      "Retail and online stores",
+      "Construction and real estate",
+      "Education",
+      "Human resources",
+      "Hospitality and tourism",
+      "Media and agencies"
+    ],
+    "cpo": {
+      "titulo": "A head of product, for as long as you need",
+      "sub": "Someone experienced who decides what to build, in what order and with whom, without a full-time hire.",
+      "modos": [
+        [
+          "By the hour",
+          "For one specific decision: reviewing your plan, a proposal or a supplier."
+        ],
+        [
+          "By subscription",
+          "Fixed hours every month to set direction, order priorities and review progress."
+        ],
+        [
+          "Part time",
+          "Inside your team, with clear goals and in charge of the product."
+        ]
+      ],
+      "casos": "For example, if",
+      "lista": [
+        "You have an idea and don't know what to build first.",
+        "Your supplier charges and makes no progress.",
+        "You want to use AI and don't know where to start.",
+        "Your team works hard, but nobody decides what comes first."
+      ],
+      "muestra": [
+        "Want to see how we work?",
+        "The samples are in the lab."
+      ]
+    }
+  },
+  "emociones": [
+    "feliz",
+    "guino",
+    "sorpresa",
+    "feliz",
+    "atento",
+    "guino"
+  ],
+  "pt": {
+    "titulo": "Automações",
+    "que": "O que construímos",
+    "items": [
+      [
+        "Automação de processos",
+        "As tarefas que se repetem todos os dias se fazem sozinhas, e com elas caem os erros de digitação."
+      ],
+      [
+        "Integração de sistemas",
+        "As suas ferramentas compartilham a informação sem ninguém copiar dados de uma para outra."
+      ],
+      [
+        "Agentes de IA",
+        "Atendem e resolvem a qualquer hora, e passam para uma pessoa o que exige critério."
+      ],
+      [
+        "Automação financeira",
+        "Relatórios, cobrança e conciliações que se montam sozinhos e fecham."
+      ],
+      [
+        "Documentos e contratos",
+        "Contratos, licitações e reclamações lidos e resumidos. Uma pessoa da sua equipe aprova antes de algo sair."
+      ],
+      [
+        "Acompanhamento de prospects",
+        "Cada prospect é qualificado, recebe acompanhamento e a reunião fica agendada com lembrete."
+      ]
+    ],
+    "promesa": [
+      "Data fixa por escrito.",
+      "Avaliamos cada trabalho para que fique funcionando em no máximo 3 semanas; se o projeto for maior, dividimos em entregas de 3 semanas, cada uma com a sua data. Se passarmos da data da proposta, o seu primeiro mês de manutenção é por nossa conta. O preço exato sai de um diagnóstico de 30 minutos."
+    ],
+    "quien": "Para quem",
+    "quien_sub": "Qualquer empresa com processos que se repetem.",
+    "industrias": [
+      "Serviços financeiros",
+      "Jurídico e compliance",
+      "Saúde",
+      "Manufatura e logística",
+      "Comércio e lojas online",
+      "Construção e imóveis",
+      "Educação",
+      "Recursos humanos",
+      "Hotelaria e turismo",
+      "Mídia e agências"
+    ],
+    "cpo": {
+      "titulo": "Um diretor de produto, pelo tempo que você precisar",
+      "sub": "Alguém com experiência que decide o que construir, em que ordem e com quem, sem contratar em tempo integral.",
+      "modos": [
+        [
+          "Por hora",
+          "Para uma decisão concreta: revisar o seu plano, uma proposta ou um fornecedor."
+        ],
+        [
+          "Por assinatura",
+          "Horas fixas por mês para dar rumo, ordenar prioridades e revisar avanços."
+        ],
+        [
+          "Meio período",
+          "Dentro da sua equipe, com metas claras e responsável pelo produto."
+        ]
+      ],
+      "casos": "Por exemplo, se",
+      "lista": [
+        "Você tem uma ideia e não sabe o que construir primeiro.",
+        "O seu fornecedor cobra e não avança.",
+        "Você quer usar IA e não sabe por onde começar.",
+        "A sua equipe trabalha muito, mas ninguém decide o que vem primeiro."
+      ],
+      "muestra": [
+        "Quer ver como trabalhamos?",
+        "As amostras estão no laboratório."
+      ]
+    }
+  },
+  "ru": {
+    "titulo": "Автоматизация",
+    "que": "Что мы создаём",
+    "items": [
+      [
+        "Автоматизация процессов",
+        "Ежедневные повторяющиеся задачи выполняются сами, и ошибок ввода становится меньше."
+      ],
+      [
+        "Интеграция систем",
+        "Ваши инструменты обмениваются данными, и никто не копирует их вручную."
+      ],
+      [
+        "ИИ-агенты",
+        "Отвечают и решают вопросы в любое время, а то, где нужно суждение, передают человеку."
+      ],
+      [
+        "Автоматизация финансов",
+        "Отчёты, взыскание оплат и сверки, которые собираются сами и сходятся."
+      ],
+      [
+        "Документы и договоры",
+        "Договоры, тендеры и жалобы прочитаны и кратко изложены. Прежде чем что-то уйдёт, это утверждает человек из вашей команды."
+      ],
+      [
+        "Работа с потенциальными клиентами",
+        "Каждого потенциального клиента оценивают, сопровождают и записывают на встречу с напоминанием."
+      ]
+    ],
+    "promesa": [
+      "Точная дата в письменном виде.",
+      "Мы оцениваем каждую работу так, чтобы она заработала не более чем за 3 недели; если проект больше, делим его на этапы по 3 недели, у каждого своя дата. Если мы не уложимся в дату из предложения, первый месяц обслуживания за наш счёт. Точная цена определяется после 30-минутной диагностики."
+    ],
+    "quien": "Для кого",
+    "quien_sub": "Для любой компании с повторяющимися процессами.",
+    "industrias": [
+      "Финансовые услуги",
+      "Право и комплаенс",
+      "Здравоохранение",
+      "Производство и логистика",
+      "Торговля и интернет-магазины",
+      "Строительство и недвижимость",
+      "Образование",
+      "Управление персоналом",
+      "Гостиницы и туризм",
+      "Медиа и агентства"
+    ],
+    "cpo": {
+      "titulo": "Директор по продукту — на столько, сколько нужно",
+      "sub": "Опытный человек, который решает, что создавать, в каком порядке и с кем, без найма на полный день.",
+      "modos": [
+        [
+          "Почасово",
+          "Для конкретного решения: проверить ваш план, предложение или подрядчика."
+        ],
+        [
+          "По подписке",
+          "Фиксированные часы каждый месяц: задать курс, расставить приоритеты и проверить результат."
+        ],
+        [
+          "Частичная занятость",
+          "Внутри вашей команды, с ясными целями и ответственностью за продукт."
+        ]
+      ],
+      "casos": "Например, если",
+      "lista": [
+        "У вас есть идея, но непонятно, что делать сначала.",
+        "Подрядчик берёт деньги, а дело не движется.",
+        "Вы хотите использовать ИИ, но не знаете, с чего начать.",
+        "Команда много работает, но никто не решает, что важнее."
+      ],
+      "muestra": [
+        "Хотите увидеть, как мы работаем?",
+        "Примеры — в лаборатории."
+      ]
+    }
+  }
+}

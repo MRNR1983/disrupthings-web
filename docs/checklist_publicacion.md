@@ -50,3 +50,45 @@ Revisado el 20 de octubre de 2026, 20:30 CDMX, con Chromium (Playwright) a 390 p
 | 14 | Móvil | Cumple | Sin scroll horizontal a 390 px en las 17 páginas |
 | 16 | Enlaces rotos | Cumple | Internos OK. Calendly gratis permite un solo evento: todos los botones van a `diagnostico` con el proyecto prellenado (`?a1=`); verificado en vivo el 20 oct 2026, 20:30 |
 | 20 | CTA claro | Cumple | Un botón por página de proyecto (agendar demo); Acompañamiento sin botón, solo aviso |
+
+# Revisión v3: turnos de 46 horas
+
+Revisado el 23 de diciembre de 2026, 12:45 CDMX, con Chrome a 390 px y 1280 px, claro y oscuro, en servidor local. No probado en el dominio ni en un teléfono físico.
+
+| # | Punto | Estado | Qué se hizo o por qué |
+| --- | --- | --- | --- |
+| 7 | Vista previa del enlace | Cumple | `og.png`, `og-en.png` y `og-turnos.png` nuevas |
+| 9 | Sitemap | Cumple | Sólo inicio, turnos y legales; escuelas queda con `noindex` |
+| 14 | Móvil | Cumple | Sin scroll horizontal en 8 páginas |
+| 16 | Enlaces rotos | Cumple con límite | Internos OK; Calendly y DOF no se abrieron en esta prueba |
+| 17 | Validar formularios | Cumple | La calculadora pide datos si falta alguno y no guarda nada |
+| 20 | CTA claro | Cumple | Calcular mis turnos en inicio; Agendar una llamada en turnos |
+
+# Revisión v4: Disruptor, laboratorio y consultoría
+
+Revisado el 23 de diciembre de 2026, 20:05 CDMX, con Chrome automatizado a 360, 390, 412, 1280, 1470 y 1920 px, claro y oscuro, en servidor local. No probado en el dominio ni en un teléfono físico.
+
+| # | Punto | Estado | Qué se hizo o por qué |
+| --- | --- | --- | --- |
+| 3 | API y secretos | Cumple con límite | Búsqueda de llaves en los archivos actuales sin resultados. |
+| 4 | Forzar HTTPS | Se revisa al publicar | Depende del hosting |
+| 7 | Vista previa del enlace | Cumple | `og.png` y `og-en.png` con Disruptor |
+| 12 | Velocidad de carga | Cumple con límite | El robot pesa cerca de 640 KB comprimido; el texto se lee antes de que cargue. Medir en el dominio |
+| 13 | Contraste | Cumple | Texto secundario 5.4:1 (claro) y 6.9:1 (oscuro) |
+| 14 | Móvil | Cumple con límite | Sin scroll horizontal; botones y enlaces de 44 px o más, salvo uno en el texto legal. Falta un teléfono real |
+| 16 | Enlaces rotos | Cumple con límite | Internos OK; Calendly y DOF no se abrieron en esta prueba |
+| 20 | CTA claro | Cumple | Agendar una llamada como principal; Calcular mi costo de 46 horas como secundario |
+
+# Revisión v5: cuatro idiomas, dos páginas y método en 3 semanas
+
+Revisado el 23 de diciembre de 2026 con Chrome automatizado a 390, 1280, 1470 y 1920 px, claro y oscuro, en servidor local. No probado en el dominio ni en un teléfono físico.
+
+| # | Punto | Estado | Qué se hizo o por qué |
+| --- | --- | --- | --- |
+| 7 | Vista previa del enlace | Cumple | `og.png`, `og-en.png`, `og-pt.png` y `og-ru.png` con la frase nueva |
+| 9 | Sitemap | Cumple | Consultoría, Laboratorio y proyectos en ES, EN, PT y RU |
+| 14 | Móvil | Cumple con límite | Sin scroll horizontal a 390 px. Falta un teléfono real |
+| 16 | Enlaces rotos | Cumple con límite | Internos OK; Calendly y DOF no se abrieron en esta prueba |
+| 20 | CTA claro | Cumple | Agendar una llamada en inicio, Consultoría y Contacto |
+
+Pendiente: revisión de PT y RU por una persona nativa.

@@ -1,0 +1,206 @@
+{
+  "es": {
+    "nombre": "Disruptor",
+    "portada": [
+      "Hola, soy Disruptor. Señala una opción del índice y te la explico."
+    ],
+    "dos": [
+      "¿Algo a tu medida? Consultoría. ¿Un producto ya hecho? Laboratorio."
+    ],
+    "laboratorio": [
+      "La etiqueta de cada producto te dice si ya puedes usarlo."
+    ],
+    "automatizaciones": [
+      "Empieza por la tarea que más tiempo le quita a tu equipo."
+    ],
+    "contacto": [
+      "Yo sólo sostengo el teléfono, nunca contesto ;) [[Agenda 30 minutos]] con un humano."
+    ],
+    "interna": [
+      "¿Dudas? [[Agenda 30 minutos]] y lo vemos contigo."
+    ],
+    "cuerpo": [
+      "¿No sabes por dónde empezar? [[Agenda una llamada]] de 30 minutos y lo vemos."
+    ],
+    "indice": [
+      "Consultoría: automatizamos una tarea concreta de tu empresa, a tu medida.",
+      "Laboratorio: productos que inventamos nosotros y sirven a muchos.",
+      "La ley cambia: la semana máxima baja a 46 horas en 2027. Aquí calculas cuánto te cuesta.",
+      "Método: del diagnóstico a funcionando, en máximo 3 semanas.",
+      "Hablemos: [[agenda una videollamada]] de 30 minutos."
+    ],
+    "turnos": "Calculamos tu costo con la nueva jornada y rediseñamos tus turnos para bajarlo.",
+    "etapas": {
+      "Disponible": "Disponible: ya lo puedes contratar.",
+      "Piloto abierto": "Piloto abierto: ya se puede probar y buscamos con quién.",
+      "En desarrollo": "En desarrollo: lo estamos construyendo. Todavía no se vende.",
+      "Experimento": "Experimento: estamos viendo si sirve antes de ofrecerlo.",
+      "En investigación": "En investigación: estudiamos si vale la pena construirlo."
+    },
+    "como": [
+      "Te cuento qué pasa en cada semana."
+    ],
+    "movil": [
+      "Hola, soy Disruptor. Baja y te explico cada parte."
+    ],
+    "temporada": {
+      "navidad": "Soy de metal y es diciembre. Imagínate el frío.",
+      "cumple": "Hoy cumple años uno de los humanos de DS. Yo puse el gorrito.",
+      "primavera": "Primavera. Prometo no oxidarme."
+    },
+    "fiesta": "Feliz año. Yo sólo sostengo el teléfono, nunca contesto ;) [[Agenda 30 minutos]] con un humano."
+  },
+  "en": {
+    "nombre": "Disruptor",
+    "portada": [
+      "Hi, I'm Disruptor. Point at any item in the contents and I'll explain it."
+    ],
+    "dos": [
+      "Something made to fit? Consulting. A finished product? Lab."
+    ],
+    "laboratorio": [
+      "Each product's label tells you whether you can use it now."
+    ],
+    "automatizaciones": [
+      "Start with the task that takes most of your team's time."
+    ],
+    "contacto": [
+      "I only hold the phone, I never answer ;) [[Book 30 minutes]] with a human."
+    ],
+    "interna": [
+      "Questions? [[Book 30 minutes]] and we'll go through it with you."
+    ],
+    "cuerpo": [
+      "Not sure where to start? [[Book a 30-minute call]] and we'll look at it."
+    ],
+    "indice": [
+      "Consulting: we automate one specific task in your company, made to fit.",
+      "Lab: products we invent that work for many.",
+      "The law changes: Mexico's maximum week drops to 46 hours in 2027. Work out your cost here.",
+      "Method: from diagnosis to running, in 3 weeks at most.",
+      "Let's talk: [[book a 30-minute video call]]."
+    ],
+    "turnos": "We work out your cost under the new week and redesign your shifts to lower it.",
+    "etapas": {
+      "Available": "Available: you can hire it now.",
+      "Open pilot": "Open pilot: it can be tried now and we're looking for partners.",
+      "In development": "In development: we're building it. Not for sale yet.",
+      "Experiment": "Experiment: we're checking whether it works before offering it.",
+      "In research": "In research: we're studying whether it's worth building."
+    },
+    "como": [
+      "I'll tell you what happens each week."
+    ],
+    "movil": [
+      "Hi, I'm Disruptor. Scroll down and I'll explain each part."
+    ],
+    "temporada": {
+      "navidad": "I'm made of metal and it's December. Imagine the cold.",
+      "cumple": "One of the DS humans has a birthday today. I brought the hat.",
+      "primavera": "Spring. I promise not to rust."
+    },
+    "fiesta": "Happy new year. I only hold the phone, I never answer ;) [[Book 30 minutes]] with a human."
+  },
+  "pt": {
+    "nombre": "Disruptor",
+    "portada": [
+      "Olá, sou o Disruptor. Aponte uma opção do índice e eu explico."
+    ],
+    "dos": [
+      "Algo sob medida? Consultoria. Um produto pronto? Laboratório."
+    ],
+    "laboratorio": [
+      "A etiqueta de cada produto diz se você já pode usá-lo."
+    ],
+    "automatizaciones": [
+      "Comece pela tarefa que mais toma tempo da sua equipe."
+    ],
+    "contacto": [
+      "Eu só seguro o telefone, nunca atendo ;) [[Agende 30 minutos]] com um humano."
+    ],
+    "interna": [
+      "Dúvidas? [[Agende 30 minutos]] e vemos com você."
+    ],
+    "cuerpo": [
+      "Não sabe por onde começar? [[Agende uma chamada]] de 30 minutos."
+    ],
+    "indice": [
+      "Consultoria: automatizamos uma tarefa concreta da sua empresa, sob medida.",
+      "Laboratório: produtos que nós inventamos e servem para muitos.",
+      "A lei muda: no México, a semana máxima cai para 46 horas em 2027.",
+      "Método: do diagnóstico ao funcionamento, em no máximo 3 semanas.",
+      "Vamos conversar: [[agende uma videochamada]] de 30 minutos."
+    ],
+    "turnos": "Calculamos o custo da nova jornada mexicana e redesenhamos os turnos para reduzi-lo.",
+    "etapas": {
+      "Disponível": "Disponível: você já pode contratar.",
+      "Piloto aberto": "Piloto aberto: já dá para testar e buscamos parceiros.",
+      "Em desenvolvimento": "Em desenvolvimento: estamos construindo. Ainda não está à venda.",
+      "Experimento": "Experimento: estamos vendo se funciona antes de oferecer.",
+      "Em pesquisa": "Em pesquisa: estudamos se vale a pena construir."
+    },
+    "como": [
+      "Eu conto o que acontece em cada semana."
+    ],
+    "movil": [
+      "Olá, sou o Disruptor. Desça e explico cada parte."
+    ],
+    "temporada": {
+      "navidad": "Sou de metal e é dezembro. Imagine o frio.",
+      "cumple": "Hoje é aniversário de um dos humanos da DS. Eu trouxe o chapéu.",
+      "primavera": "Primavera. Prometo não enferrujar."
+    },
+    "fiesta": "Feliz ano novo. Eu só seguro o telefone, nunca atendo ;) [[Agende 30 minutos]] com um humano."
+  },
+  "ru": {
+    "nombre": "Disruptor",
+    "portada": [
+      "Здравствуйте, я Disruptor. Наведите на пункт содержания, и я объясню."
+    ],
+    "dos": [
+      "Решение под вас? Консалтинг. Готовый продукт? Лаборатория."
+    ],
+    "laboratorio": [
+      "Метка у каждого продукта показывает, можно ли им уже пользоваться."
+    ],
+    "automatizaciones": [
+      "Начните с задачи, которая отнимает у команды больше всего времени."
+    ],
+    "contacto": [
+      "Я только держу телефон и никогда не отвечаю ;) [[Запишитесь на 30 минут]] к человеку."
+    ],
+    "interna": [
+      "Есть вопросы? [[Запишитесь на 30 минут]], разберём вместе."
+    ],
+    "cuerpo": [
+      "Не знаете, с чего начать? [[Запишитесь на звонок]] на 30 минут."
+    ],
+    "indice": [
+      "Консалтинг: автоматизируем конкретную задачу вашей компании.",
+      "Лаборатория: продукты, которые придумали мы и которые полезны многим.",
+      "Закон меняется: в 2027 году рабочая неделя в Мексике сократится до 46 часов.",
+      "Метод: от диагностики до работы не более чем за 3 недели.",
+      "Созвонимся: [[запишитесь на видеозвонок]] на 30 минут."
+    ],
+    "turnos": "Считаем, во что обойдётся новая рабочая неделя в Мексике, и перестраиваем смены, чтобы снизить затраты.",
+    "etapas": {
+      "Доступно": "Доступно: можно заказать уже сейчас.",
+      "Открытый пилот": "Открытый пилот: уже можно пробовать, ищем партнёров.",
+      "В разработке": "В разработке: мы его создаём. Пока не продаётся.",
+      "Эксперимент": "Эксперимент: проверяем, работает ли это, прежде чем предлагать.",
+      "Исследование": "Исследование: изучаем, стоит ли это создавать."
+    },
+    "como": [
+      "Расскажу, что происходит каждую неделю."
+    ],
+    "movil": [
+      "Здравствуйте, я Disruptor. Листайте вниз, объясню каждую часть."
+    ],
+    "temporada": {
+      "navidad": "Я из металла, а на дворе декабрь. Представьте, как мне холодно.",
+      "cumple": "Сегодня день рождения у одного из людей DS. Колпак с меня.",
+      "primavera": "Весна. Обещаю не ржаветь."
+    },
+    "fiesta": "С Новым годом. Я только держу телефон и никогда не отвечаю ;) [[Запишитесь на 30 минут]] к человеку."
+  }
+}
