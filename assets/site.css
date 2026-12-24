@@ -571,3 +571,11 @@ html:has(#cons) .antes > .foto .voz { right: auto; left: 84%; }
 .voz.opciones { min-width: 150px; padding-bottom: 4px; }
 @media (max-width: 1000px) { .voz.opciones { min-width: 0; } .voz.opciones a { min-height: 44px; } }
 @media (min-width: 1001px) { .robot[data-dos] .voz.opciones a { display: inline-flex; border: 0; margin: 0 20px 0 0; min-height: 36px; text-decoration: underline; text-decoration-thickness: 2px; } .robot[data-dos] .voz.opciones { width: max-content; } }
+.block .actions.tras { margin: -14px 0 26px; }
+.ver-trailer { display: inline-flex; align-items: center; gap: 8px; }
+.ver-trailer svg { color: var(--dot); }
+.trailer { margin: auto; padding: 0; border: 0; background: #08080A; border-radius: 18px; overflow: hidden; width: min(94vw, calc(88svh * 0.8)); aspect-ratio: 4 / 5; max-width: none; max-height: none; }
+.trailer::backdrop { background: rgb(6 6 8 / 0.86); }
+.trailer video { display: block; width: 100%; height: 100%; }
+.trailer button { position: absolute; top: 10px; right: 10px; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgb(20 20 24 / 0.72); color: #EDEDEF; cursor: pointer; }
+@media (max-width: 700px) { .trailer { overflow: visible; } .trailer video { border-radius: 18px; } .trailer button { top: -60px; right: 0; background: rgb(40 40 46 / 0.9); } }
