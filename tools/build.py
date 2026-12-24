@@ -8,8 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122419"
-FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap"
+CSS_V = "2026122423"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -19,7 +18,6 @@ SIGLAS = {"es": "ES", "en": "EN", "pt": "PT", "ru": "RU"}
 RAICES = {"es": "", "en": "en/", "pt": "pt/", "ru": "ru/"}
 OG = {"es": "og.png", "en": "og-en.png", "pt": "og-pt.png", "ru": "og-ru.png"}
 LLEGADA = 'try{var p=sessionStorage.getItem("iris");if(p){sessionStorage.removeItem("iris");p=p.split(",");var r=document.documentElement;r.style.setProperty("--ix",p[0]+"px");r.style.setProperty("--iy",p[1]+"px");r.classList.add("llega");r.dataset.paso="1"}}catch(e){}'
-FONTS_RU = "https://fonts.googleapis.com/css2?family=Onest:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap"
 VISIBLES = [p for p in DATA["proyectos"] if p["sitio"] != "guardada"]
 
 
@@ -41,7 +39,7 @@ def ruta(desde, a):
 
 
 def robot_div(lang, desde):
-    voz = escape(json.dumps({k: x for k, x in VOZ[lang].items() if k not in ("indice", "turnos", "etapas")} | {"agendar": PORTADA[lang]["boton"][0]}, ensure_ascii=False), quote=True)
+    voz = escape(json.dumps({k: x for k, x in VOZ[lang].items() if k not in ("indice", "turnos", "etapas", "calma")} | {"agendar": PORTADA[lang]["boton"][0]}, ensure_ascii=False), quote=True)
     return f'<div class="robot" data-robot="{ruta(desde, "assets/androide.bin")}?v={CSS_V}" data-voz="{voz}" aria-hidden="true"></div>'
 
 
@@ -57,7 +55,17 @@ def destino(lang, desde, token, aqui=()):
     return token
 
 
-def cabeza(lang, desde, titulo, desc, alts, og_titulo=None, og_desc=None, og=None, robots="", clase=""):
+LETRA = {"es": "bricolage-grotesque-latin-opsz-normal.woff2", "ru": "onest-cyrillic-wght-normal.woff2"}
+ESTACION = 'var q=new Date,m=q.getMonth()*100+q.getDate()+100,t=(/[?&]temporada=(\\w+)/.exec(location.search)||[])[1]||(m>=1201||m<=106?"navidad":m==201?"cumple":m>=320&&m<=620?"primavera":"normal");document.documentElement.dataset.estacion=t;var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="%s-"+t+".webp";document.head.append(l)'
+
+
+def foto(lang):
+    a, b = VOZ[lang]["calma"]
+    return f'<div class="foto" aria-hidden="true"><p class="voz"><b>{escape(VOZ[lang]["nombre"])}</b><span class="tarda">{escape(a)}</span><span class="falla">{escape(b)}</span></p></div>'
+
+
+def cabeza(lang, desde, titulo, desc, alts, og_titulo=None, og_desc=None, og=None, robots="", clase="", pose=""):
+    foto = f"<script>{ESTACION % ruta(desde, 'assets/pose/' + pose)}</script>\n" if pose else ""
     a = lambda f: ruta(desde, "assets/" + f)
     otras = "".join(f'\n<link rel="alternate" hreflang="{DATA["ui"][l]["lang"]}" href="{SITE}{u}">' for l, u in alts.items())
     if alts:
@@ -83,9 +91,7 @@ def cabeza(lang, desde, titulo, desc, alts, og_titulo=None, og_desc=None, og=Non
 <meta name="theme-color" content="#F8F8F8">
 <link rel="icon" href="{a('favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{a('apple-touch-icon.png')}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS_RU if lang == 'ru' else FONTS}">
+{foto}<link rel="preload" href="{a('letras/' + LETRA.get(lang, LETRA['es']))}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a('site.css')}?v={CSS_V}">
 <script>{LLEGADA}</script>
 </head>"""
@@ -120,8 +126,11 @@ def pie(lang, desde):
   </footer>"""
 
 
+AUTOMATA = """ defer onerror="document.documentElement.classList.add('sin-robot')\""""
+
+
 def guiones(desde, *nombres):
-    return "\n".join(f'<script src="{ruta(desde, "assets/" + n)}?v={CSS_V}"{" defer" if n == "automata.js" else ""}></script>' for n in nombres)
+    return "\n".join(f'<script src="{ruta(desde, "assets/" + n)}?v={CSS_V}"{AUTOMATA if n == "automata.js" else ""}></script>' for n in nombres)
 
 
 def page_path(lang, p):
@@ -473,18 +482,19 @@ def pagina_viva(lang, aqui):
     if aqui:
         p = t["paginas"][aqui]
         frente = t["titulares"]["automatizaciones" if aqui == "cons" else "laboratorio"][1]
-        head = cabeza(lang, desde, p["titulo"] + " | Disrupthings", p["sub"], alts, og_titulo=frente[0].upper() + frente[1:], clase=' class="home"')
+        head = cabeza(lang, desde, p["titulo"] + " | Disrupthings", p["sub"], alts, og_titulo=frente[0].upper() + frente[1:], clase=' class="home"', pose="automatizaciones" if aqui == "cons" else "portada")
         cuerpo = [auto_panel(lang, desde) if aqui == "cons" else lab_panel(lang, desde)]
         tema = p["titulo"]
     else:
-        head = cabeza(lang, desde, ini["meta"], ini["descripcion"], alts, og_desc=ini["og"], clase=' class="home"')
+        head = cabeza(lang, desde, ini["meta"], ini["descripcion"], alts, og_desc=ini["og"], clase=' class="home"', pose="portada")
         cuerpo = [hero_panel(lang, desde), dos_panel(lang, desde)]
         tema = None
     cuerpo += [como_panel(lang)] + ([] if aqui else [lab_panel(lang, desde, True)]) + [contacto_panel(lang, desde, tema)]
+    cuerpo[0] = cuerpo[0].replace('<div class="hueco" aria-hidden="true"></div>', f'<div class="hueco" aria-hidden="true">{foto(lang)}</div>', 1)
     paneles = "\n\n".join(cuerpo)
     return desde, f"""{head}
 <body class="home">
-{robot_div(lang, desde)}
+{robot_div(lang, desde).replace("></div>", f">{foto(lang)}</div>")}
 <div class="app">
   {barra(lang, desde, alts, aqui)}
   <main class="track" id="track" aria-label="{escape(ini['contenido'])}">

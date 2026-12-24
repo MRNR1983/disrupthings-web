@@ -575,7 +575,7 @@ function iniciar(host, datos) {
     desde = performance.now();
     mover();
   }
-  let suya = 0;
+  let suya = 0, risa = 0, risaK = 0, faltas = 0, falta = 0, fuga = 0, fuera = 0, regresa = false;
   function aparte(cual) {
     decir(cual);
     suya = performance.now() + 4200;
@@ -648,7 +648,7 @@ function iniciar(host, datos) {
     if (clave && (chico ? clave !== "portada" && fija === clave : clave === "contacto") && dichas.has(clave) && frase !== voces[clave][0] && ahora - desde > 5000) pronuncia(voces[clave][0]);
     const lleva = ahora - desde;
     const llegando = clave === "como" && !chico && metodo.s.getBoundingClientRect().top > h * 0.24;
-    const vive = frase && !llegando && (((clave === "como" || clave === "contacto") && !chico) || (chico && clave !== "portada" ? Boolean(clave) && fija === clave : lleva < (frase.includes("[[") ? 6500 : 2600) + frase.length * 70));
+    const vive = frase && fuera < 0.02 && !llegando && (((clave === "como" || clave === "contacto") && !chico) || (chico && clave !== "portada" ? Boolean(clave) && fija === clave : lleva < (frase.includes("[[") ? 6500 : 2600) + frase.length * 70));
     host.toggleAttribute("data-metodo", clave === "como" && !chico);
     if (chico) host.toggleAttribute("data-hero", clave === "portada");
     else host.removeAttribute("data-hero");
@@ -775,7 +775,7 @@ function iniciar(host, datos) {
   const pasos = metodo ? Array.from(metodo.s.querySelectorAll("[data-paso]")) : [];
   let etapa = -1;
   const interno = !paginas.length;
-  const directo = document.documentElement.dataset.paso === "1";
+  const directo = document.documentElement.dataset.paso === "1" || Boolean(document.querySelector(".foto"));
   let cercana = "";
   const lienzo = render.domElement;
   const actual = {};
@@ -793,6 +793,19 @@ function iniciar(host, datos) {
     const o = {};
     Object.keys(a).forEach((c) => { o[c] = Array.isArray(a[c]) ? a[c].map((v, i) => entre(v, b[c][i], k)) : entre(a[c], b[c], k); });
     return o;
+  }
+  function escapa(m, ahora) {
+    if (!fuga) return;
+    const t = ahora - fuga;
+    fuera = t < 1900 ? 0 : t < 3900 ? curva((t - 1900) / 2000) : t < 11500 ? 1 : 1 - curva(limite((t - 11500) / 2000));
+    m.px = entre(m.px, w + m.pa * 0.4, fuera);
+    if (t >= 13500) {
+      fuga = 0;
+      fuera = 0;
+      faltas = 1;
+      aparte("vuelta");
+      sentir("atento", 1800);
+    }
   }
   function meta() {
     if (interno) {
@@ -914,6 +927,7 @@ function iniciar(host, datos) {
     const abre = nace >= 1 || vuelo >= 1 ? 0 : vuelo < 0.3 ? 1 - Math.pow(1 - vuelo / 0.3, 3) : 1 - curva(limite((vuelo - 0.36) / 0.64));
     const cuaja = nace < 1 ? limite(nace / 0.16) : 1;
     const m = meta();
+    escapa(m, ahora);
     const clave = chico || interno ? "" : leer();
     actual.op = m.op;
     hablar(ahora, interno ? "interna" : chico ? cercana : clave);
@@ -1068,6 +1082,10 @@ function iniciar(host, datos) {
     cabeza.rotation.z = peso.triste * 0.13 + peso.guino * 0.2 - peso.atento * 0.1;
     cuerpo.rotation.x = peso.triste * 0.08 - peso.sorpresa * 0.08;
     cuerpo.rotation.y = actual.yaw + mirax * (chico ? 0.34 : 0.12) + giro + pleno("enojado") * Math.sin(s * 34) * 0.018;
+    risaK += ((ahora < risa ? 1 : 0) - risaK) * (1 - Math.exp(-dt / 110));
+    cuerpo.rotation.z = risaK * Math.sin(s * 21) * 0.045;
+    cuerpo.rotation.x += risaK * (0.13 + Math.sin(s * 25) * 0.03);
+    cabeza.rotation.z += risaK * Math.sin(s * 17) * 0.09;
     cuerpo.rotation.y += marchaK * (rumbo * 1.15 - actual.yaw);
     cuerpo.position.y = -PISO - TALLE - Math.abs(Math.sin(paso)) * 0.03 * marchaK - levanta * 0.42 + flota * (0.15 + Math.sin(s * 1.6) * 0.02) - peso.triste * 0.03;
     flotaba = flota;
@@ -1119,6 +1137,7 @@ function iniciar(host, datos) {
         lleva(pleno("enojado"), [0.3, 0.72, -0.3, -1.7]);
         lleva(pleno("triste"), [-0.06, 0.02, -0.12, -0.02]);
         lleva(pleno("sorpresa"), [-0.12, 0.5, -0.55, 0.1]);
+        lleva(risaK, [-0.38, 0.3, -1.5 + Math.sin(s * 24 + l) * 0.07, -0.75]);
         lleva(flota, [-0.16, 0.62 + Math.sin(s * 1.6) * 0.03, -0.2, 0.12]);
         if (l > 0) lleva(pleno("atento") * (1 - actual.ext), [-0.35, 0.02, -2.2, -0.35]);
       }
@@ -1171,6 +1190,7 @@ function iniciar(host, datos) {
     }
     render.render(escena, camara);
     host.classList.add("lista");
+    raiz.classList.add("con-robot");
     if (parado()) viva = false;
   }
   function pedir() {
@@ -1214,7 +1234,9 @@ function iniciar(host, datos) {
     const y = TOPE - (e.clientY - actual.py) / u;
     const x = (e.clientX - actual.px) / u;
     if (Math.hypot(x - lugar.x, y - lugar.y) < Math.max(0.21, 16 / u)) return "reactor";
-    return y > 1 ? "cabeza" : "cuerpo";
+    if (y > 1) return "cabeza";
+    if (y > -0.5 && y < -0.13 && Math.abs(x) < 0.2) return "intimo";
+    return y >= -0.13 && y < 0.34 && Math.abs(x) < 0.3 ? "panza" : "cuerpo";
   }
   function irPaso(n) {
     const r = metodo.s.getBoundingClientRect();
@@ -1230,8 +1252,20 @@ function iniciar(host, datos) {
     const z = zona(e);
     golpes = t - ultimo < 1400 ? golpes + 1 : 1;
     ultimo = t;
-    if (singular) return;
-    if (seccion === "como" && !chico && z !== "reactor") {
+    if (singular || fuga) return;
+    if (z === "intimo") {
+      golpes = 0;
+      risa = 0;
+      if (t - falta > 90000) faltas = 0;
+      falta = t;
+      faltas = Math.min(faltas + 1, voces.intimo.length);
+      sentir("enojado", 3400);
+      pronuncia(voces.intimo[faltas - 1]);
+      suya = t + 4200;
+      if (faltas === voces.intimo.length) fuga = t;
+      return;
+    }
+    if (seccion === "como" && !chico && z !== "reactor" && z !== "panza") {
       golpes = 0;
       sentir("feliz", 1400);
       irPaso(etapa + 1 < pasos.length ? etapa + 1 : 0);
@@ -1246,6 +1280,10 @@ function iniciar(host, datos) {
       golpes = 0;
       cae();
       aparte("caida");
+    } else if (z === "panza") {
+      risa = t + 1700;
+      sentir("feliz", 2200);
+      aparte("cosquillas");
     } else if (golpes === 3) { sentir("enojado", 2600); aparte("muchas"); }
     else if (z === "cabeza") { sentir(golpes % 2 ? "guino" : "sorpresa", 1800); decir(chico && seccion === "portada" ? "movil" : seccion); }
     else {
@@ -1268,7 +1306,7 @@ function iniciar(host, datos) {
     if (a) { e.stopImmediatePropagation(); a.click(); }
   }, true);
   function toca(e) {
-    if (enlace(e)) return false;
+    if (enlace(e) || fuera > 0.02) return false;
     if (e.target.closest && e.target.closest(LIBRE)) return false;
     const u = actual.pa / ALTO;
     const y = TOPE - (e.clientY - actual.py) / u;

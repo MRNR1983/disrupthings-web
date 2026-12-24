@@ -15,7 +15,7 @@ Revisado el 13 de octubre de 2026, 21:30 CDMX, con Chromium (Playwright) a 390 p
 | 9 | Sitemap y robots.txt | Cumple | Con hreflang ES/EN; `/docs/` fuera del índice |
 | 10 | Texto ALT | Cumple | Sin imágenes de contenido; íconos con `aria-hidden`, conversación con `aria-label` |
 | 11 | Comprimir imágenes | Cumple | PNG optimizados, 44 KB cada imagen social |
-| 12 | Velocidad de carga | Cumple con límite | Página estática de ~30 KB más Google Fonts. Medir con PageSpeed ya publicada |
+| 12 | Velocidad de carga | Cumple con límite | Página estática de ~30 KB, tipografías propias y foto de arranque de 15 KB. Medir con PageSpeed ya publicada |
 | 13 | Contraste | Cumple | Texto secundario 7.0:1 (claro) y 8.2:1 (oscuro); etiqueta rosa 4.8:1 y 5.4:1; mínimo medido 4.65:1 |
 | 14 | Móvil | Cumple | Sin scroll horizontal a 390 px en las 5 páginas; tabla de precios se apila en teléfono |
 | 15 | Página 404 | Cumple | `404.html` con `noindex` |
@@ -33,7 +33,7 @@ Revisado el 13 de octubre de 2026, 21:30 CDMX, con Chromium (Playwright) a 390 p
 | Tabla de precios apilada en teléfono | 8 | Implementada |
 | Analítica sin cookies (Cloudflare Web Analytics) | 7 | Propuesta; requiere la cuenta de Cloudflare |
 | Evento de Calendly general de DS en lugar de "Piloto Legal" | 7 | Propuesta; requiere tu cuenta de Calendly |
-| Fuentes alojadas en el propio sitio, sin Google Fonts | 6 | Propuesta |
+| Fuentes alojadas en el propio sitio, sin Google Fonts | 6 | Hecho |
 | Versión en ruso, como el sitio anterior | 5 | Propuesta |
 
 

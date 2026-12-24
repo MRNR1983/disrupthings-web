@@ -1,3 +1,12 @@
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap; src: url(letras/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-weight: 100 900; font-display: swap; src: url(letras/onest-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Onest"; font-weight: 100 900; font-display: swap; src: url(letras/onest-cyrillic-wght-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(letras/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url(letras/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(letras/ibm-plex-sans-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; font-display: swap; src: url(letras/ibm-plex-sans-cyrillic-500-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(letras/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url(letras/ibm-plex-mono-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 :root {
   --paper: #F8F8F8;
   --ink: #161618;
@@ -355,10 +364,7 @@ html { overflow-x: clip; }
 @media (max-width: 1000px) { .home .top { width: 100%; } }
 [data-emo] { cursor: pointer; }
 @media (max-width: 720px) { .top nav a.solo-ancho { display: none; } }
-.sin-robot .hueco, .sin-robot .pista { display: none !important; }
-.sin-robot .hero.revista > .pin { position: relative; }
-@media (max-width: 1000px) { .sin-robot .hero.revista .hueco { display: block !important; background: url(disruptor.webp) center bottom / contain no-repeat; } }
-@media (min-width: 1001px) { .sin-robot .hero.revista > .pin::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 24svh; height: 62svh; transform: translateX(-50%); background: url(disruptor.webp) center bottom / contain no-repeat; pointer-events: none; } }
+.sin-robot .hueco:not(:has(.foto)), .sin-robot .pista { display: none !important; }
 @media (max-width: 400px) { .top nav { gap: 11px; } .top nav a, .top nav a.lang { font-size: 0.84rem; } .mark { font-size: 1.02rem; } }
 @media (min-width: 1001px) {
   .revista .actions { flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -502,3 +508,30 @@ html.home { scroll-padding-top: 0; }
 .hero.revista.suelta { overflow-x: clip; }
 .muestra .actions { margin-top: 22px; }
 @media (min-width: 1001px) { .muestra .destacado { margin-top: 0; } }
+.foto { --a: 0.66; --cx: 0.5; position: absolute; aspect-ratio: 0.9 / 1.24; background: center / 100% 100% no-repeat; transition: opacity 320ms ease; pointer-events: none; animation: respira 3.4s ease-in-out infinite; }
+.robot > .foto { --pa: calc(min(100vh, 72vw) * var(--a)); height: calc(var(--pa) * 1.24); top: calc(96.5vh - var(--pa) * 1.15); left: calc(100vw * var(--cx) - var(--pa) * 0.45); }
+.hueco > .foto { height: 120.28%; top: calc(4px - 14.55%); left: 50%; translate: -50% 0; }
+.pagina .hueco > .foto { left: 78%; }
+[data-estacion="normal"] .foto { background-image: url(pose/portada-normal.webp); }
+[data-estacion="navidad"] .foto { background-image: url(pose/portada-navidad.webp); }
+[data-estacion="cumple"] .foto { background-image: url(pose/portada-cumple.webp); }
+[data-estacion="primavera"] .foto { background-image: url(pose/portada-primavera.webp); }
+[data-estacion="normal"]:has(#cons) .foto { background-image: url(pose/automatizaciones-normal.webp); }
+[data-estacion="navidad"]:has(#cons) .foto { background-image: url(pose/automatizaciones-navidad.webp); }
+[data-estacion="cumple"]:has(#cons) .foto { background-image: url(pose/automatizaciones-cumple.webp); }
+[data-estacion="primavera"]:has(#cons) .foto { background-image: url(pose/automatizaciones-primavera.webp); }
+html:has(#lab) .robot > .foto { --a: 0.6; --cx: 0.86; }
+html:has(#cons) .robot > .foto { --a: 0.64; --cx: 0.17; }
+.con-robot .foto { opacity: 0; visibility: hidden; transition: opacity 320ms ease, visibility 0s 320ms; animation: none; }
+.foto .voz { left: auto; right: 74%; top: 22%; width: max-content; max-width: 150px; animation: llama 500ms ease 2.6s forwards; }
+html:has(#cons) .robot > .foto .voz { right: auto; left: 84%; }
+.foto .falla, .sin-robot .foto .tarda { display: none; }
+.sin-robot .foto .falla { display: inline; }
+.sin-robot .foto { animation: none; }
+@media (max-width: 1000px) { .robot > .foto { display: none; } .hero .foto .voz { max-width: 128px; right: 70%; } }
+@media (min-width: 1001px) { .hueco > .foto { display: none; } }
+@keyframes respira { 50% { transform: translateY(-3px); } }
+@keyframes llama { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .foto { animation: none; } }
+.hueco:has(> .foto) { position: relative; overflow-x: clip; overflow-y: visible; }
+@media (min-width: 1001px) { html:lang(en) .hero.revista h1 .frente { translate: 0 0.24em; } }

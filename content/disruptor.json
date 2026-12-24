@@ -20,7 +20,7 @@
       "feliz|¿Te quedó una duda? [[Agenda 30 minutos]] y la vemos juntos."
     ],
     "cuerpo": [
-      "guino|Eso da cosquillas. ¿No sabes por dónde empezar? [[Agenda una llamada]] y te ayudamos."
+      "guino|¿No sabes por dónde empezar? [[Agenda una llamada]] y te ayudamos."
     ],
     "indice": [
       "feliz|Consultoría: nos dices qué te quita tiempo y lo automatizamos.",
@@ -57,6 +57,23 @@
     ],
     "caida": [
       "sorpresa|Me caí. Tranquilo, soy de metal."
+    ],
+    "cosquillas": [
+      "feliz|¡Jajaja! Ahí me dan cosquillas.",
+      "feliz|¡Ya, ya! Soy de metal, pero sí siento.",
+      "guino|Bueno, una más y seguimos."
+    ],
+    "intimo": [
+      "enojado|Oye, ahí no. No lo hagas de nuevo, por favor.",
+      "enojado|Ya te lo pedí. Si lo haces otra vez, me voy.",
+      "enojado|Te avisé. Me voy un rato."
+    ],
+    "vuelta": [
+      "atento|Ya volví. ¿Empezamos de nuevo?"
+    ],
+    "calma": [
+      "Dame un segundo, estoy despertando.",
+      "Hoy salgo en foto. Todo lo demás funciona igual."
     ]
   },
   "en": {
@@ -80,7 +97,7 @@
       "feliz|Still have a question? [[Book 30 minutes]] and we'll look at it together."
     ],
     "cuerpo": [
-      "guino|That tickles. Not sure where to start? [[Book a call]] and we'll help you."
+      "guino|Not sure where to start? [[Book a call]] and we'll help you."
     ],
     "indice": [
       "feliz|Consulting: tell us what eats your time and we automate it.",
@@ -117,6 +134,23 @@
     ],
     "caida": [
       "sorpresa|I fell. Don't worry, I'm made of metal."
+    ],
+    "cosquillas": [
+      "feliz|Hahaha! That spot tickles.",
+      "feliz|Okay, okay! I'm made of metal, but I do feel it.",
+      "guino|Fine, one more and then we move on."
+    ],
+    "intimo": [
+      "enojado|Hey, not there. Please don't do that again.",
+      "enojado|I already asked you. Do it again and I'm leaving.",
+      "enojado|I warned you. I'm leaving for a while."
+    ],
+    "vuelta": [
+      "atento|I'm back. Shall we start over?"
+    ],
+    "calma": [
+      "Give me a second, I'm waking up.",
+      "I'm just a photo today. Everything else works."
     ]
   },
   "pt": {
@@ -140,7 +174,7 @@
       "feliz|Ficou com alguma dúvida? [[Agende 30 minutos]] e vemos juntos."
     ],
     "cuerpo": [
-      "guino|Isso faz cócegas. Não sabe por onde começar? [[Agende uma chamada]] e ajudamos você."
+      "guino|Não sabe por onde começar? [[Agende uma chamada]] e ajudamos você."
     ],
     "indice": [
       "feliz|Consultoria: você diz o que toma o seu tempo e nós automatizamos.",
@@ -177,6 +211,23 @@
     ],
     "caida": [
       "sorpresa|Caí. Calma, sou de metal."
+    ],
+    "cosquillas": [
+      "feliz|Hahaha! Aí me dá cócegas.",
+      "feliz|Chega, chega! Sou de metal, mas eu sinto.",
+      "guino|Tá bom, mais uma e seguimos."
+    ],
+    "intimo": [
+      "enojado|Ei, aí não. Não faça isso de novo, por favor.",
+      "enojado|Eu já pedi. Se fizer de novo, vou embora.",
+      "enojado|Eu avisei. Vou sair um pouco."
+    ],
+    "vuelta": [
+      "atento|Voltei. Começamos de novo?"
+    ],
+    "calma": [
+      "Só um segundo, estou acordando.",
+      "Hoje apareço em foto. Todo o resto funciona."
     ]
   },
   "ru": {
@@ -200,7 +251,7 @@
       "feliz|Остались вопросы? [[Запишитесь на 30 минут]], разберёмся вместе."
     ],
     "cuerpo": [
-      "guino|Щекотно! Не знаете, с чего начать? [[Запишитесь на звонок]], мы поможем."
+      "guino|Не знаете, с чего начать? [[Запишитесь на звонок]], мы поможем."
     ],
     "indice": [
       "feliz|Консалтинг: скажите, что отнимает у вас время, и мы это автоматизируем.",
@@ -237,6 +288,23 @@
     ],
     "caida": [
       "sorpresa|Я упал. Не волнуйтесь, я из металла."
+    ],
+    "cosquillas": [
+      "feliz|Ха-ха-ха! Тут мне щекотно.",
+      "feliz|Хватит, хватит! Я из металла, но всё чувствую.",
+      "guino|Ладно, ещё разок, и продолжим."
+    ],
+    "intimo": [
+      "enojado|Эй, сюда не надо. Пожалуйста, больше так не делайте.",
+      "enojado|Я уже просил. Ещё раз, и я уйду.",
+      "enojado|Я предупреждал. Ухожу ненадолго."
+    ],
+    "vuelta": [
+      "atento|Я вернулся. Начнём сначала?"
+    ],
+    "calma": [
+      "Секунду, я просыпаюсь.",
+      "Сегодня я на фото. Всё остальное работает."
     ]
   }
 }
