@@ -73,3 +73,10 @@ No se usa la IP. En EN, PT y RU los turnos de 46 horas van al final del Laborato
 ## Botones de Disruptor
 
 Cabeza: menú con Consultoría, Laboratorio y Agendar. Cuerpo: agendar. Corazón, panza, espalda y zona íntima: juego. Arrastrar: gira, y si se avienta se cae. Prueba: `tools/pruebas/botones.py`.
+
+## Tráiler
+
+- Videos: `assets/trailer/{es,en,pt,ru}.mp4` y su portada `.webp`. Sólo se descargan al abrir "Ver tráiler" en el Laboratorio.
+- Fuentes: `tools/trailer/`. `robot.py` graba los cuadros de Disruptor con `film.js`, `trailer.py` dibuja los 10,000 puntos, `musica.py` compone el sonido y `web.sh` comprime. Las rutas apuntan a la carpeta de trabajo original: ajústalas antes de correrlos.
+- `LG=ru python3 trailer.py ver 4.8 28` saca una muestra; `graba` hace el video completo.
+- Prueba: `python3 tools/pruebas/trailer.py`.
