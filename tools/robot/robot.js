@@ -1109,7 +1109,7 @@ function iniciar(host, datos) {
     brazos.forEach((b, i) => {
       const l = b.l;
       const v = (l < 0 ? actual.izq : actual.der).slice();
-      if (l > 0) [-0.1, 1.0, -0.15, 1.85 + Math.sin(s * 5) * 0.05].forEach((x, n) => { v[n] = entre(v[n], x, Math.min(1, gestoK * 1.5)); });
+      if (l > 0 && !chico) [-0.1, 1.0, -0.15, 1.85 + Math.sin(s * 5) * 0.05].forEach((x, n) => { v[n] = entre(v[n], x, Math.min(1, gestoK * 1.5)); });
       {
         const lleva = (k, x) => { if (k > 0) x.forEach((y, n) => { v[n] = entre(v[n], n % 2 ? y * l : y, k); }); };
         const teclea = actual.ext * (1 - dedo);

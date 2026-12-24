@@ -14,7 +14,7 @@
       e.style.fontSize = "100px";
       var ancho = e.getBoundingClientRect().width;
       var tope = window.innerHeight * (e.closest(".revista") ? 0.3 : e.closest("[data-pose=como]") && window.innerHeight < 740 ? 0.19 : 0.265);
-      e.style.fontSize = Math.min(100 * caja / ancho * 1.01, tope).toFixed(1) + "px";
+      e.style.fontSize = Math.min(100 * caja / ancho * (window.innerWidth < 1001 ? 0.985 : 1.01), tope).toFixed(1) + "px";
     });
     alturas();
   }

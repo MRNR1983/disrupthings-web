@@ -6,7 +6,7 @@ Sitio estático de Disrupthings en español, inglés, portugués y ruso. Rama de
 
 - DEV construye y prueba. Rumbo, precios y textos de venta los define el CEO; Mauricio aprueba.
 - Nada se publica en disrupthings.com sin el "dale" de Mauricio.
-- La vista previa es siempre el mismo artefacto: "Sitio DS, Disruptor". No se crean enlaces nuevos.
+- La vista previa es siempre https://mrnr1983.github.io/disrupthings-web/ y se actualiza con `sh tools/pruebas/publicar_pages.sh`. No se crean enlaces nuevos.
 - Este repositorio es público: aquí no van llaves, datos de clientes, estrategia ni pendientes de seguridad.
 - Código sin comentarios. Todo cambio pasa las pruebas antes de avisar.
 
