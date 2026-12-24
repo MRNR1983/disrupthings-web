@@ -4,10 +4,10 @@
       "Consultoría"
     ],
     "titulo2": [
-      "de",
+      "en",
       "IA."
     ],
-    "leer": "Consultoría de IA",
+    "leer": "Consultoría en IA",
     "frase": "Automatizamos empresas y creamos productos para todos.",
     "texto": "En la consultoría resolvemos tus problemas. En el laboratorio inventamos herramientas que les sirven a muchos.",
     "boton": [
@@ -145,8 +145,8 @@
       "Ver qué automatizamos"
     ],
     "inicio": {
-      "meta": "Disrupthings | Consultoría y laboratorio de IA",
-      "descripcion": "Consultoría y laboratorio de IA en la Ciudad de México. Automatizamos empresas y creamos productos para todos.",
+      "meta": "Disrupthings | Consultoría en IA y laboratorio",
+      "descripcion": "Consultoría en IA y laboratorio en la Ciudad de México. Automatizamos empresas y creamos productos para todos.",
       "og": "Automatizamos empresas y creamos productos para todos.",
       "locale": "es_MX",
       "nav": "Principal",
@@ -220,7 +220,7 @@
     "paginas": {
       "cons": {
         "pagina": "consultoria.html",
-        "titulo": "Consultoría de IA y automatización",
+        "titulo": "Consultoría en IA y automatización",
         "sub": "Dinos qué se sigue haciendo a mano. Lo automatizamos a tu medida y queda funcionando en máximo 3 semanas, con fecha fija y precio cerrado por escrito."
       },
       "lab": {
@@ -473,10 +473,10 @@
       "Consultoria"
     ],
     "titulo2": [
-      "de",
+      "em",
       "IA."
     ],
-    "leer": "Consultoria de IA",
+    "leer": "Consultoria em IA",
     "frase": "Automatizamos empresas e criamos produtos para todos.",
     "texto": "Na consultoria resolvemos os seus problemas. No laboratório inventamos ferramentas que servem para muitos.",
     "boton": [
@@ -614,8 +614,8 @@
       "pregunta": "Pergunte ao Disruptor"
     },
     "inicio": {
-      "meta": "Disrupthings | Consultoria e laboratório de IA",
-      "descripcion": "Consultoria e laboratório de IA na Cidade do México. Automatizamos empresas e criamos produtos para todos.",
+      "meta": "Disrupthings | Consultoria em IA e laboratório",
+      "descripcion": "Consultoria em IA e laboratório na Cidade do México. Automatizamos empresas e criamos produtos para todos.",
       "og": "Automatizamos empresas e criamos produtos para todos.",
       "locale": "pt_BR",
       "nav": "Principal",
@@ -689,7 +689,7 @@
     "paginas": {
       "cons": {
         "pagina": "pt/consultoria.html",
-        "titulo": "Consultoria de IA e automação",
+        "titulo": "Consultoria em IA e automação",
         "sub": "Conte o que ainda é feito à mão. Automatizamos sob medida e fica funcionando em no máximo 3 semanas, com data fixa e preço fechado por escrito."
       },
       "lab": {
