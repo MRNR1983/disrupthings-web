@@ -69,3 +69,7 @@ Disruptor alterna de lado para balancear. `lados` en `pagina_viva` (tools/build.
 ## Idiomas
 
 No se usa la IP. En EN, PT y RU los turnos de 46 horas van al final del Laboratorio. Si el navegador está en otro idioma, Disruptor ofrece cambiar una sola vez (`ofrece` en portada.json). Prueba: `tools/pruebas/idioma.py`. Baile: `tools/pruebas/baile.py`.
+
+## Botones de Disruptor
+
+Cabeza: menú con Consultoría, Laboratorio y Agendar. Cuerpo: agendar. Corazón, panza, espalda y zona íntima: juego. Arrastrar: gira, y si se avienta se cae. Prueba: `tools/pruebas/botones.py`.

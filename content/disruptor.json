@@ -49,9 +49,6 @@
       "primavera": "feliz|Llegó la primavera. ¿Te gusta mi flor?"
     },
     "fiesta": "feliz|¡Feliz año! Este teléfono es de adorno ;) [[Agenda 30 minutos]] y te atiende una persona.",
-    "muchas": [
-      "enojado|¡Oye! Si me tocas tanto, me desconcentro."
-    ],
     "roto": [
       "roto|Auch, ése era mi corazón. No pasa nada, me arreglo solo."
     ],
@@ -77,6 +74,9 @@
     ],
     "baile": [
       "feliz|¡Uy! Encontraste mi botón de bailar."
+    ],
+    "cabeza": [
+      "atento|¿Qué necesitas? [[Consultoría#cons]] [[Laboratorio#lab]] [[Agendar]]"
     ]
   },
   "en": {
@@ -129,9 +129,6 @@
       "primavera": "feliz|Spring is here. Do you like my flower?"
     },
     "fiesta": "feliz|Happy new year! This phone is just for show ;) [[Book 30 minutes]] and a person will talk to you.",
-    "muchas": [
-      "enojado|Hey! All that tapping makes me lose focus."
-    ],
     "roto": [
       "roto|Ouch, that was my heart. It's fine, I fix myself."
     ],
@@ -157,6 +154,9 @@
     ],
     "baile": [
       "feliz|Oops! You found my dance button."
+    ],
+    "cabeza": [
+      "atento|What do you need? [[Consulting#cons]] [[Lab#lab]] [[Book a call]]"
     ]
   },
   "pt": {
@@ -209,9 +209,6 @@
       "primavera": "feliz|A primavera chegou. Gostou da minha flor?"
     },
     "fiesta": "feliz|Feliz ano novo! Este telefone é só enfeite ;) [[Agende 30 minutos]] e uma pessoa atende você.",
-    "muchas": [
-      "enojado|Ei! Com tanto toque eu perco a concentração."
-    ],
     "roto": [
       "roto|Ai, esse era o meu coração. Tudo bem, eu me conserto sozinho."
     ],
@@ -237,6 +234,9 @@
     ],
     "baile": [
       "feliz|Opa! Você achou o meu botão de dançar."
+    ],
+    "cabeza": [
+      "atento|Do que você precisa? [[Consultoria#cons]] [[Laboratório#lab]] [[Agendar]]"
     ]
   },
   "ru": {
@@ -289,9 +289,6 @@
       "primavera": "feliz|Пришла весна. Нравится мой цветок?"
     },
     "fiesta": "feliz|С Новым годом! Этот телефон для красоты ;) [[Запишитесь на 30 минут]], и вам ответит человек.",
-    "muchas": [
-      "enojado|Эй! Если меня столько трогать, я отвлекаюсь."
-    ],
     "roto": [
       "roto|Ой, это было моё сердце. Ничего, я сам починюсь."
     ],
@@ -317,6 +314,9 @@
     ],
     "baile": [
       "feliz|Ой! Вы нашли мою кнопку для танцев."
+    ],
+    "cabeza": [
+      "atento|Что вам нужно? [[Консалтинг#cons]] [[Лаборатория#lab]] [[Созвон]]"
     ]
   }
 }

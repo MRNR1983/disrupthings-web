@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122442"
+CSS_V = "2026122444"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -40,7 +40,7 @@ def ruta(desde, a):
 
 def robot_div(lang, desde, alts=None):
     ofrece = {"ofrece": {l: [PORTADA["ofrece"][l], ruta(desde, alts[l])] for l in LENGUAS if l != lang}} if alts else {}
-    voz = escape(json.dumps({k: x for k, x in VOZ[lang].items() if k not in ("indice", "turnos", "etapas", "calma")} | {"agendar": PORTADA[lang]["boton"][0]} | ofrece, ensure_ascii=False), quote=True)
+    voz = escape(json.dumps({k: x for k, x in VOZ[lang].items() if k not in ("indice", "turnos", "etapas", "calma")} | {"agendar": PORTADA[lang]["boton"][0], "salidas": {k: ruta(desde, PORTADA[lang]["paginas"][k]["pagina"]) for k in ("cons", "lab")}} | ofrece, ensure_ascii=False), quote=True)
     return f'<div class="robot" data-robot="{ruta(desde, "assets/androide.bin")}?v={CSS_V}" data-voz="{voz}" aria-hidden="true"></div>'
 
 

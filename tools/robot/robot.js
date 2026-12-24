@@ -546,7 +546,7 @@ function iniciar(host, datos) {
   const lapiz = boceto.getContext("2d", { willReadFrequently: true });
   const cara = Object.assign({}, CARAS.neutro);
   const peso = { feliz: 0, triste: 0, enojado: 0, sorpresa: 0, guino: 0, atento: 0 };
-  let apunta = null, dedo = 0, ladoDedo = -1, anguloDedo = 0, caida = 0, ladoCaida = 1, paso = 0, marchaK = 0, antesX = null, manoX = 0, manoY = 0, manoF = 0, inicio = 0, pulso = 0, humor = "", arrebato = "", hasta = 0, pintada = "", golpes = 0, ultimo = 0, estallo = 0;
+  let apunta = null, dedo = 0, ladoDedo = -1, anguloDedo = 0, caida = 0, ladoCaida = 1, paso = 0, marchaK = 0, antesX = null, manoX = 0, manoY = 0, manoF = 0, inicio = 0, pulso = 0, humor = "", arrebato = "", hasta = 0, pintada = "", estallo = 0;
   function sentir(cual, dura = 2300) {
     if (!cual) return;
     arrebato = cual;
@@ -578,6 +578,10 @@ function iniciar(host, datos) {
   const habla = (navigator.language || "").slice(0, 2).toLowerCase();
   let oferta = (voces.ofrece || {})[habla];
   try { if (localStorage.getItem("ofrecido")) oferta = null; } catch (e) { oferta = null; }
+  const OPCIONES = 14000;
+  const deTemporada = (voces.temporada || {})[temporada];
+  if (deTemporada && voces.cosquillas) voces.cosquillas = [...voces.cosquillas, deTemporada];
+  const opciones = () => frase === (voces.cabeza || [])[0];
   let suya = 0, risa = 0, risaK = 0, faltas = 0, falta = 0, fuga = 0, fuera = 0, regresa = false, baile = 0, compas = -1, bailaK = 0;
   const PULSO = 460;
   const COREO = [
@@ -666,19 +670,20 @@ function iniciar(host, datos) {
       }
     }
     if (globo.matches(":hover")) desde = Math.max(desde, ahora - 1200);
-    if (clave && (chico ? clave !== "portada" && fija === clave : clave === "contacto") && dichas.has(clave) && frase !== voces[clave][0] && ahora - desde > 5000) pronuncia(voces[clave][0]);
-    if (responde && frase !== responde && (!frase || ahora - desde > 2600 + frase.length * 70)) pronuncia(responde);
+    if (clave && (chico ? clave !== "portada" && fija === clave : clave === "contacto") && dichas.has(clave) && frase !== voces[clave][0] && ahora - desde > (opciones() ? OPCIONES : frase.includes("[[") ? 8000 : 5000)) pronuncia(voces[clave][0]);
+    if (responde && frase !== responde && (!frase || ahora - desde > (opciones() ? OPCIONES : 2600 + frase.length * 70))) pronuncia(responde);
     const lleva = ahora - desde;
     const llegando = clave === "como" && !chico && metodo.s.getBoundingClientRect().top > h * 0.24;
-    const vive = frase && fuera < 0.02 && !llegando && !(duda && duda.classList.contains("junto") && frase === responde) && ((responde && frase === responde) || ((clave === "como" || clave === "contacto") && !chico) || (chico && clave !== "portada" ? Boolean(clave) && fija === clave : lleva < (frase.includes("[[") ? 6500 : 2600) + frase.length * 70));
+    const vive = frase && fuera < 0.02 && !llegando && !(duda && duda.classList.contains("junto") && frase === responde) && ((responde && frase === responde) || ((clave === "como" || clave === "contacto") && !chico) || (chico && clave !== "portada" ? Boolean(clave) && fija === clave : lleva < (opciones() ? OPCIONES : frase.includes("[[") ? 6500 : 2600) + frase.length * 70));
     host.toggleAttribute("data-metodo", clave === "como" && !chico);
     host.toggleAttribute("data-dos", clave === "dos" && !chico);
     if (chico) host.toggleAttribute("data-hero", clave === "portada");
     else host.removeAttribute("data-hero");
-    globo.classList.toggle("dice", Boolean(vive && actual.op > 0.8));
+    if (chico || interno || !vive || actual.op <= 0.8) globo.classList.toggle("dice", Boolean(vive && actual.op > 0.8));
     if (!vive) return;
     if (escrita !== frase) {
       escrita = frase;
+      globo.classList.toggle("opciones", opciones());
       dicho.replaceChildren(...frase.slice(frase.indexOf("|") + 1).split(/\[\[|\]\]/).map((t, i) => {
         if (i % 2 === 0) return document.createTextNode(t);
         const a = document.createElement("a");
@@ -686,7 +691,9 @@ function iniciar(host, datos) {
         else { a.href = voces.agendar; a.target = "_blank"; }
         a.rel = "noopener";
         a.tabIndex = -1;
-        a.textContent = t;
+        const [nombre, salida] = t.split("#");
+        if (salida) { a.href = voces.salidas[salida]; a.removeAttribute("target"); a.className = "idioma"; }
+        a.textContent = nombre;
         return a;
       }));
     }
@@ -698,6 +705,7 @@ function iniciar(host, datos) {
     if (t && x < t.right + 12 && x + globo.offsetWidth > t.left && y < t.bottom + 8) y = t.bottom + 8;
     const abajo = clave === "dos" && !chico;
     const xd = actual.px + actual.pa * 0.09 + 8;
+    if (chico && opciones()) y = Math.min(y, actual.py + actual.pa + 6 - globo.offsetHeight);
     let gx = abajo ? xd : x;
     let gy = abajo ? actual.py + actual.pa * 0.03 - globo.offsetHeight : y;
     if (!chico && !interno) {
@@ -1302,12 +1310,9 @@ function iniciar(host, datos) {
   function tocado(e) {
     const t = performance.now();
     const z = zona(e);
-    golpes = t - ultimo < 1400 ? golpes + 1 : 1;
-    ultimo = t;
     if (singular || fuga) return;
     if (baile) return;
     if (espalda(e)) {
-      golpes = 0;
       baile = t;
       compas = -1;
       sentir("feliz", PULSO * 17);
@@ -1315,7 +1320,6 @@ function iniciar(host, datos) {
       return;
     }
     if (z === "intimo") {
-      golpes = 0;
       risa = 0;
       if (t - falta > 90000) faltas = 0;
       falta = t;
@@ -1326,40 +1330,30 @@ function iniciar(host, datos) {
       if (faltas === voces.intimo.length) fuga = t;
       return;
     }
-    if (seccion === "como" && !chico && z !== "reactor" && z !== "panza") {
-      golpes = 0;
-      sentir("feliz", 1400);
-      irPaso(etapa + 1 < pasos.length ? etapa + 1 : 0);
-      return;
-    }
     if (z === "reactor") {
       estallo = t;
       pulso = 1;
       sentir("roto", 3500);
       aparte("roto");
-    } else if (golpes >= 4) {
-      golpes = 0;
-      cae();
-      aparte("caida");
     } else if (z === "panza") {
       risa = t + 1700;
       sentir("feliz", 2200);
       aparte("cosquillas");
-    } else if (golpes === 3) { sentir("enojado", 2600); aparte("muchas"); }
-    else if (z === "cabeza") { sentir(golpes % 2 ? "guino" : "sorpresa", 1800); decir(chico && seccion === "portada" ? "movil" : seccion); }
-    else {
-      sentir("feliz", 2400);
-      const propia = (voces.temporada || {})[temporada];
-      if (propia && !tocada) pronuncia(propia);
-      else decir("cuerpo");
-      tocada = !tocada;
+    } else if (z === "cabeza") {
+      sentir("atento", 1600);
+      aparte("cabeza");
+      suya = t + OPCIONES;
+    } else {
+      sentir("guino", 2000);
+      aparte("cuerpo");
+      suya = t + 7000;
     }
   }
-  let tocada = false;
   const LIBRE = "a, button, summary, input, select, textarea, label, nav, form";
   function enlace(e) {
-    const a = chico && globo.classList.contains("dice") ? dicho.querySelector("a") : null;
-    return a && Array.from(a.getClientRects()).some((r) => e.clientX > r.left - 8 && e.clientX < r.right + 8 && e.clientY > r.top - 10 && e.clientY < r.bottom + 10) ? a : null;
+    if (!chico || !globo.classList.contains("dice")) return null;
+    const m = globo.classList.contains("opciones") ? 0 : 10;
+    return Array.from(dicho.querySelectorAll("a")).find((a) => Array.from(a.getClientRects()).some((r) => e.clientX > r.left - 8 && e.clientX < r.right + 8 && e.clientY > r.top - m && e.clientY < r.bottom + m)) || null;
   }
   addEventListener("click", (e) => {
     if (e.target.closest && e.target.closest(LIBRE)) return;
@@ -1423,7 +1417,7 @@ function iniciar(host, datos) {
       tocado(e);
       consumido = performance.now();
     }
-    if (!toma.larga && e.type === "pointerup" && Math.abs(impulso) > 0.011) cae(Math.sign(impulso));
+    if (!toma.larga && e.type === "pointerup" && Math.abs(impulso) > 0.011) { cae(Math.sign(impulso)); aparte("caida"); }
     suelto = performance.now();
     toma = null;
     raiz.classList.remove("girando");
