@@ -502,6 +502,18 @@ html.home { scroll-padding-top: 0; }
 @media (max-width: 1000px) and (max-height: 790px) { .revista .hueco { height: min(80vw, 37svh, 340px); } }
 @media (max-width: 380px) { .revista .actions { gap: 6px; } .revista .actions .btn { padding-inline: 9px; font-size: 0.75rem; } .revista .hueco { height: 34svh; } }
 @media (max-width: 1000px) { html:lang(ru) .revista h1 .frente { font-size: clamp(2.3rem, 12vw, 3rem); } html:lang(ru) .revista .actions .btn { font-size: 0.74rem; padding-inline: 8px; } }
+@media (max-width: 440px) {
+  .revista h1 { padding-top: 2px; }
+  .revista h1 .frente { font-size: 13.4vw; }
+  .revista .frase { font-size: 1.75rem; }
+  html .revista .hueco, html:lang(ru) .revista .hueco { height: clamp(170px, calc(100svh - 502px), 400px); margin-top: -18.5vw; }
+  .revista .izq { margin-top: 8px; }
+  .revista .izq .texto { margin-top: 12px; }
+  html .revista .actions, html:lang(ru) .revista .actions { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; margin-top: 16px; }
+  html .revista .actions .btn, html:lang(ru) .revista .actions .btn { justify-content: center; min-height: 44px; padding-block: 8px; padding-inline: 16px; font-size: 0.94rem; letter-spacing: 0; }
+  .revista .indice { margin-top: 88px; }
+  html:lang(ru) .revista .indice { margin-top: 100px; }
+}
 .hero.revista.suelta { overflow-x: clip; }
 .muestra .actions { margin-top: 22px; }
 @media (min-width: 1001px) { .muestra .destacado { margin-top: 0; } }
