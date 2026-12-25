@@ -89,14 +89,14 @@
       "nota": "Es un estimado con jornada de 46 horas. No incluye prestaciones, impuestos ni mantenimiento. El cálculo se hace en tu navegador y no guardamos nada.",
       "datos": {
         "personas": 2,
-        "horas": 10,
-        "sueldo": 12000,
+        "horas": 15,
+        "sueldo": 10600,
         "jornada": 46,
         "moneda": "MXN",
         "local": "es-MX",
         "parte": 0.5,
         "meses": 6,
-        "minimo": 8
+        "minimo": 22
       }
     }
   },
@@ -190,14 +190,14 @@
       "nota": "An estimate based on a 40-hour week. It leaves out benefits, taxes and maintenance. The math runs in your browser and we store nothing.",
       "datos": {
         "personas": 2,
-        "horas": 10,
+        "horas": 15,
         "sueldo": 3000,
         "jornada": 40,
         "moneda": "",
         "local": "en-US",
         "parte": 0.5,
         "meses": 6,
-        "minimo": 8
+        "minimo": 22
       }
     }
   },
@@ -299,14 +299,14 @@
       "nota": "Estimativa com jornada de 44 horas. Não inclui benefícios, impostos nem manutenção. O cálculo é feito no seu navegador e não guardamos nada.",
       "datos": {
         "personas": 2,
-        "horas": 10,
+        "horas": 15,
         "sueldo": 3000,
         "jornada": 44,
         "moneda": "",
         "local": "pt-BR",
         "parte": 0.5,
         "meses": 6,
-        "minimo": 8
+        "minimo": 22
       }
     }
   },
@@ -400,14 +400,14 @@
       "nota": "Оценка при 40-часовой неделе. Без учёта льгот, налогов и поддержки. Расчёт идёт в вашем браузере, мы ничего не сохраняем.",
       "datos": {
         "personas": 2,
-        "horas": 10,
+        "horas": 15,
         "sueldo": 80000,
         "jornada": 40,
         "moneda": "",
         "local": "ru-RU",
         "parte": 0.5,
         "meses": 6,
-        "minimo": 8
+        "minimo": 22
       }
     }
   }
