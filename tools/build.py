@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122455"
+CSS_V = "2026122801"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -124,7 +124,7 @@ def pie(lang, desde):
     es = "" if lang == "es" else ' hreflang="es-MX"'
     return f"""<footer>
     <span>{escape(ui['rights'])}</span>
-    <nav aria-label="Legal"><a href="{ruta(desde, 'terminos.html')}"{es}>{escape(ui['terms'])}</a><a href="{ruta(desde, 'privacidad.html')}"{es}>{escape(ui['privacy'])}</a></nav>
+    <nav aria-label="Legal"><a href="{ruta(desde, 'terminos.html')}"{es}>{escape(ui['terms'])}</a><a href="{ruta(desde, 'privacidad.html')}"{es}>{escape(ui['privacy'])}</a><a href="{ruta(desde, 'canales-oficiales.html')}"{es}>{escape(ui['channels'])}</a></nav>
   </footer>"""
 
 
@@ -579,7 +579,7 @@ def sitemap():
             lines += [f'    <xhtml:link rel="alternate" hreflang="{DATA["ui"][l]["lang"]}" href="{SITE}{u}"/>' for l, u in g.items()]
             lines[-1] += "</url>"
     lines.append(f"  <url><loc>{SITE}{TURNOS['pagina']}</loc><lastmod>{day}</lastmod></url>")
-    for legal in ("privacidad.html", "terminos.html"):
+    for legal in ("privacidad.html", "terminos.html", "canales-oficiales.html"):
         lines.append(f"  <url><loc>{SITE}{legal}</loc><lastmod>2026-10-23</lastmod></url>")
     lines.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -616,7 +616,7 @@ def main():
             camino, html = pagina_viva(lang, aqui)
             (ROOT / camino).write_text(puntos(html), encoding="utf-8")
     sitemap()
-    for f in ("privacidad.html", "terminos.html", "404.html"):
+    for f in ("privacidad.html", "terminos.html", "canales-oficiales.html", "404.html"):
         fp = ROOT / f
         fp.write_text(puntos(re.sub(r'site\.css\?v=\d+', f"site.css?v={CSS_V}", fp.read_text(encoding="utf-8"))), encoding="utf-8")
     print("ok")

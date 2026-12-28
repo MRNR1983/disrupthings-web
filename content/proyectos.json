@@ -20,6 +20,7 @@
       "rights": "© 2026 Disrupthings · Ciudad de México",
       "terms": "Términos",
       "privacy": "Aviso de privacidad",
+      "channels": "Canales oficiales",
       "terms_href": "terminos.html",
       "privacy_href": "privacidad.html"
     },
@@ -41,6 +42,7 @@
       "rights": "© 2026 Disrupthings · Mexico City",
       "terms": "Terms (in Spanish)",
       "privacy": "Privacy notice (in Spanish)",
+      "channels": "Official channels (in Spanish)",
       "terms_href": "../terminos.html",
       "privacy_href": "../privacidad.html"
     },
@@ -62,6 +64,7 @@
       "rights": "© 2026 Disrupthings · Cidade do México",
       "terms": "Termos (em espanhol)",
       "privacy": "Aviso de privacidade (em espanhol)",
+      "channels": "Canais oficiais (em espanhol)",
       "terms_href": "../terminos.html",
       "privacy_href": "../privacidad.html"
     },
@@ -83,6 +86,7 @@
       "rights": "© 2026 Disrupthings · Мехико",
       "terms": "Условия (на испанском)",
       "privacy": "Политика конфиденциальности (на испанском)",
+      "channels": "Официальные каналы (на испанском)",
       "terms_href": "../terminos.html",
       "privacy_href": "../privacidad.html"
     }
