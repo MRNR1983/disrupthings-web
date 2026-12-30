@@ -595,3 +595,4 @@ html:has(#cons) .antes > .foto .voz { right: auto; left: 84%; }
 .trailer button { position: absolute; top: 10px; right: 10px; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgb(20 20 24 / 0.72); color: #EDEDEF; cursor: pointer; }
 @media (max-width: 700px) { .trailer { overflow: visible; } .trailer video { border-radius: 18px; } .trailer button { top: -60px; right: 0; background: rgb(40 40 46 / 0.9); } }
 @media (max-width: 440px) { footer nav { flex-wrap: wrap; row-gap: 8px; } footer nav a { overflow-wrap: anywhere; } }
+@media (max-width: 1000px) { .robot { position: absolute; inset: 0 auto auto 0; width: 100%; height: 100vh; height: 100lvh; } }

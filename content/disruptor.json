@@ -77,6 +77,9 @@
     ],
     "cabeza": [
       "atento|¿Qué necesitas? [[Consultoría#cons]] [[Laboratorio#lab]] [[Agendar]]"
+    ],
+    "monje": [
+      "feliz|Llevas un rato sin moverte. Yo aprovecho para meditar: ommm."
     ]
   },
   "en": {
@@ -157,6 +160,9 @@
     ],
     "cabeza": [
       "atento|What do you need? [[Consulting#cons]] [[Lab#lab]] [[Book a call]]"
+    ],
+    "monje": [
+      "feliz|You haven't moved in a while. I'll use the time to meditate: ommm."
     ]
   },
   "pt": {
@@ -237,6 +243,9 @@
     ],
     "cabeza": [
       "atento|Do que você precisa? [[Consultoria#cons]] [[Laboratório#lab]] [[Agendar]]"
+    ],
+    "monje": [
+      "feliz|Faz um tempo que você não se mexe. Aproveito para meditar: ommm."
     ]
   },
   "ru": {
@@ -317,6 +326,9 @@
     ],
     "cabeza": [
       "atento|Что вам нужно? [[Консалтинг#cons]] [[Лаборатория#lab]] [[Созвон]]"
+    ],
+    "monje": [
+      "feliz|Вы давно не двигаетесь. А я пока помедитирую: оммм."
     ]
   }
 }
