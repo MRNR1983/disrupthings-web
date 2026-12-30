@@ -77,6 +77,12 @@
     ],
     "cabeza": [
       "atento|¿Qué necesitas? [[Consultoría#cons]] [[Laboratorio#lab]] [[Agendar]]"
+    ],
+    "monje": [
+      "feliz|Llevas un rato sin moverte. Yo aprovecho para meditar: ommm."
+    ],
+    "trailer": [
+      "guino|¿Tienes 30 segundos? Te enseño de qué va esto: [[ver tráiler#trailer]]"
     ]
   },
   "en": {
@@ -157,6 +163,12 @@
     ],
     "cabeza": [
       "atento|What do you need? [[Consulting#cons]] [[Lab#lab]] [[Book a call]]"
+    ],
+    "monje": [
+      "feliz|You haven't moved in a while. I'll use the time to meditate: ommm."
+    ],
+    "trailer": [
+      "guino|Got 30 seconds? I'll show you what this is about: [[watch the trailer#trailer]]"
     ]
   },
   "pt": {
@@ -237,6 +249,12 @@
     ],
     "cabeza": [
       "atento|Do que você precisa? [[Consultoria#cons]] [[Laboratório#lab]] [[Agendar]]"
+    ],
+    "monje": [
+      "feliz|Faz um tempo que você não se mexe. Aproveito para meditar: ommm."
+    ],
+    "trailer": [
+      "guino|Tem 30 segundos? Eu mostro do que se trata: [[ver trailer#trailer]]"
     ]
   },
   "ru": {
@@ -317,6 +335,12 @@
     ],
     "cabeza": [
       "atento|Что вам нужно? [[Консалтинг#cons]] [[Лаборатория#lab]] [[Созвон]]"
+    ],
+    "monje": [
+      "feliz|Вы давно не двигаетесь. А я пока помедитирую: оммм."
+    ],
+    "trailer": [
+      "guino|Есть 30 секунд? Посмотрите [[наш трейлер#trailer]]"
     ]
   }
 }

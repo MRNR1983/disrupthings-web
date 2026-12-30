@@ -1,7 +1,7 @@
 import {
   ACESFilmicToneMapping, AmbientLight, AdditiveBlending, Box3, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, CircleGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, EquirectangularReflectionMapping,
   Group, ExtrudeGeometry, InstancedMesh, Mesh, MeshBasicMaterial,
-  MeshPhysicalMaterial, MeshStandardMaterial, PCFShadowMap, Object3D, RepeatWrapping, Path, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Scene, Shape,
+  MeshPhysicalMaterial, MeshStandardMaterial, PCFShadowMap, Object3D, RepeatWrapping, Path, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Quaternion, Matrix4, Scene, Shape,
   SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector3, WebGLRenderer
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -534,6 +534,7 @@ function iniciar(host, datos) {
     sorpresa: { izq: 1, w: 1.2, g: 4.8, c: 0, t: 0, y: -0.4, mw: 1.5, mc: 0, mg: 2.4, r: 240, v: 248, a: 255 },
     guino: { izq: 1, w: 2.9, g: 2.9, c: 0, t: 0.4, y: 0, mw: 4.4, mc: 2, mg: 1.7, r: 240, v: 248, a: 255 },
     roto: { izq: 1, w: 2.4, g: 1.2, c: 0, t: 0, y: 0, mw: 2, mc: 0, mg: 0.1, r: 226, v: 240, a: 255 },
+    monje: { izq: 1, w: 3, g: 1.7, c: 3, t: 0, y: 0.6, mw: 2.4, mc: 1, mg: 1.2, r: 236, v: 244, a: 255 },
     atento: { izq: 1, w: 2.8, g: 3, c: 0, t: 0.3, y: 0, mw: 2, mc: 0, mg: 0.1, r: 226, v: 240, a: 255 }
   };
   const COLS = 30;
@@ -547,6 +548,25 @@ function iniciar(host, datos) {
   const cara = Object.assign({}, CARAS.neutro);
   const peso = { feliz: 0, triste: 0, enojado: 0, sorpresa: 0, guino: 0, atento: 0 };
   let apunta = null, dedo = 0, ladoDedo = -1, anguloDedo = 0, caida = 0, ladoCaida = 1, paso = 0, marchaK = 0, antesX = null, manoX = 0, manoY = 0, manoF = 0, inicio = 0, pulso = 0, humor = "", arrebato = "", hasta = 0, pintada = "", estallo = 0;
+  const ESPERA = 12000;
+  let vida = performance.now(), medita = false, zen = 0, soplo = 0;
+  const loto = (l) => {
+    const muslo = new Vector3(l * 0.8, -0.16, 0.62).normalize();
+    const pierna = new Vector3(-l * 0.95, l > 0 ? -0.02 : -0.2, l > 0 ? 0.2 : -0.08).normalize();
+    const y = muslo.clone().negate();
+    const z = pierna.clone().addScaledVector(muslo, -pierna.dot(muslo)).normalize().negate();
+    const x = new Vector3().crossVectors(y, z);
+    return { giro: new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(x, y, z)), dobla: Math.acos(muslo.dot(pierna)) };
+  };
+  const LOTO = { "-1": loto(-1), 1: loto(1) };
+  function despierta() {
+    vida = performance.now();
+    if (!medita) return;
+    medita = false;
+    suya = 0;
+    if (frase === (voces.monje || [])[0]) frase = "";
+    sentir("sorpresa", 900);
+  }
   function sentir(cual, dura = 2300) {
     if (!cual) return;
     arrebato = cual;
@@ -578,6 +598,14 @@ function iniciar(host, datos) {
   const habla = (navigator.language || "").slice(0, 2).toLowerCase();
   let oferta = (voces.ofrece || {})[habla];
   try { if (localStorage.getItem("ofrecido")) oferta = null; } catch (e) { oferta = null; }
+  const cine = document.querySelector(".revista .ver-trailer");
+  let invita = Boolean(cine && voces.trailer);
+  try { if (localStorage.getItem("invitado")) invita = false; } catch (e) { invita = Boolean(invita); }
+  function invitado() {
+    invita = false;
+    try { localStorage.setItem("invitado", "1"); } catch (e) { invita = false; }
+  }
+  if (cine) cine.addEventListener("click", invitado);
   const OPCIONES = 14000;
   const deTemporada = (voces.temporada || {})[temporada];
   if (deTemporada && voces.cosquillas) voces.cosquillas = [...voces.cosquillas, deTemporada];
@@ -648,7 +676,6 @@ function iniciar(host, datos) {
       const q = paginas.find((p) => p.clave === clave);
       letrero = q && clave !== "portada" ? q.s.querySelector(".atras") : null;
     }
-    if (!hubo && !singular && clave === "portada" && dichas.has(clave) && ahora - gesto > 25000) singularidad();
     if (chico && clave && clave !== "portada" && dichas.has(clave) && fija !== clave) { fija = clave; frase = voces[clave][0]; desde = ahora; }
     if (clave && (chico || clave !== "como") && !dichas.has(clave) && ahora - estable > (chico ? 120 : 650) && ahora - inicio > 2500) {
       dichas.add(clave);
@@ -668,6 +695,11 @@ function iniciar(host, datos) {
         pasos.forEach((p, i) => { p.classList.toggle("activa", i === n); p.classList.toggle("hecho", i < n); });
         pronuncia(pasos[n].dataset.paso);
       }
+    }
+    if (invita && clave === "portada" && dichas.has(clave) && !medita && ahora > suya && ahora - desde > 3400 + frase.length * 70 + (frase.includes("[[") ? 3900 : 0)) {
+      invitado();
+      vida = ahora;
+      pronuncia(voces.trailer[0]);
     }
     if (globo.matches(":hover")) desde = Math.max(desde, ahora - 1200);
     if (clave && (chico ? clave !== "portada" && fija === clave : clave === "contacto") && dichas.has(clave) && frase !== voces[clave][0] && ahora - desde > (opciones() ? OPCIONES : frase.includes("[[") ? 8000 : 5000)) pronuncia(voces[clave][0]);
@@ -692,13 +724,18 @@ function iniciar(host, datos) {
         a.rel = "noopener";
         a.tabIndex = -1;
         const [nombre, salida] = t.split("#");
-        if (salida) { a.href = voces.salidas[salida]; a.removeAttribute("target"); a.className = "idioma"; }
+        if (salida === "trailer") {
+          a.href = cine.href;
+          a.removeAttribute("target");
+          a.className = "idioma";
+          a.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); cine.click(); });
+        } else if (salida) { a.href = voces.salidas[salida]; a.removeAttribute("target"); a.className = "idioma"; }
         a.textContent = nombre;
         return a;
       }));
     }
     const lado = actual.px < w * 0.4 ? 1 : -1;
-    const lejos = actual.pa * (flotaba * 0.11 + entre(0.145, 0.075, actual.foc)) + (chico ? 2 : 12);
+    const lejos = actual.pa * (flotaba * 0.11 + entre(0.145, 0.075, actual.foc)) + (chico ? 2 : 12) + (chico && clave === "contacto" && lado > 0 ? actual.pa * 0.12 * (1 - zen) : 0) + (chico ? actual.pa * 0.09 * zen : 0);
     const x = interno ? Math.min(w - 12 - globo.offsetWidth, actual.px - globo.offsetWidth / 2) : lado > 0 ? actual.px + lejos : Math.max(10, actual.px - lejos - globo.offsetWidth);
     let y = interno ? actual.py - globo.offsetHeight - 12 : actual.py + actual.pa * entre(chico || clave === "portada" ? 0.16 : 0, 0.05, actual.foc);
     const t = letrero && !chico && letrero.getBoundingClientRect();
@@ -723,7 +760,7 @@ function iniciar(host, datos) {
       sitio = cual;
       [gx, gy] = pruebas[cual];
     }
-    globo.style.transform = `translate(${gx.toFixed(1)}px, ${gy.toFixed(1)}px)`;
+    globo.style.transform = `translate(${gx.toFixed(1)}px, ${(gy - oy).toFixed(1)}px)`;
   }
   function rostro(cual, dt, s) {
     const meta = CARAS[cual] || CARAS.neutro;
@@ -823,7 +860,7 @@ function iniciar(host, datos) {
   const limite = (v) => Math.max(0, Math.min(1, v));
   const curva = (v) => v * v * (3 - 2 * v);
   const entre = (a, b, k) => a + (b - a) * k;
-  let viva = false, previo = 0, gesto = 0, mirax = 0, miray = 0, giro = 0, impulso = 0, toma = null, suelto = 0, acto = 0, consumido = 0, senal = 0, activa = null, sobre = null, senalado = null, metax = 0, metay = 0, w = 0, h = 0, chico = false, brilla = 1, encendidas = -1;
+  let viva = false, previo = 0, gesto = 0, mirax = 0, miray = 0, giro = 0, impulso = 0, toma = null, suelto = 0, acto = 0, consumido = 0, senal = 0, activa = null, sobre = null, senalado = null, metax = 0, metay = 0, w = 0, h = 0, chico = false, oy = 0, techo = 0, puesto = null, brilla = 1, encendidas = -1;
 
   function mezclar(a, b, k) {
     const o = {};
@@ -858,6 +895,19 @@ function iniciar(host, datos) {
         if (d < min) { min = d; mejor = q; }
       });
       const r = mejor.h.getBoundingClientRect();
+      const fondo = document.body.getBoundingClientRect().bottom - h;
+      const quiere = Math.min((r.top + r.bottom - h) / 2, fondo);
+      oy = host.getBoundingClientRect().top;
+      if (Math.abs(quiere - oy) > 1) {
+        techo += quiere - oy;
+        host.style.top = techo.toFixed(1) + "px";
+        oy = host.getBoundingClientRect().top;
+      }
+      if (puesto !== mejor) {
+        puesto = mejor;
+        actual.listo = false;
+        antesX = null;
+      }
       const m = Object.assign({}, mejor.pose);
       if (mejor.clave === "automatizaciones") m.ext = 1;
       const heroe = mejor.clave === "portada";
@@ -866,7 +916,7 @@ function iniciar(host, datos) {
       m.pa = r.height * 0.97;
       m.py = r.top + 4;
       m.corte = h + 80;
-      m.op = r.bottom > 0 && r.top < h ? 1 : 0;
+      m.op = r.bottom > -h * 0.4 && r.top < h * 1.4 ? 1 : 0;
       return m;
     }
     let m = paginas[0].pose;
@@ -879,7 +929,7 @@ function iniciar(host, datos) {
         m = mezclar(m, paginas[i].fin, curva(limite(-t / Math.max(0.2, alto))));
       }
     }
-    m = Object.assign({}, m);
+    m = zen && m.alto > 0.66 ? mezclar(m, Object.assign({}, m, { alto: 0.66, suelo: 0.82, foc: 0 }), zen) : Object.assign({}, m);
     m.px = m.x * w;
     const base = Math.min(h, w * 0.72);
     m.pa = base * m.alto;
@@ -939,12 +989,20 @@ function iniciar(host, datos) {
     hule.color.setHex(o ? 0x1b1b1f : 0x1d1d20);
   }
   function medir() {
+    const alto = host.clientHeight;
+    if (chico && w === host.clientWidth && actual.listo !== undefined && Math.abs(alto - h) < 130) return;
     w = host.clientWidth;
-    h = host.clientHeight;
+    h = alto;
     if (!w || !h) return;
-    chico = innerWidth < 1001;
+    chico = raiz.clientWidth < 1001;
+    if (!chico) {
+      oy = techo = 0;
+      puesto = null;
+      host.style.top = "";
+    }
     render.setPixelRatio(Math.min(devicePixelRatio || 1, chico ? 2 : 1.6));
     render.setSize(w, h, false);
+    lienzo.style.height = chico ? h + "px" : "";
     camara.aspect = w / h;
     actual.listo = false;
     pedir();
@@ -962,7 +1020,20 @@ function iniciar(host, datos) {
     const vuelo = nace < 1 ? nace : 1;
     const abre = nace >= 1 || vuelo >= 1 ? 0 : vuelo < 0.3 ? 1 - Math.pow(1 - vuelo / 0.3, 3) : 1 - curva(limite((vuelo - 0.36) / 0.64));
     const cuaja = nace < 1 ? limite(nace / 0.16) : 1;
+    const ocio = !parado() && !toma && !singular && !baile && !fuga && nace >= 1 && ahora > hasta && ahora - caida > 3400;
+    if (!medita && ocio && ahora - Math.max(vida, inicio + 2300) > ESPERA) {
+      medita = true;
+      soplo = ahora + 2600;
+      if (voces.monje) {
+        pronuncia(voces.monje[0]);
+        suya = ahora + 7000;
+      }
+    }
+    zen += ((medita ? 1 : 0) - zen) * (1 - Math.exp(-dt / (medita ? 620 : 210)));
+    if (!medita && zen < 0.002) zen = 0;
     const m = meta();
+    m.ext *= 1 - zen;
+    m.tel *= 1 - zen;
     escapa(m, ahora);
     const clave = chico || interno ? "" : leer();
     actual.op = m.op;
@@ -999,7 +1070,7 @@ function iniciar(host, datos) {
     pulso *= Math.exp(-dt / 420);
     const hace = acto ? limite((ahora - acto) / 2000) : 1;
     const gestoK = hace < 1 ? Math.sin(Math.PI * Math.pow(hace, 0.7)) : 0;
-    camara.setViewOffset(w, h, w / 2 - actual.px, h / 2 - 1.87 * u - actual.py, w, h);
+    camara.setViewOffset(w, h, w / 2 - actual.px, h / 2 - 1.87 * u - actual.py + oy, w, h);
 
     trizas.forEach((t) => {
       t.g.position.set(t.rumbo.x * abre, t.rumbo.y * abre, t.rumbo.z * abre);
@@ -1070,7 +1141,7 @@ function iniciar(host, datos) {
     }
     const destello = vuelo < 0.4 ? 1 - vuelo / 0.4 : 0;
     const gesticula = frase.includes("|") && globo.classList.contains("dice") ? frase.split("|")[0] : "";
-    const siente = ahora < hasta ? arrebato : gesticula || humor;
+    const siente = ahora < hasta ? arrebato : medita ? "monje" : gesticula || humor;
     const empuje = ahora < hasta ? 1 : 0.38;
     Object.keys(peso).forEach((c) => { peso[c] += ((c === siente ? empuje : siente === "roto" && c === "triste" ? 0.8 : 0) - peso[c]) * (parado() ? 1 : 1 - Math.exp(-dt / 130)); });
     const pleno = (c) => limite((peso[c] - 0.4) / 0.6);
@@ -1092,15 +1163,16 @@ function iniciar(host, datos) {
     quicio.rotation.z = -ladoCaida * tira * 1.5;
     quicio.rotation.x = -tira * 0.12;
     quicio.position.y = PISO + tira * 0.24;
-    sombra.scale.set(1 + tira * 1.7, 0.42, 1);
+    sombra.scale.set((1 + tira * 1.7) * (1 - zen * 0.3), 0.42 * (1 - zen * 0.3), 1);
     sombra.position.x = ladoCaida * tira * 1.7;
 
     const g = 1 - Math.exp(-dt / 160);
-    mirax += (metax - mirax) * g;
-    miray += (metay - miray) * g;
+    const curioso = ocio && !medita && ahora - vida > 4500 ? Math.sin(((ahora - vida - 4500) / 3750) * Math.PI) * 0.8 : 0;
+    mirax += ((metax + curioso) * (1 - zen) - mirax) * g;
+    miray += (metay * (1 - zen) - miray) * g;
     const s = parado() ? 0.4 : ahora / 1000;
-    cabeza.rotation.y = actual.cab + mirax * (chico ? 0.62 : 0.27) + (clave === "laboratorio" ? -0.12 : 0);
-    cabeza.rotation.x = actual.pit + miray * (chico ? 0.38 : 0.26) + (clave === "laboratorio" && activa ? (senal - 0.35) * 0.3 : 0) - gestoK * 0.1 + Math.sin(s * 0.9) * 0.014;
+    cabeza.rotation.y = actual.cab + mirax * (chico ? 0.42 : 0.27) + (clave === "laboratorio" ? -0.12 : 0);
+    cabeza.rotation.x = actual.pit + miray * (chico ? 0.3 : 0.26) + (clave === "laboratorio" && activa ? (senal - 0.35) * 0.3 : 0) - gestoK * 0.1 + Math.sin(s * 0.9) * 0.014;
     cabeza.rotation.x += peso.triste * 0.26 + peso.enojado * 0.16 - peso.feliz * 0.12 - peso.sorpresa * 0.14 + peso.atento * 0.12;
     cabeza.rotation.y += pleno("enojado") * Math.sin(s * 27) * 0.09;
     if (vahos.length) {
@@ -1117,7 +1189,7 @@ function iniciar(host, datos) {
     }
     cabeza.rotation.z = peso.triste * 0.13 + peso.guino * 0.2 - peso.atento * 0.1;
     cuerpo.rotation.x = peso.triste * 0.08 - peso.sorpresa * 0.08;
-    cuerpo.rotation.y = actual.yaw + mirax * (chico ? 0.34 : 0.12) + giro + pleno("enojado") * Math.sin(s * 34) * 0.018;
+    cuerpo.rotation.y = actual.yaw + mirax * (chico ? 0.14 : 0.12) + giro + pleno("enojado") * Math.sin(s * 34) * 0.018;
     const tb = baile ? (ahora - baile) / PULSO : -1;
     if (tb >= 17) baile = 0;
     const golpe = tb >= 1 && tb < 17 ? Math.floor(tb - 1) : -1;
@@ -1137,6 +1209,19 @@ function iniciar(host, datos) {
     cuerpo.position.y = -PISO - TALLE - Math.abs(Math.sin(paso)) * 0.03 * marchaK - levanta * 0.42 + flota * (0.15 + Math.sin(s * 1.6) * 0.02) - peso.triste * 0.03;
     cuerpo.position.y -= bailaK * (0.05 + 0.05 * Math.cos(ritmo * 2));
     flotaba = flota;
+    if (zen) {
+      const aire = Math.sin(s * 1.15);
+      cuerpo.position.y += zen * (-0.62 + aire * 0.07);
+      cuerpo.rotation.y = entre(cuerpo.rotation.y, giro + Math.sin(s * 0.42) * 0.22, zen);
+      cuerpo.rotation.x *= 1 - zen;
+      cabeza.rotation.x = entre(cabeza.rotation.x, 0.1 + aire * 0.02, zen);
+      cabeza.rotation.y *= 1 - zen;
+      cabeza.rotation.z *= 1 - zen;
+      if (medita && ahora > soplo) {
+        soplo = ahora + 5460;
+        document.dispatchEvent(new CustomEvent("puntos:onda", { detail: { x: actual.px, y: actual.py + ((TOPE - CORAZON + 0.62) * actual.pa) / ALTO } }));
+      }
+    }
     if (flota) {
       cabeza.rotation.y = entre(cabeza.rotation.y, -cuerpo.rotation.y, flota);
       cabeza.rotation.x = entre(cabeza.rotation.x, -0.04, flota);
@@ -1155,6 +1240,11 @@ function iniciar(host, datos) {
       k.cadera.rotation.set(-(pose[0] + adelante) - patea - flexion, k.l * 0.14, k.l * (0.07 + tira * 0.12 + pleno("enojado") * 0.08));
       k.rodilla.rotation.x = pose[1] + dobla + patea * 1.2 + flexion * 1.9;
       k.tobillo.rotation.x = -(k.cadera.rotation.x + k.rodilla.rotation.x) * (1 - tira * 0.6);
+      if (zen) {
+        k.cadera.quaternion.slerp(LOTO[k.l].giro, zen);
+        k.rodilla.rotation.x = entre(k.rodilla.rotation.x, LOTO[k.l].dobla, zen);
+        k.tobillo.rotation.x = entre(k.tobillo.rotation.x, 0.75, zen);
+      }
     });
     const blanco = apunta && ahora < apunta.hasta ? apunta : (clave === "laboratorio" || clave === "dos") && activa ? marco(activa) : clave === "portada" && senalado ? marco(senalado) : null;
     if (blanco && tira < 0.05 && actual.foc < 0.2 && marchaK < 0.5) {
@@ -1189,6 +1279,7 @@ function iniciar(host, datos) {
         lleva(risaK, [-0.38, 0.3, -1.5 + Math.sin(s * 24 + l) * 0.07, -0.75]);
         lleva(flota, [-0.16, 0.62 + Math.sin(s * 1.6) * 0.03, -0.2, 0.12]);
         if (l > 0) lleva(pleno("atento") * (1 - actual.ext), [-0.35, 0.02, -2.2, -0.35]);
+        lleva(zen, [-0.5, 0.42, -0.42, -0.02]);
       }
       if (l === ladoDedo && dedo > 0.001) [-0.12, anguloDedo * 0.94, -0.12, anguloDedo * 0.06].forEach((x, n) => { v[n] = entre(v[n], x, dedo); });
       if (tira > 0) [-0.4 * (tCae < 0.17 ? 1 : 0.2), l * (1.1 + (tCae < 0.17 ? Math.sin(ahora / 60 + l) * 0.7 : 0.4)), -0.3, l * 0.3].forEach((x, n) => { v[n] = entre(v[n], x, tira); });
@@ -1436,6 +1527,7 @@ function iniciar(host, datos) {
     document.dispatchEvent(new CustomEvent("puntos:onda", { detail: { x: e.clientX, y: e.clientY } }));
     sentir("atento", 900);
   });
+  ["pointermove", "pointerdown", "wheel", "scroll", "keydown", "touchmove"].forEach((c) => addEventListener(c, despierta, { passive: true }));
   addEventListener("pointerup", suelta);
   addEventListener("pointercancel", suelta);
   oscuro.addEventListener("change", () => { tema(); pedir(); });
