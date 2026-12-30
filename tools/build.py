@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026122801"
+CSS_V = "2026123001"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -90,7 +90,8 @@ def cabeza(lang, desde, titulo, desc, alts, og_titulo=None, og_desc=None, og=Non
 <meta property="og:image" content="{SITE}assets/{og or OG[lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@disrupthings">
-<meta name="theme-color" content="#F8F8F8">
+<meta name="theme-color" content="#F8F8F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{a('favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{a('apple-touch-icon.png')}">
 {foto}<link rel="preload" href="{a('letras/' + LETRA.get(lang, LETRA['es']))}" as="font" type="font/woff2" crossorigin>

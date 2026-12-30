@@ -698,7 +698,7 @@ function iniciar(host, datos) {
       }));
     }
     const lado = actual.px < w * 0.4 ? 1 : -1;
-    const lejos = actual.pa * (flotaba * 0.11 + entre(0.145, 0.075, actual.foc)) + (chico ? 2 : 12);
+    const lejos = actual.pa * (flotaba * 0.11 + entre(0.145, 0.075, actual.foc)) + (chico ? 2 : 12) + (chico && clave === "contacto" && lado > 0 ? actual.pa * 0.12 : 0);
     const x = interno ? Math.min(w - 12 - globo.offsetWidth, actual.px - globo.offsetWidth / 2) : lado > 0 ? actual.px + lejos : Math.max(10, actual.px - lejos - globo.offsetWidth);
     let y = interno ? actual.py - globo.offsetHeight - 12 : actual.py + actual.pa * entre(chico || clave === "portada" ? 0.16 : 0, 0.05, actual.foc);
     const t = letrero && !chico && letrero.getBoundingClientRect();

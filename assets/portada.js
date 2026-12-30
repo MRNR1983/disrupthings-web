@@ -8,13 +8,14 @@
     });
   }
   function ajustar() {
+    var vista = document.documentElement.clientWidth;
     piezas.forEach(function (e) {
       var caja = e.closest(".pin").clientWidth;
       if (!caja) return;
       e.style.fontSize = "100px";
       var ancho = e.getBoundingClientRect().width;
       var tope = window.innerHeight * (e.closest(".revista") ? 0.3 : e.closest("[data-pose=como]") && window.innerHeight < 740 ? 0.19 : 0.265);
-      e.style.fontSize = Math.min(100 * caja / ancho * (window.innerWidth > 1000 ? 1.01 : window.innerWidth < 441 ? 0.88 : 0.985), tope).toFixed(1) + "px";
+      e.style.fontSize = Math.min(100 * caja / ancho * (window.innerWidth > 1000 ? 1.01 : vista < 441 ? 0.88 : 0.985), tope).toFixed(1) + "px";
     });
     alturas();
   }
