@@ -22,7 +22,8 @@
       "privacy": "Aviso de privacidad",
       "channels": "Canales oficiales",
       "terms_href": "terminos.html",
-      "privacy_href": "privacidad.html"
+      "privacy_href": "privacidad.html",
+      "open": "Abrir"
     },
     "en": {
       "lang": "en",
@@ -44,7 +45,8 @@
       "privacy": "Privacy notice (in Spanish)",
       "channels": "Official channels (in Spanish)",
       "terms_href": "../terminos.html",
-      "privacy_href": "../privacidad.html"
+      "privacy_href": "../privacidad.html",
+      "open": "Open"
     },
     "pt": {
       "lang": "pt-BR",
@@ -66,7 +68,8 @@
       "privacy": "Aviso de privacidade (em espanhol)",
       "channels": "Canais oficiais (em espanhol)",
       "terms_href": "../terminos.html",
-      "privacy_href": "../privacidad.html"
+      "privacy_href": "../privacidad.html",
+      "open": "Abrir"
     },
     "ru": {
       "lang": "ru",
@@ -88,7 +91,8 @@
       "privacy": "Политика конфиденциальности (на испанском)",
       "channels": "Официальные каналы (на испанском)",
       "terms_href": "../terminos.html",
-      "privacy_href": "../privacidad.html"
+      "privacy_href": "../privacidad.html",
+      "open": "Открыть"
     }
   },
   "proyectos": [
@@ -481,6 +485,12 @@
           "Создаёт карточку, чтобы поделиться результатом"
         ],
         "care": "Не говорит вам, что думать: показывает доказательства и то, чего не хватает. Может ошибаться, поэтому у каждого результата есть источники и дата."
+      },
+      "abrir": {
+        "es": "https://faro-sooty.vercel.app/es/",
+        "en": "https://faro-sooty.vercel.app/en/",
+        "pt": "https://faro-sooty.vercel.app/pt/",
+        "ru": "https://faro-sooty.vercel.app/en/"
       }
     },
     {

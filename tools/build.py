@@ -155,11 +155,13 @@ def project_page(p, lang):
     )
     does = "\n".join(f"        <li>{escape(x)}</li>" for x in t["does"])
     extra = f'\n      <p class="fine">{escape(t["extra"])}</p>' if t.get("extra") else ""
+    abrir = p.get("abrir", {}).get(lang)
+    entrada = f'<a class="btn" href="{escape(abrir)}" target="_blank" rel="noopener">{escape(ui["open"])}</a>' if abrir else ""
     if p["demo"]:
         cta = (
             f'    <section class="cta" data-foco>\n'
             f'      <p>{escape(ui["demo_sub"])}</p>\n'
-            f'      <a class="btn" href="{escape(booking(DATA["diagnostico"], t["title"]))}" target="_blank" rel="noopener">{escape(ui["demo"])}</a>\n'
+            f'      {'<div class="actions" style="margin-top:0">' + entrada if abrir else ""}<a class="btn{" ghost" if abrir else ""}" href="{escape(booking(DATA["diagnostico"], t["title"]))}" target="_blank" rel="noopener">{escape(ui["demo"])}</a>{"</div>" if abrir else ""}\n'
             f'    </section>'
         )
     else:
