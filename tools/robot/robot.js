@@ -598,6 +598,14 @@ function iniciar(host, datos) {
   const habla = (navigator.language || "").slice(0, 2).toLowerCase();
   let oferta = (voces.ofrece || {})[habla];
   try { if (localStorage.getItem("ofrecido")) oferta = null; } catch (e) { oferta = null; }
+  const cine = document.querySelector(".revista .ver-trailer");
+  let invita = Boolean(cine && voces.trailer);
+  try { if (localStorage.getItem("invitado")) invita = false; } catch (e) { invita = Boolean(invita); }
+  function invitado() {
+    invita = false;
+    try { localStorage.setItem("invitado", "1"); } catch (e) { invita = false; }
+  }
+  if (cine) cine.addEventListener("click", invitado);
   const OPCIONES = 14000;
   const deTemporada = (voces.temporada || {})[temporada];
   if (deTemporada && voces.cosquillas) voces.cosquillas = [...voces.cosquillas, deTemporada];
@@ -688,6 +696,11 @@ function iniciar(host, datos) {
         pronuncia(pasos[n].dataset.paso);
       }
     }
+    if (invita && clave === "portada" && dichas.has(clave) && !medita && ahora > suya && ahora - desde > 3400 + frase.length * 70 + (frase.includes("[[") ? 3900 : 0)) {
+      invitado();
+      vida = ahora;
+      pronuncia(voces.trailer[0]);
+    }
     if (globo.matches(":hover")) desde = Math.max(desde, ahora - 1200);
     if (clave && (chico ? clave !== "portada" && fija === clave : clave === "contacto") && dichas.has(clave) && frase !== voces[clave][0] && ahora - desde > (opciones() ? OPCIONES : frase.includes("[[") ? 8000 : 5000)) pronuncia(voces[clave][0]);
     if (responde && frase !== responde && (!frase || ahora - desde > (opciones() ? OPCIONES : 2600 + frase.length * 70))) pronuncia(responde);
@@ -711,7 +724,12 @@ function iniciar(host, datos) {
         a.rel = "noopener";
         a.tabIndex = -1;
         const [nombre, salida] = t.split("#");
-        if (salida) { a.href = voces.salidas[salida]; a.removeAttribute("target"); a.className = "idioma"; }
+        if (salida === "trailer") {
+          a.href = cine.href;
+          a.removeAttribute("target");
+          a.className = "idioma";
+          a.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); cine.click(); });
+        } else if (salida) { a.href = voces.salidas[salida]; a.removeAttribute("target"); a.className = "idioma"; }
         a.textContent = nombre;
         return a;
       }));

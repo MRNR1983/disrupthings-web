@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "content" / "proyectos.json").read_text(encoding="utf-8"))
 SITE = "https://disrupthings.com/"
-CSS_V = "2026123002"
+CSS_V = "2026123003"
 TURNOS = json.loads((ROOT / "content" / "turnos.json").read_text(encoding="utf-8"))
 VOZ = json.loads((ROOT / "content" / "disruptor.json").read_text(encoding="utf-8"))
 AUTO = json.loads((ROOT / "content" / "automatizaciones.json").read_text(encoding="utf-8"))
@@ -43,6 +43,12 @@ def robot_div(lang, desde, alts=None):
     ofrece = {"ofrece": {l: [PORTADA["ofrece"][l], ruta(desde, alts[l])] for l in LENGUAS if l != lang}} if alts else {}
     voz = escape(json.dumps({k: x for k, x in VOZ[lang].items() if k not in ("indice", "turnos", "etapas", "calma")} | {"agendar": PORTADA[lang]["boton"][0], "salidas": {k: ruta(desde, PORTADA[lang]["paginas"][k]["pagina"]) for k in ("cons", "lab")}} | ofrece, ensure_ascii=False), quote=True)
     return f'<div class="robot" data-robot="{ruta(desde, "assets/androide.bin")}?v={CSS_V}" data-voz="{voz}" aria-hidden="true"></div>'
+
+
+def ver_trailer(lang, desde):
+    x = PORTADA[lang]["trailer"]
+    video, foto = (ruta(desde, f"assets/trailer/{lang}.{e}") for e in ("mp4", "webp"))
+    return f'''<a class="btn ghost ver-trailer" data-emo="guino" href="{video}?v={CSS_V}" data-foto="{foto}?v={CSS_V}" data-cerrar="{escape(x['cerrar'], quote=True)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>{escape(x['boton'])}</a>'''
 
 
 def destino(lang, desde, token, aqui=()):
@@ -338,10 +344,8 @@ def lab_panel(lang, desde, muestra=False):
     marca = f' data-menu="{todo}"' if muestra else ' id="lab"'
     sub = "" if muestra else f'<div class="head"><p class="sub">{escape(PORTADA[lang]["paginas"]["lab"]["sub"])}</p></div>'
     if not muestra:
-        x = PORTADA[lang]["trailer"]
-        video, foto = (ruta(desde, f"assets/trailer/{lang}.{e}") for e in ("mp4", "webp"))
         sub += f'''
-      <div class="actions tras"><a class="btn ghost ver-trailer" data-emo="guino" href="{video}?v={CSS_V}" data-foto="{foto}?v={CSS_V}" data-cerrar="{escape(x['cerrar'], quote=True)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>{escape(x['boton'])}</a></div>'''
+      <div class="actions tras">{ver_trailer(lang, desde)}</div>'''
     ver = f'\n      <div class="actions"><a class="btn ghost" href="{todo}">{escape(PORTADA[lang]["inicio"]["ver_lab"])}</a></div>' if muestra else ""
     turnos = f'''      <a class="destacado" data-emo="atento"{dice(VOZ[lang]['turnos'])} href="{ruta(desde, TURNOS['pagina'])}"{extra} data-foco>
         <span><span class="label live">{escape(d['status'])}</span><strong class="nombre">{escape(d['title'])}</strong></span>
@@ -510,7 +514,7 @@ def hero_panel(lang, desde):
       <div class="izq">
         <p class="frase">{escape(t['frase'])}</p>
         <p class="texto">{escape(t['texto'])}</p>
-        <div class="actions" data-foco><a class="btn" data-emo="feliz" href="{t['boton'][0]}" target="_blank" rel="noopener">{escape(t['boton'][1])}</a><a class="btn ghost" href="{destino(lang, desde, t['boton2'][0])}">{escape(t['boton2'][1])}</a></div>
+        <div class="actions" data-foco><a class="btn" data-emo="feliz" href="{t['boton'][0]}" target="_blank" rel="noopener">{escape(t['boton'][1])}</a><a class="btn ghost" href="{destino(lang, desde, t['boton2'][0])}">{escape(t['boton2'][1])}</a>{ver_trailer(lang, desde)}</div>
       </div>
       <nav class="indice" aria-label="{escape(t['indice'])}">
         <p class="label">{escape(t['indice'])}</p>
