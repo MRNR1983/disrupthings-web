@@ -594,3 +594,11 @@ html:has(#cons) .antes > .foto .voz { right: auto; left: 84%; }
 .trailer video { display: block; width: 100%; height: 100%; }
 .trailer button { position: absolute; top: 10px; right: 10px; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgb(20 20 24 / 0.72); color: #EDEDEF; cursor: pointer; }
 @media (max-width: 700px) { .trailer { overflow: visible; } .trailer video { border-radius: 18px; } .trailer button { top: -60px; right: 0; background: rgb(40 40 46 / 0.9); } }
+@media (max-width: 440px) { footer nav { flex-wrap: wrap; row-gap: 8px; } footer nav a { overflow-wrap: anywhere; } }
+@media (max-width: 1000px) { .robot { position: absolute; inset: 0 auto auto 0; width: 100%; height: 100vh; height: 100lvh; } }
+@media (max-width: 440px) {
+  html .revista .actions, html:lang(ru) .revista .actions { display: grid; grid-template-columns: auto auto; }
+  .revista .actions .btn:first-child { grid-column: 1 / -1; }
+  html .revista .actions .btn.ghost, html:lang(ru) .revista .actions .btn.ghost { padding-inline: 8px; font-size: clamp(0.76rem, 3.5vw, 0.9rem); white-space: nowrap; }
+}
+@media (min-width: 1001px) { .revista .actions { max-width: 470px; flex-wrap: wrap; } }
