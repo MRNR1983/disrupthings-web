@@ -484,6 +484,127 @@
       }
     },
     {
+      "id": "pao",
+      "slug": {
+        "es": "pao-permiso-accion-y-orden",
+        "en": "pao-ai-permissions",
+        "pt": "pao-permissoes-para-ia",
+        "ru": "pao-razresheniya-dlya-ii"
+      },
+      "demo": true,
+      "live": false,
+      "sitio": "publicada",
+      "emocion": "atento",
+      "es": {
+        "status": "En desarrollo",
+        "title": "PAO: permiso, acción y orden",
+        "lead": "El centro donde tu equipo y sus IA trabajan juntos. La IA lee y propone; una persona aprueba, y todo queda en un registro.",
+        "problem": "Cada quien usa su propia IA por su lado. Nadie sabe qué leyó, qué cambió ni quién lo autorizó, y la información de la empresa termina repartida en muchos chats.",
+        "how": [
+          [
+            "Cada persona conecta su IA",
+            "Con su propia cuenta. La IA sólo ve los trabajos de esa persona y los documentos abiertos para ella."
+          ],
+          [
+            "La IA propone",
+            "Lee, avanza sus tareas y prepara documentos o mensajes. Lo delicado se detiene y pide permiso."
+          ],
+          [
+            "Una persona decide",
+            "Ve exactamente qué va a cambiar, aprueba con su PIN y queda escrito quién lo hizo y cuándo."
+          ]
+        ],
+        "does": [
+          "Reúne trabajos, tareas y documentos en un solo lugar",
+          "Lee PDF, Word, Excel y texto en fotos",
+          "Avisa si un monto, un porcentaje o una fecha no coincide con tus documentos",
+          "Tapa contraseñas, llaves y tarjetas que reconoce antes de que las lea una IA"
+        ],
+        "care": "Está en desarrollo y lo estamos probando en nuestro propio equipo. PAO cuida lo que pasa por él: si una IA también está conectada directo a tu correo, ahí no la ve. Cada empresa tiene su propia instalación."
+      },
+      "en": {
+        "status": "In development",
+        "title": "PAO: permission, action and order",
+        "lead": "The place where your team and its AIs work together. The AI reads and proposes; a person approves, and everything is logged.",
+        "problem": "Everyone uses their own AI separately. Nobody knows what it read, what it changed or who authorized it, and company information ends up scattered across many chats.",
+        "how": [
+          [
+            "Each person connects their AI",
+            "With their own account. The AI only sees that person's projects and the documents opened to it."
+          ],
+          [
+            "The AI proposes",
+            "It reads, moves its tasks forward and prepares documents or messages. Anything sensitive stops and asks for permission."
+          ],
+          [
+            "A person decides",
+            "They see exactly what will change, approve it with a PIN, and the log shows who did it and when."
+          ]
+        ],
+        "does": [
+          "Brings projects, tasks and documents together in one place",
+          "Reads PDF, Word, Excel and text in photos",
+          "Warns you when an amount, a percentage or a date does not match your documents",
+          "Hides the passwords, keys and card numbers it recognizes before an AI reads them"
+        ],
+        "care": "It is in development and we are testing it with our own team. PAO protects what goes through it: if an AI is also connected directly to your email, PAO cannot see that. Each company has its own installation."
+      },
+      "pt": {
+        "status": "Em desenvolvimento",
+        "title": "PAO: permissão, ação e ordem",
+        "lead": "O centro onde a sua equipe e as IAs dela trabalham juntas. A IA lê e propõe; uma pessoa aprova, e tudo fica registrado.",
+        "problem": "Cada um usa a própria IA por conta própria. Ninguém sabe o que ela leu, o que mudou nem quem autorizou, e a informação da empresa acaba espalhada em muitos chats.",
+        "how": [
+          [
+            "Cada pessoa conecta a sua IA",
+            "Com a própria conta. A IA só vê os trabalhos dessa pessoa e os documentos abertos para ela."
+          ],
+          [
+            "A IA propõe",
+            "Lê, avança as suas tarefas e prepara documentos ou mensagens. O que é delicado para e pede permissão."
+          ],
+          [
+            "Uma pessoa decide",
+            "Vê exatamente o que vai mudar, aprova com o seu PIN e fica escrito quem fez e quando."
+          ]
+        ],
+        "does": [
+          "Reúne trabalhos, tarefas e documentos em um só lugar",
+          "Lê PDF, Word, Excel e texto em fotos",
+          "Avisa se um valor, uma porcentagem ou uma data não bate com os seus documentos",
+          "Oculta senhas, chaves e cartões que reconhece antes que uma IA os leia"
+        ],
+        "care": "Está em desenvolvimento e estamos testando com a nossa própria equipe. O PAO cuida do que passa por ele: se uma IA também estiver conectada direto ao seu e-mail, ali ele não a vê. Cada empresa tem a sua própria instalação."
+      },
+      "ru": {
+        "status": "В разработке",
+        "title": "PAO: разрешение, действие и порядок",
+        "lead": "Место, где ваша команда и её ИИ работают вместе. ИИ читает и предлагает, человек одобряет, и всё остаётся в журнале.",
+        "problem": "Каждый пользуется своим ИИ отдельно. Никто не знает, что он прочитал, что изменил и кто это разрешил, а информация компании расходится по множеству чатов.",
+        "how": [
+          [
+            "Каждый подключает свой ИИ",
+            "Через собственный аккаунт. ИИ видит только проекты этого человека и открытые для него документы."
+          ],
+          [
+            "ИИ предлагает",
+            "Читает, продвигает свои задачи, готовит документы и сообщения. Всё важное останавливается и ждёт разрешения."
+          ],
+          [
+            "Решает человек",
+            "Он видит, что именно изменится, подтверждает PIN-кодом, и в журнале остаётся, кто и когда это сделал."
+          ]
+        ],
+        "does": [
+          "Собирает проекты, задачи и документы в одном месте",
+          "Читает PDF, Word, Excel и текст на фотографиях",
+          "Предупреждает, если сумма, процент или дата не совпадает с вашими документами",
+          "Скрывает распознанные пароли, ключи и номера карт, прежде чем их прочитает ИИ"
+        ],
+        "care": "Продукт в разработке, мы проверяем его на своей команде. PAO защищает то, что проходит через него: если ИИ подключён к вашей почте напрямую, там PAO его не видит. У каждой компании своя установка."
+      }
+    },
+    {
       "id": "certifica",
       "slug": {
         "es": "respuestas-de-ia-con-evidencia",
